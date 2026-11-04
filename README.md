@@ -4,6 +4,18 @@ A Dutch proverb lexicon and a small LLM, trained with GRPO via TRL, that rewrite
 
 Project rules are in `AGENTS.md`, and the contract between the work streams is in `docs/interface.md`.
 
+## How it works
+
+The project uses two kinds of input data. The lexicon, `data/gold/lexicon.jsonl`, contains Dutch proverbs and idioms with their meanings, scraped from [INPUT: website and licence], and retrieval, the matcher and the reward all use it. The input texts are ordinary Dutch texts generated automatically by Fietje 2 Chat, a 2.7-billion-parameter Dutch LLM, because no labelled pairs of texts and rewrites are needed. By default, we generate 1000 train, 100 dev and 200 test texts, with [INPUT: final numbers if you change them].
+
+Each prompt combines a randomly chosen persona, topic, writing style and length of 2 to 5 sentences, and asks for literal language without proverbs, so the model has something to rewrite. Train, dev and test use different topics, so dev and test measure subjects the model didn't see in training. Texts that are cut off, not Dutch, nearly duplicates, or that contain a lexicon proverb or text-generator commentary are rejected. Valid texts are stored with `text_id`, `text`, `persona_id`, `topic` and `split`, while `configs/data_sources.yaml` records their source and licence (`cc-by-nc-4.0`, so no commercial use).
+
+The rewriting model is Qwen2.5-0.5B-Instruct, a small LLM that rewrites a whole text at once, using as many fitting proverbs as it can while keeping the meaning. For each text, retrieval uses embeddings to pick up to 8 proverbs whose meanings best match it, and the text and those candidates go into the prompt.
+
+There are no target rewrites to copy, so we train with GRPO, a reinforcement learning method: the model writes 8 rewrites per text, and those scoring above the group's average become more likely. The reward checks whether the meaning stayed the same, whether the proverbs fit the source, and whether they replace source wording, with penalties for repeats, too many proverbs and bad length. Because meaning multiplies the proverb credit and base score, proverbs can't make up for lost meaning.
+
+We train with LoRA, which freezes the base model and updates only a small adapter, saving GPU memory and checkpoint space on Colab and leaving the untrained model as a clean baseline. After training, the model generates rewrites for the test texts without using the reward, and we compare it with that baseline using a bootstrap interval. We then check the reward against human ratings of at least 100 outputs, because a high reward alone doesn't prove the rewrites are good.
+
 ## Setup
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.11 to 3.13.
