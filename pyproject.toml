@@ -11,15 +11,21 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
     "accelerate==1.15.0",
     "datasets==5.1.0",
+    "numpy==2.4.6",
+    "pandas==3.1.0",
     "peft==0.21.2",
     "pyyaml==6.0.3",
+    "scikit-learn==1.9.1",
     "torch==2.15.0",
     "transformers==5.22.1",
     "trl==1.17.1",
 ]
 
 [dependency-groups]
-dev = ["pytest==9.2.0"]
+dev = [
+    "jupyter==1.1.1",
+    "pytest==9.2.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
