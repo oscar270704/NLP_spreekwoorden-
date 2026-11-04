@@ -1,0 +1,11 @@
+# All data locations live here. Relative paths are resolved against the repo root.
+# Code gets them through spreekwoord.paths.load_paths(); never hard-code a data path.
+raw_dir: data/raw
+interim_dir: data/interim
+gold_dir: data/gold
+outputs_dir: outputs
+lexicon: data/gold/lexicon.jsonl
+# One file per split, so that tuning code can be handed dev without touching test (rule 4).
+split_train: data/interim/splits/train.jsonl
+split_dev: data/interim/splits/dev.jsonl
+split_test: data/interim/splits/test.jsonl

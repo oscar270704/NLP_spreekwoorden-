@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spreekwoord"
+version = "0.1.0"
+description = "Dutch proverb lexicon and a small GRPO-trained LLM that rewrites Dutch text with fitting proverbs."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "accelerate==1.15.0",
+    "datasets==5.1.0",
+    "peft==0.21.2",
+    "pyyaml==6.0.3",
+    "torch==2.15.0",
+    "transformers==5.22.1",
+    "trl==1.17.1",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
