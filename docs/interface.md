@@ -65,12 +65,7 @@ Each split is its own file, so tuning code can be given dev without opening test
 
 ## Source and licence of data files
 
-Lexicon rows record `source` and `licence` themselves. Any other data file, including split files, has a sidecar named `<file>.meta.yaml`:
-
-```yaml
-source: where the data comes from
-licence: its licence
-```
+`configs/data_sources.yaml` records where all data comes from: the site behind the lexicon and the LLM behind the input texts, each with its licence. Data files need no sidecar of their own. Lexicon rows also record `source` and `licence` themselves.
 
 ## Paths: `configs/paths.yaml`
 
