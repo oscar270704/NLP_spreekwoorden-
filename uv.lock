@@ -2662,6 +2662,7 @@ dependencies = [
 dev = [
     { name = "jupyter" },
     { name = "pytest" },
+    { name = "tokenizers" },
 ]
 
 [package.metadata]
@@ -2682,6 +2683,7 @@ requires-dist = [
 dev = [
     { name = "jupyter", specifier = "==1.1.1" },
     { name = "pytest", specifier = "==9.2.0" },
+    { name = "tokenizers", specifier = "==0.23.3" },
 ]
 
 [[package]]

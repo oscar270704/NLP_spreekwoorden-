@@ -1,0 +1,22 @@
+"""Chat prompts for the rewriting task."""
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+
+NO_CANDIDATES = "(geen)"
+
+
+def format_candidates(entries: Sequence[Mapping]) -> str:
+    if not entries:
+        return NO_CANDIDATES
+    return "\n".join(f"- {e['canonical_form']}: {e['paraphrase']}" for e in entries)
+
+
+def build_messages(text: str, candidates: Sequence[Mapping], settings: Mapping) -> list[dict]:
+    """Conversational prompt in the format trl expects: a list of role/content messages."""
+    user = settings["user"].format(candidates=format_candidates(candidates), text=text)
+    messages = []
+    if settings.get("system"):
+        messages.append({"role": "system", "content": settings["system"]})
+    messages.append({"role": "user", "content": user})
+    return messages

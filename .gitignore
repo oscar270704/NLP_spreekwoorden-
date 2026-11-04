@@ -36,4 +36,3 @@ models/
 .DS_Store
 Thumbs.db
 !data/raw/.gitkeep
-!data/raw/*.meta.yaml

@@ -1,0 +1,12 @@
+# Paths for Google Colab, selected with SPREEKWOORD_PATHS=configs/paths.colab.yaml.
+# Same keys as configs/paths.yaml. Only outputs_dir differs: it lives on Google Drive, so
+# checkpoints and generations survive when the runtime disconnects or ends.
+# Mount Drive first (from google.colab import drive; drive.mount("/content/drive")).
+raw_dir: data/raw
+interim_dir: data/interim
+gold_dir: data/gold
+outputs_dir: /content/drive/MyDrive/spreekwoord/outputs
+lexicon: data/gold/lexicon.jsonl
+split_train: data/interim/splits/train.jsonl
+split_dev: data/interim/splits/dev.jsonl
+split_test: data/interim/splits/test.jsonl

@@ -1,0 +1,133 @@
+# Retrieval, reward, training and generation settings (Person B).
+# Data locations are not set here: they come from configs/paths.yaml through load_paths().
+# Every value below is a starting point, not a tuned result. Tune on the dev split only.
+
+# All randomness (LoRA init, sampling, data order) comes from this seed.
+seed: 13
+
+# Names the run folder under <outputs_dir>/runs/. Keep it fixed so a Colab session can resume.
+run_name: qwen2.5-0.5b-grpo-v1
+
+model:
+  # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
+  name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  # Pin a Hub commit hash before final runs, so a later upload cannot change the model.
+  revision: null
+
+embedder:
+  # Used for the meaning and fit parts of the reward, and for retrieval. Check its model card.
+  backend: transformer
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  # Real runs refuse to start until this and model.revision are pinned to a Hub commit hash.
+  revision: null
+  device: auto
+  batch_size: 32
+  max_length: 256
+
+retrieval:
+  # `embedding` compares meaning through the embedder. `tfidf` compares letters and is the simple
+  # baseline; it uses analyzer and ngram_range. The index is built from the lexicon only.
+  method: embedding
+  top_k: 8
+  min_score: 0.2          # candidates below this are dropped, so unrelated proverbs are not proposed
+  analyzer: char_wb
+  ngram_range: [3, 5]
+  fields: [paraphrase]
+
+prompt:
+  system: >-
+    Je bent een Nederlandse redacteur. Je herschrijft teksten zodat ze passende spreekwoorden en
+    uitdrukkingen bevatten, terwijl de betekenis gelijk blijft. Gebruik alleen spreekwoorden die
+    echt passen en schrijf natuurlijk Nederlands.
+  # {candidates} and {text} are filled in; no other placeholders are allowed.
+  user: |-
+    Mogelijk passende spreekwoorden:
+    {candidates}
+
+    Herschrijf de tekst hieronder. Verwerk zoveel passende spreekwoorden als natuurlijk is, en
+    behoud de betekenis. Geef alleen de herschreven tekst.
+
+    Tekst:
+    {text}
+
+reward:
+  # total = meaning * (base + proverbs * integration * max(gain, 0))
+  #         + proverbs * min(gain, 0) + length * length_penalty
+  weights:
+    base: 0.5             # value of a faithful text without proverbs
+    proverbs: 1.0
+    length: 0.5
+  proverb:
+    candidate_credit: 1.0   # credit for a new proverb that retrieval proposed
+    other_credit: 0.25      # credit for a new proverb outside the candidates
+    decay: 0.7              # the i-th proverb (best first) counts decay**i
+    max_per_sentence: 1.0   # natural density: allowed = max(1, ceil(this * source sentences))
+    excess_penalty: 0.5     # per proverb beyond the allowance
+    repeat_penalty: 0.5     # per extra occurrence of the same proverb
+  meaning:
+    # Similarity of source and completion, with added proverbs replaced by their paraphrases.
+    low: 0.5
+    high: 0.9
+  fit:
+    # Similarity of a proverb's paraphrase and the source, or its best sentence.
+    low: 0.2
+    high: 0.6
+  integration:
+    # Source words a proverb should replace; 0 removed words earns no proverb credit.
+    min_removed_words_per_proverb: 3
+  length:
+    # Ratio of completion to source length in characters; outside this band costs up to -1.
+    min_ratio: 0.6
+    max_ratio: 1.8
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: all-linear
+
+# Passed to trl.GRPOConfig as is. seed, bf16, fp16, use_cpu, output_dir and reward_weights are
+# set by the code from the seed, the detected device, the paths config and reward.weights.
+grpo:
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 2
+  num_generations: 8
+  max_completion_length: 256
+  temperature: 0.9
+  beta: 0.04
+  scale_rewards: group
+  logging_steps: 5
+  save_strategy: steps
+  save_steps: 25
+  save_total_limit: 3
+  report_to: none
+  log_completions: true
+  gradient_checkpointing: true
+
+generation:
+  # Greedy decoding, so dev and test generations are deterministic given the model.
+  max_new_tokens: 256
+  do_sample: false
+  batch_size: 8
+
+evaluation:
+  bootstrap_resamples: 10000
+  confidence: 0.95
+
+# `run.py train --smoke`: the same pipeline, cut down to run on a laptop CPU in minutes.
+smoke:
+  train_limit: 4
+  grpo:
+    max_steps: 2
+    num_generations: 2
+    per_device_train_batch_size: 2
+    gradient_accumulation_steps: 1
+    max_completion_length: 32
+    logging_steps: 1
+    save_steps: 1
+    log_completions: false
+  generation:
+    max_new_tokens: 32
+    batch_size: 2

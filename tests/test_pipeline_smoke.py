@@ -1,0 +1,178 @@
+"""End-to-end smoke test on CPU: train, resume, generate and evaluate with a tiny random model.
+
+Nonsense lexicon and texts in a temp directory; nothing here is data or a result.
+"""
+from __future__ import annotations
+
+import json
+
+import pytest
+import yaml
+
+from spreekwoord.config import DEFAULT_TRAIN_CONFIG, load_train_config
+from spreekwoord.paths import ENV_OVERRIDE, REQUIRED_KEYS, load_paths
+from tiny_model import build_tiny_model
+
+LEXICON = [
+    {
+        "proverb_id": pid,
+        "canonical_form": form,
+        "variants": [],
+        "paraphrase": paraphrase,
+        "type": "test only",
+        "bekendheid": None,
+        "regio": None,
+        "source": "smoke test, not data",
+        "licence": "not applicable",
+    }
+    for pid, form, paraphrase in [
+        ("p1", "blorp de kwarg", "grompel met zorg"),
+        ("p2", "zwiep na vrol", "snabbel over de trap"),
+        ("p3", "knor zaf", "wiebel zonder einde"),
+    ]
+]
+
+
+def split_rows(split, n):
+    return [
+        {
+            "text_id": f"{split}{i}",
+            "text": f"Zij grompelt {i} keer met zorg. Daarna snabbelt zij.",
+            "persona_id": "x",
+            "topic": "y",
+            "split": split,
+        }
+        for i in range(n)
+    ]
+
+
+def write_jsonl(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def tiny_model(tmp_path_factory):
+    return build_tiny_model(tmp_path_factory.mktemp("tiny_model"))
+
+
+@pytest.fixture
+def workspace(tmp_path, monkeypatch, tiny_model):
+    locations = {key: str(tmp_path / key) for key in REQUIRED_KEYS}
+    locations["lexicon"] = str(tmp_path / "lexicon.jsonl")
+    for name in ("train", "dev", "test"):
+        locations[f"split_{name}"] = str(tmp_path / "splits" / f"{name}.jsonl")
+    config_path = tmp_path / "paths.yaml"
+    config_path.write_text(yaml.safe_dump(locations), encoding="utf-8")
+    monkeypatch.setenv(ENV_OVERRIDE, str(config_path))
+
+    write_jsonl(tmp_path / "lexicon.jsonl", LEXICON)
+    for name, n in (("train", 4), ("dev", 3), ("test", 2)):
+        write_jsonl(tmp_path / "splits" / f"{name}.jsonl", split_rows(name, n))
+
+    config = load_train_config(DEFAULT_TRAIN_CONFIG)
+    config["run_name"] = "smoke-test"
+    config["embedder"] = {"backend": "hashing"}
+    config["retrieval"]["method"] = "tfidf"
+    config["retrieval"]["min_score"] = None
+    config["model"] = {"name_or_path": str(tiny_model), "revision": None}
+    config["grpo"].update(
+        {
+            "max_steps": 2,
+            "num_generations": 2,
+            "per_device_train_batch_size": 2,
+            "gradient_accumulation_steps": 1,
+            "max_completion_length": 8,
+            "logging_steps": 1,
+            "save_steps": 1,
+            "save_total_limit": 1,
+            "report_to": "none",
+            "log_completions": False,
+            "gradient_checkpointing": False,
+        }
+    )
+    config["generation"].update({"max_new_tokens": 8, "batch_size": 2})
+    return config
+
+
+def test_train_resume_generate_evaluate(workspace):
+    from spreekwoord.evaluation import evaluate
+    from spreekwoord.generation import generate
+    from spreekwoord.training import train
+
+    config = workspace
+    run_dir = train(config)
+    outputs = load_paths()["outputs_dir"]
+    assert run_dir == outputs / "runs" / "smoke-test"
+    assert (run_dir / "adapter" / "adapter_config.json").exists()
+    meta = yaml.safe_load((run_dir / "run_meta.yaml").read_text(encoding="utf-8"))
+    assert meta["seed"] == config["seed"]
+    assert meta["config"]["run_name"] == "smoke-test"
+    assert "commit" in meta["git"]
+    assert meta["sessions"][0]["device"]["type"] == "cpu"
+    assert meta["sessions"][0]["resumed_from"] is None
+    assert meta["sessions"][0]["global_step"] == 2
+
+    # A second session continues from the last checkpoint instead of starting over.
+    config["grpo"]["max_steps"] = 3
+    with pytest.raises(ValueError, match="config"):
+        train(config)  # a changed config needs an explicit decision
+    train(config, allow_config_change=True)
+    meta = yaml.safe_load((run_dir / "run_meta.yaml").read_text(encoding="utf-8"))
+    assert len(meta["sessions"]) == 2
+    assert meta["sessions"][1]["resumed_from"].endswith("checkpoint-2")
+    assert meta["sessions"][1]["global_step"] == 3
+
+    generations = generate(config, "dev", adapter=run_dir / "adapter")
+    rows = [json.loads(line) for line in generations.read_text(encoding="utf-8").splitlines()]
+    assert [r["text_id"] for r in rows] == ["dev0", "dev1", "dev2"]
+    assert all(isinstance(r["completion"], str) for r in rows)
+    assert all(r["candidate_ids"] for r in rows)
+    assert (generations.parent / (generations.name + ".meta.yaml")).exists()
+
+    # Running again resumes and does not duplicate rows.
+    generate(config, "dev", adapter=run_dir / "adapter")
+    assert len(generations.read_text(encoding="utf-8").splitlines()) == 3
+
+    report_path = evaluate(generations, config)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["n"] == 3
+    for key in ("proverbs", "meaning", "fit", "integration", "length", "total"):
+        assert key in report["mean"]
+    assert (report_path.parent / (report_path.name + ".meta.yaml")).exists()
+
+
+def test_compare_writes_an_interval_for_each_metric(workspace):
+    from spreekwoord.evaluation import compare, evaluate
+    from spreekwoord.generation import generate
+
+    scores = evaluate(generate(workspace, "dev", adapter=None), workspace).with_name("dev.scores.jsonl")
+    report = json.loads(compare(scores, scores, workspace).read_text(encoding="utf-8"))
+    assert report["n"] == 3
+    # A model compared with itself has a difference of exactly zero.
+    assert report["metrics"]["total"]["difference"] == 0.0
+    assert report["metrics"]["total"]["ci_low"] == report["metrics"]["total"]["ci_high"] == 0.0
+
+
+def test_test_split_needs_the_final_flag(workspace):
+    from spreekwoord.generation import generate
+
+    with pytest.raises(PermissionError):
+        generate(workspace, "test", adapter=None)
+
+
+def test_baseline_generation_without_adapter(workspace):
+    from spreekwoord.generation import generate
+
+    path = generate(workspace, "dev", adapter=None, limit=1)
+    assert "base" in path.parent.name
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_retrieve_writes_candidates(workspace):
+    from spreekwoord.retrieval import retrieve_split
+
+    path = retrieve_split(workspace, "dev")
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 3 and rows[0]["candidate_ids"][0] == "p1"
+    assert (path.parent / (path.name + ".meta.yaml")).exists()

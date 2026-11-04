@@ -1,0 +1,194 @@
+"""GRPO training with trl 1.17.1 and a LoRA adapter.
+
+Built for sessions that can stop at any time (Colab): checkpoints go to
+<outputs_dir>/runs/<run_name>/checkpoints, and a new session with the same config resumes from the
+last one. Each session is recorded in run_meta.yaml with its device and the step it reached.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from spreekwoord.config import config_hash
+from spreekwoord.paths import load_paths
+
+DATASET_COLUMNS = ("prompt", "text_id", "source_text", "candidate_ids", "source_proverb_ids")
+
+
+def run_dir_for(config: dict[str, Any]) -> Path:
+    return load_paths()["outputs_dir"] / "runs" / config["run_name"]
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def _features():
+    from datasets import Features, List, Value
+
+    return Features(
+        {
+            "prompt": List({"role": Value("string"), "content": Value("string")}),
+            "text_id": Value("string"),
+            "source_text": Value("string"),
+            "candidate_ids": List(Value("string")),
+            "source_proverb_ids": List(Value("string")),
+        }
+    )
+
+
+def build_dataset(config: dict[str, Any], split: str, limit: int | None = None):
+    from datasets import Dataset
+
+    from spreekwoord.data import read_split
+    from spreekwoord.examples import build_examples
+    from spreekwoord.retrieval import build_retriever
+
+    rows = read_split(split)
+    if limit is not None:
+        rows = rows[:limit]
+    if not rows:
+        raise ValueError(f"the {split} split is empty")
+    examples = build_examples(rows, build_retriever(config), config["prompt"])
+    return Dataset.from_list(examples, features=_features())
+
+
+def load_tokenizer(name_or_path: str, revision: str | None = None):
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(name_or_path, revision=revision)
+    tokenizer.padding_side = "left"
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    return tokenizer
+
+
+def load_model(name_or_path: str, revision: str | None, dtype_name: str):
+    import torch
+    from transformers import AutoModelForCausalLM
+
+    return AutoModelForCausalLM.from_pretrained(
+        name_or_path, revision=revision, dtype=getattr(torch, dtype_name)
+    )
+
+
+def last_complete_checkpoint(folder: Path) -> str | None:
+    """The newest checkpoint that finished saving. The Trainer writes trainer_state.json last, while
+    get_last_checkpoint would also pick a folder cut off by a disconnect."""
+    found = [
+        (int(path.name.removeprefix("checkpoint-")), path)
+        for path in folder.glob("checkpoint-*")
+        if path.name.removeprefix("checkpoint-").isdigit() and (path / "trainer_state.json").is_file()
+    ]
+    return str(max(found)[1]) if found else None
+
+
+def _load_meta(path: Path) -> dict[str, Any] | None:
+    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _save_meta(path: Path, meta: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(yaml.safe_dump(meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    tmp.replace(path)  # atomic, so a disconnect never leaves a half-written file
+
+
+def train(
+    config: dict[str, Any], *, train_limit: int | None = None, allow_config_change: bool = False
+) -> Path:
+    from peft import LoraConfig
+    from transformers import set_seed
+    from trl import GRPOConfig, GRPOTrainer
+
+    from spreekwoord.device import detect_device, precision_settings
+    from spreekwoord.reward import make_reward_funcs
+    from spreekwoord.data import read_lexicon
+    from spreekwoord.runmeta import git_state, run_metadata
+    from spreekwoord.semantic import build_embedder
+
+    run_dir = run_dir_for(config)
+    meta_path = run_dir / "run_meta.yaml"
+    checkpoints = run_dir / "checkpoints"
+    digest = config_hash(config)
+
+    meta = _load_meta(meta_path)
+    if meta is not None and meta.get("config_hash") != digest:
+        if not allow_config_change:
+            raise ValueError(
+                f"{run_dir} was started with a different config (hash {meta.get('config_hash')}, now "
+                f"{digest}). Use a new run_name, or pass --allow-config-change to resume anyway."
+            )
+        meta.setdefault("config_changes", []).append(
+            {"at": _now(), "from_hash": meta.get("config_hash"), "to_hash": digest, "previous_config": meta["config"]}
+        )
+        meta["config"], meta["config_hash"] = config, digest
+    if meta is None:
+        meta = run_metadata(
+            config,
+            step="train",
+            config_hash=digest,
+            sessions=[],
+        )
+
+    seed = config["seed"]
+    set_seed(seed)
+    device = detect_device()
+    precision = precision_settings(device)
+
+    dataset = build_dataset(config, "train", limit=train_limit)
+    model_cfg = config["model"]
+    tokenizer = load_tokenizer(model_cfg["name_or_path"], model_cfg.get("revision"))
+    model = load_model(model_cfg["name_or_path"], model_cfg.get("revision"), precision["model_dtype"])
+    paraphrases = {entry["proverb_id"]: entry["paraphrase"] for entry in read_lexicon()}
+    reward_funcs, reward_weights = make_reward_funcs(
+        config["reward"], paraphrases=paraphrases, embedder=build_embedder(config["embedder"])
+    )
+
+    args = GRPOConfig(
+        output_dir=str(checkpoints),
+        seed=seed,
+        data_seed=seed,
+        bf16=precision["bf16"],
+        fp16=precision["fp16"],
+        use_cpu=precision["use_cpu"],
+        reward_weights=reward_weights,
+        **config["grpo"],
+    )
+    trainer = GRPOTrainer(
+        model=model,
+        reward_funcs=reward_funcs,
+        args=args,
+        train_dataset=dataset,
+        processing_class=tokenizer,
+        peft_config=LoraConfig(task_type="CAUSAL_LM", **config["lora"]),
+    )
+
+    last = last_complete_checkpoint(checkpoints)
+    session = {
+        "started": _now(),
+        "git": git_state(),  # a resumed session may run on another commit than the first one
+        "device": device.as_dict(),
+        "precision": precision,
+        "resumed_from": last,
+        "train_rows": len(dataset),
+        "status": "running",
+    }
+    meta["sessions"].append(session)
+    _save_meta(meta_path, meta)  # recorded before training, so a disconnect still leaves a trace
+
+    trainer.train(resume_from_checkpoint=last)
+
+    adapter_dir = run_dir / "adapter"
+    trainer.save_model(str(adapter_dir))
+    tokenizer.save_pretrained(str(adapter_dir))
+    (run_dir / "log_history.json").write_text(
+        json.dumps(trainer.state.log_history, indent=1, ensure_ascii=False), encoding="utf-8"
+    )
+    session.update({"ended": _now(), "global_step": trainer.state.global_step, "status": "completed"})
+    _save_meta(meta_path, meta)
+    return run_dir
