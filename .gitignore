@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data en modellen (te groot voor git)
+data/raw/
+models/
+*.pt
+*.bin
+
+# Geheimen
+.env
+
+# Besturingssysteem
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+# Basis
+numpy
+pandas
+scikit-learn
+
+# NLP / deep learning
+torch
+transformers
+datasets
+
+# Notebooks
+jupyter
