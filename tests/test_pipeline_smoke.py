@@ -3,6 +3,7 @@
 Nonsense lexicon and texts in a temp directory; nothing here is data or a result.
 """
 from __future__ import annotations
+from spreekwoord.device import detect_device
 
 import json
 
@@ -109,7 +110,7 @@ def test_train_resume_generate_evaluate(workspace):
     assert meta["seed"] == config["seed"]
     assert meta["config"]["run_name"] == "smoke-test"
     assert "commit" in meta["git"]
-    assert meta["sessions"][0]["device"]["type"] == "cpu"
+    assert meta["sessions"][0]["device"]["type"] == detect_device().type
     assert meta["sessions"][0]["resumed_from"] is None
     assert meta["sessions"][0]["global_step"] == 2
 
