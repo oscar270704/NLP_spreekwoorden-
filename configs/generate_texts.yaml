@@ -7,7 +7,7 @@ model:
   # If you change the model, also change input_texts in configs/data_sources.yaml.
   name_or_path: BramVanroy/fietje-2-chat
   # Real runs refuse to start until this is pinned to a Hub commit hash.
-  revision: null
+  revision: 461b0538e632b94603c7881c6dcf704bfec65900
 
 counts:
   train: 1000

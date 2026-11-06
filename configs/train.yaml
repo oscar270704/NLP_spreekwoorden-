@@ -12,14 +12,14 @@ model:
   # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
   name_or_path: Qwen/Qwen2.5-0.5B-Instruct
   # Pin a Hub commit hash before final runs, so a later upload cannot change the model.
-  revision: null
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
 
 embedder:
   # Used for the meaning and fit parts of the reward, and for retrieval. Check its model card.
   backend: transformer
   model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
   # Real runs refuse to start until this and model.revision are pinned to a Hub commit hash.
-  revision: null
+  revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
   device: auto
   batch_size: 32
   max_length: 256
