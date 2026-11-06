@@ -55,6 +55,7 @@ def evaluate(generations: Path, config: dict[str, Any]) -> Path:
         "new_proverbs_histogram": dict(sorted(Counter(n_new).items())),
         "mean_candidate_hits": mean(s["detail"]["candidate_hits"] for s in scored),
         "share_with_excess": mean(s["detail"]["excess"] > 0 for s in scored),
+        "share_with_dumped": mean(s["dumped"] > 0 for s in scored),
         "share_with_repeats": mean(s["detail"]["repeats"] > 0 for s in scored),
         "share_empty": mean(not r["completion"].strip() for r in rows),
         "share_unchanged": mean(r["completion"].strip() == r["source_text"].strip() for r in rows),

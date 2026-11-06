@@ -310,7 +310,7 @@ def total(*completions, source=SOURCE, candidates=("p1", "p2")):
         log_metric=logged.__setitem__,
     )
     assert all(isinstance(r, float) and math.isfinite(r) for r in rewards)
-    assert set(logged) == {f"reward_parts/{k}" for k in ("proverbs", "meaning", "fit", "integration", "length")}
+    assert set(logged) == {f"reward_parts/{k}" for k in ("proverbs", "meaning", "fit", "integration", "length", "dumped")}
     return rewards
 
 
@@ -332,6 +332,7 @@ def test_good_rewrite_has_the_expected_total():
         "De vis zwemt.",  # unrelated text
         "blorp de kwarg, zwiep na vrol.",  # only a list of proverbs
         "",  # nothing
+        "blorp de kwarg: hard werken aan je huis.",  # the candidate list copied
     ],
 )
 def test_good_rewrite_beats_every_shortcut(shortcut):
@@ -395,3 +396,25 @@ def test_integration_floor():
     text = f"{SOURCE} blorp de kwarg."
     settings = IntegrationSettings(min_removed_words_per_proverb=3, floor=0.25)
     assert integration_score(text, SOURCE, added(text, "p1", "blorp de kwarg"), settings) == 0.25
+
+
+# --- proverbs copied from the candidate list, as run v3 learned to do --------------------------
+
+
+def test_list_with_paraphrases_earns_nothing():
+    dumped = "blorp de kwarg: hard werken aan je huis. zwiep na vrol: de zee is blauw en koud."
+    good, bad = repo_total(GOOD_REWRITE, dumped)
+    assert bad <= 0.0 < good
+
+
+def test_proverb_followed_by_a_colon_is_dumped():
+    from spreekwoord.reward import is_dumped
+
+    text = "Hij zei blorp de kwarg: zo is het."
+    assert is_dumped(added(text, "p1", "blorp de kwarg")[0], text, "iets anders dan dit")
+
+
+def test_proverb_used_in_a_sentence_is_not_dumped():
+    from spreekwoord.reward import is_dumped
+
+    assert not is_dumped(added(GOOD_REWRITE, "p1", "blorp de kwarg")[0], GOOD_REWRITE, PARAPHRASES["p1"])

@@ -27,7 +27,7 @@ from typing import Any
 from spreekwoord import matching
 from spreekwoord.semantic import cosine
 
-COMPONENTS = ("proverbs", "meaning", "fit", "integration", "length")
+COMPONENTS = ("proverbs", "meaning", "fit", "integration", "length", "dumped")
 
 
 @dataclass(frozen=True)
@@ -143,6 +143,19 @@ def replace_spans(text: str, replacements: Sequence[tuple[Sequence[int], str]]) 
     return "".join(pieces)
 
 
+def _plain(text: str) -> str:
+    return " ".join(_WORD.findall(text.lower()))
+
+
+def is_dumped(match: Mapping[str, Any], completion: str, paraphrase: str) -> bool:
+    """A proverb copied from the candidate list instead of used in a sentence: it is followed by a
+    colon, or its paraphrase also appears in the completion."""
+    if completion[match["span"][1] :].lstrip().startswith(":"):
+        return True
+    words = _plain(paraphrase).split()
+    return len(words) >= 3 and " ".join(words[:4]) in _plain(completion)
+
+
 def meaning_score(
     completion: str,
     source: str,
@@ -240,6 +253,9 @@ def score_completion(
     matches = _matches(text)
     already = set(source_proverb_ids)
     added = [m for m in matches if m["proverb_id"] not in already]
+    dumped = {m["proverb_id"] for m in added if is_dumped(m, text, paraphrases[m["proverb_id"]])}
+    # A dumped proverb earns no credit and counts as excess; the meaning check still sees it.
+    matches = [m for m in matches if m["proverb_id"] not in dumped]
     fit_by_id = {
         pid: fit_score(paraphrases[pid], source_text, embedder, settings.fit)
         for pid in {m["proverb_id"] for m in added}
@@ -253,8 +269,9 @@ def score_completion(
         matches=matches,
         fit_by_id=fit_by_id,
     )
-    gain = proverbs["score"]
+    gain = proverbs["score"] - settings.proverb.excess_penalty * len(dumped)
     meaning = meaning_score(text, source_text, added, paraphrases, embedder, settings.meaning)
+    added = [m for m in added if m["proverb_id"] not in dumped]
     integration = integration_score(text, source_text, added, settings.integration)
     length = length_score(text, source_text, settings.length)
     total = (
@@ -268,6 +285,7 @@ def score_completion(
         "fit": mean(fit_by_id.values()) if fit_by_id else 0.0,
         "integration": integration,
         "length": length,
+        "dumped": float(len(dumped)),
         "total": float(total),
         "detail": {k: v for k, v in proverbs.items() if k != "score"},
         "matches": matches,

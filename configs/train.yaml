@@ -6,7 +6,7 @@
 seed: 13
 
 # Names the run folder under <outputs_dir>/runs/. Keep it fixed so a Colab session can resume.
-run_name: qwen2.5-0.5b-grpo-v3
+run_name: qwen2.5-0.5b-grpo-v4
 
 model:
   # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
@@ -44,8 +44,9 @@ prompt:
     Mogelijk passende spreekwoorden:
     {candidates}
 
-    Herschrijf de tekst hieronder. Vervang een deel van de tekst door minstens één spreekwoord uit de lijst dat past, en
-    behoud de betekenis. Geef alleen de herschreven tekst.
+    Herschrijf de tekst hieronder. Vervang een deel van een zin door minstens één spreekwoord uit de
+    lijst dat past, en behoud de rest van de tekst en de betekenis. Neem de lijst en de uitleg niet
+    over. Geef alleen de herschreven tekst.
 
     Tekst:
     {text}
@@ -68,7 +69,7 @@ reward:
     repeat_penalty: 0.5     # per extra occurrence of the same proverb
   meaning:
     # Similarity of source and completion, with added proverbs replaced by their paraphrases.
-    low: 0.5
+    low: 0.6
     high: 0.9
   fit:
     # Similarity of a proverb's paraphrase and the source, or its best sentence.
