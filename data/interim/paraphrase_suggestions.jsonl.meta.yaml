@@ -2,7 +2,9 @@ source: >-
   Parafrasevoorstellen gegenereerd door Claude (model claude-opus-5-5) in een
   chatsessie op 2026-11-04, uit eigen kennis van het model. De uitleg van
   woorden.org is NIET gebruikt. De vormen komen uit proverbs.jsonl (proverb_id).
-  Veld zekerheid: zeker | onzeker | onbekend (bij onbekend is de parafrase leeg).
+  Veld zekerheid: zeker | onzeker | gok | onbekend (bij onbekend is de parafrase
+  leeg). gok = op 2026-11-06 ingevuld op vraag van het team: een beste raming
+  zonder bron, mogelijk fout.
 licence: >-
   Modeloutput, door het projectteam vrij te gebruiken. Dit zijn voorstellen,
   geen annotaties: een mens kijkt elke parafrase na voor die naar
