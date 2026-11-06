@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -24,9 +25,19 @@ def _check_final(parser: argparse.ArgumentParser, args: argparse.Namespace) -> N
 
 def _check_real_run(args: argparse.Namespace, config: dict) -> None:
     if not args.smoke:
-        from spreekwoord.guards import require_real_run
+        from spreekwoord.guards import draft_lexicon_warning, require_real_run
 
         require_real_run(config)
+        warning = draft_lexicon_warning()
+        if warning:
+            print(warning, file=sys.stderr)
+
+
+def cmd_build_lexicon(args: argparse.Namespace) -> int:
+    from spreekwoord.lexicon_build import build_lexicon
+
+    print(build_lexicon(args.lexicon_config))
+    return 0
 
 
 def cmd_generate_texts(args: argparse.Namespace) -> int:
@@ -107,6 +118,9 @@ def build_parser() -> argparse.ArgumentParser:
         sub.add_argument("--config", default=None, help="train config (default: configs/train.yaml)")
         sub.set_defaults(func=func, parser=sub)
         return sub
+
+    lexicon = add("build-lexicon", cmd_build_lexicon, "Build the draft lexicon, as set in configs/lexicon.yaml.")
+    lexicon.add_argument("--lexicon-config", default=None, help="another settings file")
 
     texts = add("generate-texts", cmd_generate_texts, "Generate the input texts for all splits with a small LLM.")
     texts.add_argument("--smoke", action="store_true", help="a few texts under outputs; split files stay untouched")

@@ -33,6 +33,13 @@ def real_run_problems(config: dict[str, Any]) -> list[str]:
     return problems
 
 
+def draft_lexicon_warning() -> str | None:
+    lexicon = load_paths()["lexicon"]
+    if lexicon.name == "lexicon_draft.jsonl":
+        return f"WARNING: {lexicon.name} has unreviewed meanings. State this with any result from this run."
+    return None
+
+
 def require_real_run(config: dict[str, Any]) -> None:
     problems = real_run_problems(config)
     if problems:

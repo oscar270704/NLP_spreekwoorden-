@@ -27,6 +27,9 @@ def test_clean_setup_passes(clean):
 
 
 def test_stub_matcher_is_refused(monkeypatch):
+    from spreekwoord import matching_stub
+
+    monkeypatch.setattr(matching, "find_proverbs", matching_stub.find_proverbs)
     monkeypatch.setattr(runmeta, "git_state", lambda: {"commit": "c", "dirty": False, "error": None})
     assert any("stub" in p for p in guards.real_run_problems(CONFIG))
 
@@ -76,3 +79,10 @@ def test_last_complete_checkpoint_skips_a_folder_cut_off_by_a_disconnect(tmp_pat
 def test_empty_data_sources_are_refused(monkeypatch):
     monkeypatch.setattr(provenance, "load_data_sources", lambda: {"lexicon": {}, "input_texts": {}})
     assert any("data_sources.yaml" in p for p in guards.real_run_problems(CONFIG))
+
+
+def test_draft_lexicon_gets_a_warning(tmp_path, monkeypatch):
+    monkeypatch.setattr(guards, "load_paths", lambda: {"lexicon": tmp_path / "lexicon_draft.jsonl"})
+    assert "unreviewed" in guards.draft_lexicon_warning()
+    monkeypatch.setattr(guards, "load_paths", lambda: {"lexicon": tmp_path / "lexicon.jsonl"})
+    assert guards.draft_lexicon_warning() is None

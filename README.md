@@ -6,7 +6,7 @@ Project rules are in `AGENTS.md`, and the contract between the work streams is i
 
 ## How it works
 
-The project uses two kinds of input data. The lexicon, `data/gold/lexicon.jsonl`, contains Dutch proverbs and idioms with their meanings, scraped from [INPUT: website and licence], and retrieval, the matcher and the reward all use it. The input texts are ordinary Dutch texts generated automatically by Fietje 2 Chat, a 2.7-billion-parameter Dutch LLM, because no labelled pairs of texts and rewrites are needed. By default, we generate 1000 train, 100 dev and 200 test texts, with [INPUT: final numbers if you change them].
+The project uses two kinds of input data. The lexicon contains Dutch proverbs and idioms with their meanings, and retrieval, the matcher and the reward all use it. The forms are scraped from woorden.org, which has no open licence, so the data may not be published without permission. The meanings are for now unreviewed suggestions from Claude, in the draft `data/interim/lexicon_draft.jsonl`. The input texts are ordinary Dutch texts generated automatically by Fietje 2 Chat, a 2.7-billion-parameter Dutch LLM, because no labelled pairs of texts and rewrites are needed. By default, we generate 1000 train, 100 dev and 200 test texts, with [INPUT: final numbers if you change them].
 
 Each prompt combines a randomly chosen persona, topic, writing style and length of 2 to 5 sentences, and asks for literal language without proverbs, so the model has something to rewrite. Train, dev and test use different topics, so dev and test measure subjects the model didn't see in training. Texts that are cut off, not Dutch, nearly duplicates, or that contain a lexicon proverb or text-generator commentary are rejected. Valid texts are stored with `text_id`, `text`, `persona_id`, `topic` and `split`, while `configs/data_sources.yaml` records their source and licence (`cc-by-nc-4.0`, so no commercial use).
 
@@ -50,9 +50,27 @@ uv run python run.py evaluate --generations outputs/runs/<run_name>/generations-
 uv run python run.py compare --baseline outputs/runs/<run_name>/generations-base/test.scores.jsonl --model outputs/runs/<run_name>/generations-adapter/test.scores.jsonl
 ```
 
-`train`, `generate` and `evaluate` refuse to run without `--smoke` while the matcher is the stub, a data path points into `tests/fixtures`, `model.revision` or `embedder.revision` is not pinned, or the git tree has uncommitted changes.
+`train`, `generate` and `evaluate` refuse to run without `--smoke` while a required data source is missing, the matcher is the stub, a data path points into `tests/fixtures`, `model.revision` or `embedder.revision` is not pinned, or the git tree has uncommitted changes.
 
 Outputs go under `outputs_dir`, in `runs/<run_name>/`: `checkpoints/`, `adapter/`, `run_meta.yaml` (one entry per training session, with its device), `log_history.json` and `generations-<adapter>/`.
+
+### Lexicon
+
+```bash
+uv run python run.py build-lexicon
+```
+
+This combines `data/interim/proverbs.jsonl` with `paraphrase_suggestions.jsonl` into `data/interim/lexicon_draft.jsonl`. To change which meanings are used, edit `use_suggestions` in `configs/lexicon.yaml`, run the command again and commit the result:
+
+| `use_suggestions` | Meanings used |
+|---|---|
+| `[zeker]` (default) | Suggestions marked `zeker`, plus anything filled in by hand |
+| `[zeker, onzeker]` | Also suggestions marked `onzeker` |
+| `[]` | Only meanings filled in by hand in `proverbs.jsonl` |
+
+A meaning filled in by hand always wins. Once the meanings are checked, people copy the file to `data/gold/lexicon.jsonl`; then set `lexicon` to that path in `configs/paths.yaml` and `configs/paths.colab.yaml`. Real runs warn for as long as they use the draft, and results from it must say so.
+
+`find_proverbs` (`src/spreekwoord/matcher.py`) ignores capitals and accents, and handles alternatives, optional parts, placeholders and verbs that are conjugated or moved. It cannot tell literal from figurative use.
 
 ### Input texts
 
@@ -63,7 +81,7 @@ uv run python run.py generate-texts --smoke   # a few texts under outputs; split
 uv run python run.py generate-texts           # needs a pinned model.revision and a clean git tree
 ```
 
-Add `--no-proverb-filter` if the lexicon does not exist yet. On Colab, output goes to Drive in `generated_texts/` and also to the split files in `/content`, which disappear with the runtime. Copy the three files from Drive to `data/interim/splits/` in your checkout, then commit them. The default model has licence cc-by-nc-4.0, which does not allow commercial use.
+On Colab, output goes to Drive in `generated_texts/` and also to the split files in `/content`, which disappear with the runtime. Copy the three files from Drive to `data/interim/splits/` in your checkout, then commit them. The default model has licence cc-by-nc-4.0, which does not allow commercial use.
 
 ### Smoke run on a CPU laptop
 

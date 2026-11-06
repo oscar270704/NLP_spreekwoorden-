@@ -1,0 +1,14 @@
+# How `run.py build-lexicon` makes the draft lexicon. Change a value here, run the command again and
+# commit the result. A meaning filled in by hand in proverbs.jsonl always wins over a suggestion.
+proverbs: data/interim/proverbs.jsonl
+suggestions: data/interim/paraphrase_suggestions.jsonl
+output: data/interim/lexicon_draft.jsonl
+
+# Which unreviewed suggestions may be used. Options: zeker, onzeker. Use [] for hand-written only.
+use_suggestions: [zeker]
+
+# Used when `type` is empty in proverbs.jsonl. The pipeline does not read this value.
+default_type: onbekend
+
+licence: woorden.org heeft geen open licentie (alle rechten voorbehouden); niet publiceren zonder toestemming
+suggestion_note: "betekenis: niet nagekeken voorstel van claude-opus-5-5"
