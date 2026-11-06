@@ -2,8 +2,10 @@
 # Real runs refuse to start while a required value below is empty. Never fill in a guess.
 lexicon:
   # The forms come from this site. The meanings are unreviewed suggestions; see configs/lexicon.yaml.
+  # Full citation and licence notes: docs/sources.md.
   site: woorden.org
   url: https://www.woorden.org/spreekwoord.php
+  citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
   licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder toestemming van woorden.org
   meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve wat in proverbs.jsonl is ingevuld
 input_texts:
