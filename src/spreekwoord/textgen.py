@@ -24,6 +24,7 @@ from spreekwoord.schema import validate_split_row
 DEFAULT_TEXTGEN_CONFIG = REPO_ROOT / "configs" / "generate_texts.yaml"
 SPLITS = ("train", "dev", "test")
 _WORD = re.compile(r"\w+")
+_SENTENCE_END = re.compile(r"[.!?…]+(?=\s|$)")
 _META_START = re.compile(
     r"^(hier is|hieronder|natuurlijk|zeker|tekst:|titel:|onderwerp:|beste lezer)", re.IGNORECASE
 )
@@ -55,6 +56,12 @@ def apply_textgen_smoke(config: Mapping[str, Any]) -> dict[str, Any]:
 def clean_text(raw: str) -> str:
     text = " ".join(raw.split())
     return text.strip("\"'“”‘’ ")
+
+
+def trim_to_last_sentence(text: str) -> str:
+    """Drop an unfinished last sentence, as generation stops at a token limit. Unchanged if none ends."""
+    ends = list(_SENTENCE_END.finditer(text))
+    return text[: ends[-1].end()].strip() if ends else text
 
 
 def _words(text: str) -> list[str]:
@@ -210,7 +217,9 @@ def generate_texts(
         # Seeded by split and progress, so resuming after a stop does not repeat the same draws.
         rng = random.Random(f"{config['seed']}-{split}-{len(rows)}")
         attempts = 0
-        with output.open("a", encoding="utf-8") as handle:
+        with output.open("a", encoding="utf-8") as handle, (folder / "rejected.jsonl").open(
+            "a", encoding="utf-8"
+        ) as rejected_handle:
             while len(rows) < wanted:
                 if attempts >= limit:
                     raise RuntimeError(
@@ -224,7 +233,7 @@ def generate_texts(
                     attempts += 1
                     if len(rows) >= wanted:
                         break
-                    text = clean_text(raw)
+                    text = trim_to_last_sentence(clean_text(raw))
                     reason = rejection_reason(text, filters) if text else "empty"
                     words = set(_words(text))
                     if reason is None and has_proverb(text):
@@ -235,6 +244,10 @@ def generate_texts(
                         reason = "near_duplicate"
                     if reason:
                         rejected[reason] += 1
+                        rejected_handle.write(
+                            json.dumps({"split": split, "reason": reason, "raw": raw}, ensure_ascii=False) + "\n"
+                        )
+                        rejected_handle.flush()
                         continue
                     row = {
                         "text_id": f"{split}-{len(rows):05d}",

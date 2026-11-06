@@ -77,4 +77,4 @@ filters:
 # `run.py generate-texts --smoke`: writes under outputs only, and never touches the split files.
 smoke:
   counts: {train: 2, dev: 1, test: 1}
-  generation: {max_new_tokens: 80, batch_size: 2}
+  generation: {batch_size: 2}

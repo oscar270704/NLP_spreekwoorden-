@@ -205,3 +205,25 @@ def test_load_generator_samples_with_a_real_tiny_model(tmp_path):
     }
     outputs = load_generator(config)(["een", "twee"])
     assert len(outputs) == 2 and all(isinstance(text, str) for text in outputs)
+
+
+def test_unfinished_last_sentence_is_dropped(workspace):
+    source = itertools.chain(
+        (f"{text} En toen ging hij nog even" for text in unique_texts()),
+    )
+    run(generator=fake_generator(source=source))
+    assert all(r["text"].endswith(".") for r in read_split("train"))
+
+
+def test_text_without_a_sentence_end_stays_as_it_is():
+    from spreekwoord.textgen import trim_to_last_sentence
+
+    assert trim_to_last_sentence("Geen einde hier") == "Geen einde hier"
+    assert trim_to_last_sentence("Een zin. En dan") == "Een zin."
+
+
+def test_rejected_texts_are_kept_for_inspection(workspace):
+    with pytest.raises(RuntimeError):
+        run(generator=fake_generator(source=itertools.repeat("te kort")))
+    rows = (workspace / "outputs_dir" / "generated_texts" / "rejected.jsonl").read_text(encoding="utf-8").splitlines()
+    assert json.loads(rows[0]) == {"split": "train", "reason": "length", "raw": "te kort"}
