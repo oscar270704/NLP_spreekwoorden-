@@ -354,3 +354,44 @@ def test_reward_config_must_name_every_weight():
         make_reward_funcs(
             {**REWARD_CONFIG, "weights": {"proverbs": 1.0}}, paraphrases=PARAPHRASES, embedder=TopicEmbedder()
         )
+
+
+# --- the settings in configs/train.yaml, after run v1 converged to copying -----------------------
+
+
+def repo_total(*completions):
+    from spreekwoord.config import load_train_config
+
+    [func], _ = make_reward_funcs(load_train_config()["reward"], paraphrases=PARAPHRASES, embedder=TopicEmbedder())
+    n = len(completions)
+    return func(
+        completions=[[{"role": "assistant", "content": c}] for c in completions],
+        source_text=[SOURCE] * n,
+        candidate_ids=[["p1", "p2"]] * n,
+        source_proverb_ids=[[]] * n,
+    )
+
+
+def test_copying_earns_nothing():
+    assert repo_total(SOURCE) == [0.0]
+
+
+def test_texts_without_proverbs_give_no_pull_towards_copying():
+    copy, changed = repo_total(SOURCE, "Hij werkt heel hard aan dat oude huis.")
+    assert copy == changed == 0.0
+
+
+def test_credit_rises_from_copying_to_pasting_to_replacing():
+    copy, pasted, replaced = repo_total(SOURCE, f"{SOURCE} blorp de kwarg.", GOOD_REWRITE)
+    assert copy < pasted < replaced
+
+
+def test_a_proverb_that_changes_the_meaning_still_earns_nothing():
+    # At most a small length penalty remains, as this short text falls just below the length band.
+    assert repo_total("Hij zal zwiep na vrol.")[0] <= 0.0
+
+
+def test_integration_floor():
+    text = f"{SOURCE} blorp de kwarg."
+    settings = IntegrationSettings(min_removed_words_per_proverb=3, floor=0.25)
+    assert integration_score(text, SOURCE, added(text, "p1", "blorp de kwarg"), settings) == 0.25

@@ -7,8 +7,8 @@
   replaced by its paraphrase. It multiplies the rest, so proverbs cannot buy back lost meaning.
 - gain: credit per added proverb, scaled by how well its paraphrase fits the source, with
   diminishing returns, a density allowance, and penalties for excess and repeats.
-- integration (0..1): how much source wording the proverbs replaced. Pasting a proverb next to an
-  unchanged source scores 0, so that shortcut earns no proverb credit.
+- integration (floor..1): how much source wording the proverbs replaced. Pasting a proverb next to an
+  unchanged source earns only the floor, so replacing wording always pays more.
 - length (-1..0): penalty outside a length-ratio band; -1 for an empty completion.
 
 Known limits: embeddings can miss negation ("wel" against "niet"), and a completion can still drop
@@ -54,6 +54,7 @@ class ScaleSettings:
 @dataclass(frozen=True)
 class IntegrationSettings:
     min_removed_words_per_proverb: int
+    floor: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -178,7 +179,8 @@ def integration_score(
     source_words = Counter(_WORD.findall(source.lower()))
     kept_words = Counter(_WORD.findall(remainder.lower()))
     removed = sum((source_words - kept_words).values())
-    return min(1.0, removed / (settings.min_removed_words_per_proverb * n_new))
+    share = min(1.0, removed / (settings.min_removed_words_per_proverb * n_new))
+    return settings.floor + (1.0 - settings.floor) * share
 
 
 def length_score(completion: str, source: str, settings: LengthSettings) -> float:

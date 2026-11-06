@@ -6,7 +6,7 @@
 seed: 13
 
 # Names the run folder under <outputs_dir>/runs/. Keep it fixed so a Colab session can resume.
-run_name: qwen2.5-0.5b-grpo-v1
+run_name: qwen2.5-0.5b-grpo-v2
 
 model:
   # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
@@ -28,7 +28,7 @@ retrieval:
   # `embedding` compares meaning through the embedder. `tfidf` compares letters and is the simple
   # baseline; it uses analyzer and ngram_range. The index is built from the lexicon only.
   method: embedding
-  top_k: 8
+  top_k: 3
   min_score: 0.2          # candidates below this are dropped, so unrelated proverbs are not proposed
   analyzer: char_wb
   ngram_range: [3, 5]
@@ -44,7 +44,7 @@ prompt:
     Mogelijk passende spreekwoorden:
     {candidates}
 
-    Herschrijf de tekst hieronder. Verwerk zoveel passende spreekwoorden als natuurlijk is, en
+    Herschrijf de tekst hieronder. Vervang een deel van de tekst door minstens één spreekwoord uit de lijst dat past, en
     behoud de betekenis. Geef alleen de herschreven tekst.
 
     Tekst:
@@ -54,7 +54,9 @@ reward:
   # total = meaning * (base + proverbs * integration * max(gain, 0))
   #         + proverbs * min(gain, 0) + length * length_penalty
   weights:
-    base: 0.5             # value of a faithful text without proverbs
+    # Value of a faithful text without proverbs. Run v1 used 0.5 and converged to copying the input:
+    # GRPO scales rewards per group, so even a small reward for copying stays a strong pull.
+    base: 0.0
     proverbs: 1.0
     length: 0.5
   proverb:
@@ -75,6 +77,8 @@ reward:
   integration:
     # Source words a proverb should replace; 0 removed words earns no proverb credit.
     min_removed_words_per_proverb: 3
+    # Share of the credit for a proverb that replaces nothing: a first step towards real rewrites.
+    floor: 0.25
   length:
     # Ratio of completion to source length in characters; outside this band costs up to -1.
     min_ratio: 0.6
