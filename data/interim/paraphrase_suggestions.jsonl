@@ -25,7 +25,7 @@
 {"proverb_id": "p0025", "canonical_form": "Achter de tralies", "paraphrase_suggestion": "In de gevangenis.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0026", "canonical_form": "Achter slot en grendel", "paraphrase_suggestion": "Goed opgesloten of veilig weggeborgen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0027", "canonical_form": "Achterin de fuik zit de paling", "paraphrase_suggestion": "Het beste komt pas op het einde.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0028", "canonical_form": "Achterom is kermis", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0028", "canonical_form": "Achterom is kermis", "paraphrase_suggestion": "Langs een omweg of in het geheim gebeurt het leukste.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0029", "canonical_form": "Achteruit gaan als een hollend paard", "paraphrase_suggestion": "Heel snel achteruitgaan of slechter worden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0030", "canonical_form": "Ad calendas graecas", "paraphrase_suggestion": "Nooit; uitgesteld tot een dag die nooit komt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0031", "canonical_form": "Ad interim", "paraphrase_suggestion": "Voorlopig, tijdelijk, bijvoorbeeld als vervanger.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -44,7 +44,7 @@
 {"proverb_id": "p0044", "canonical_form": "Alle havens schutten wind", "paraphrase_suggestion": "Overal kun je wel ergens bescherming vinden.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0045", "canonical_form": "Alle hens aan dek", "paraphrase_suggestion": "Iedereen moet meehelpen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0046", "canonical_form": "Alle hout is geen timmerhout", "paraphrase_suggestion": "Niet iedereen of alles is geschikt voor elke taak.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0047", "canonical_form": "Alle molens vangen wind", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0047", "canonical_form": "Alle molens vangen wind", "paraphrase_suggestion": "Iedereen probeert voordeel te halen waar het kan.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0048", "canonical_form": "Alle tij heeft zijn weertij", "paraphrase_suggestion": "Na tegenspoed komt weer voorspoed, en omgekeerd; alles keert.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0049", "canonical_form": "Alle vis is geen bakvis", "paraphrase_suggestion": "Niet alles is van even goede kwaliteit.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0050", "canonical_form": "Alle vloed heeft zijn weerloop", "paraphrase_suggestion": "Alles wat toeneemt, neemt ook weer af.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -74,24 +74,24 @@
 {"proverb_id": "p0074", "canonical_form": "Als de dood zijn voor iets", "paraphrase_suggestion": "Heel erg bang zijn voor iets.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0075", "canonical_form": "Als de ene blinde de ander leidt vallen ze beiden in de gracht", "paraphrase_suggestion": "Als iemand zonder kennis een ander zonder kennis leidt, loopt het slecht af.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0076", "canonical_form": "Als de ene hand de andere wast worden ze beide schoon", "paraphrase_suggestion": "Als mensen elkaar helpen, hebben ze er allebei voordeel van.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0077", "canonical_form": "Als de ganzen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0077", "canonical_form": "Als de ganzen", "paraphrase_suggestion": "Achter elkaar aan, zoals ganzen lopen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0078", "canonical_form": "Als de herder dwaalt dolen de schapen", "paraphrase_suggestion": "Als de leider fouten maakt, raken ook de volgelingen de weg kwijt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0079", "canonical_form": "Als de kalveren op het ijs dansen", "paraphrase_suggestion": "Nooit.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0080", "canonical_form": "Als de kan vol is, loopt zij over", "paraphrase_suggestion": "Op een bepaald moment is de grens bereikt en gaat het mis.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0081", "canonical_form": "Als de kat om de hete brij heen draaien", "paraphrase_suggestion": "Niet ter zake komen; om iets moeilijks heen praten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0082", "canonical_form": "Als de kat van honk is dansen de muizen op tafel", "paraphrase_suggestion": "Als het gezag afwezig is, doen de anderen wat ze willen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0083", "canonical_form": "Als de kat zich wast, komt er gewis een gast", "paraphrase_suggestion": "Volksgeloof: als de kat zich wast, krijg je bezoek.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0084", "canonical_form": "Als de maan vol is schijnt ze overal", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0084", "canonical_form": "Als de maan vol is schijnt ze overal", "paraphrase_suggestion": "Wie welvarend is, laat dat overal merken.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0085", "canonical_form": "Als de nood aan de man komt", "paraphrase_suggestion": "Wanneer het er echt op aankomt; in geval van nood.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0086", "canonical_form": "Als de nood het hoogste is, is de redding nabij", "paraphrase_suggestion": "Wanneer het het slechtst gaat, is hulp vaak dichtbij.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0087", "canonical_form": "Als de ragebol rust werkt de spin", "paraphrase_suggestion": "Als er niet wordt opgelet, krijgt het kwaad vrij spel.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0088", "canonical_form": "Als de rechte Adam komt gaat Eva mee", "paraphrase_suggestion": "Als de juiste persoon zich aandient, gaat de ander graag mee.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0089", "canonical_form": "Als de stok stijf staat is de uil gaan vliegen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0089", "canonical_form": "Als de stok stijf staat is de uil gaan vliegen", "paraphrase_suggestion": "Als je eindelijk klaar bent, is de kans al voorbij.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0090", "canonical_form": "Als de vis goedkoop is stinkt ze", "paraphrase_suggestion": "Wat erg goedkoop is, is vaak van slechte kwaliteit.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0091", "canonical_form": "Als de vos de passie preekt boer pas op je ganzen", "paraphrase_suggestion": "Als een sluw iemand vroom gaat praten, moet je oppassen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0092", "canonical_form": "Als de wijn is in de man, is de wijsheid in de kan", "paraphrase_suggestion": "Wie te veel drinkt, verliest zijn verstand.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0093", "canonical_form": "Als door een adder gebeten zijn", "paraphrase_suggestion": "Plotseling heftig en kwaad reageren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0094", "canonical_form": "Als door een repel getrokken", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0094", "canonical_form": "Als door een repel getrokken", "paraphrase_suggestion": "Volledig uitgeput.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0095", "canonical_form": "Als een blad van een boom veranderen/omkeren", "paraphrase_suggestion": "Plotseling en volledig van mening of gedrag veranderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0096", "canonical_form": "Als een blinde over de kleuren oordelen", "paraphrase_suggestion": "Oordelen over iets waar je geen verstand van hebt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0097", "canonical_form": "Als een bok op de haverkist", "paraphrase_suggestion": "Gretig en hebberig op iets afgaan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -128,7 +128,7 @@
 {"proverb_id": "p0128", "canonical_form": "Als het geen broertje is dan is het een zusje", "paraphrase_suggestion": "Het is het een of het ander; het verschil maakt weinig uit.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0129", "canonical_form": "Als het geld op is, is het kopen gedaan", "paraphrase_suggestion": "Zonder geld kun je niets meer kopen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0130", "canonical_form": "Als het hek van de dam is lopen de varkens in het koren", "paraphrase_suggestion": "Als de controle wegvalt, gaat iedereen zijn gang.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0131", "canonical_form": "Als het hemd scheurt dan heeft het een gat", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0131", "canonical_form": "Als het hemd scheurt dan heeft het een gat", "paraphrase_suggestion": "Wat eenmaal kapot is, blijft beschadigd.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0132", "canonical_form": "Als het huis volbouwd is breekt men de steigers af", "paraphrase_suggestion": "Wat je niet meer nodig hebt, laat je vallen, ook mensen die je geholpen hebben.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0133", "canonical_form": "Als het in de kajuit regent ,druipt het in de hut", "paraphrase_suggestion": "Als het de mensen bovenaan slecht gaat, voelen de mensen onderaan dat ook.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0134", "canonical_form": "Als het kalf verdronken is dempt men de put", "paraphrase_suggestion": "Pas maatregelen nemen nadat het ongeluk al gebeurd is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -139,7 +139,7 @@
 {"proverb_id": "p0139", "canonical_form": "Als het schip lek is, gaan de ratten van boord", "paraphrase_suggestion": "Als het misloopt, laten valse vrienden je in de steek.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0140", "canonical_form": "Als het tij verloopt verzet men de bakens", "paraphrase_suggestion": "Als de omstandigheden veranderen, moet je je aanpak aanpassen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0141", "canonical_form": "Als het varken zat is, gooit het de bak om", "paraphrase_suggestion": "Wie genoeg heeft, wordt ondankbaar of overmoedig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0142", "canonical_form": "Als het voeten heeft", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0142", "canonical_form": "Als het voeten heeft", "paraphrase_suggestion": "Als het lukt; als het goed verloopt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0143", "canonical_form": "Als het water zakt, kraakt het ijs", "paraphrase_suggestion": "Als de omstandigheden verslechteren, ontstaan er spanningen.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0144", "canonical_form": "Als Hollands welvaren", "paraphrase_suggestion": "Er gezond en blozend uitzien.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0145", "canonical_form": "Als honden konden bidden zou het kluiven regenen", "paraphrase_suggestion": "Wensen alleen helpt niet; anders kreeg iedereen wat hij wilde.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -150,7 +150,7 @@
 {"proverb_id": "p0150", "canonical_form": "Als je geschoren wordt, moet je stilzitten", "paraphrase_suggestion": "Als je benadeeld wordt, kun je het beter gelaten ondergaan.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0151", "canonical_form": "Als je hem een vinger geeft, neemt hij de hele hand", "paraphrase_suggestion": "Als je iemand iets toestaat, wil hij meteen veel meer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0152", "canonical_form": "Als je je pet ertegenaan gooit dan blijft hij hangen", "paraphrase_suggestion": "Het is er heel vies of plakkerig.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0153", "canonical_form": "Als je veel eet, dan ben je lelijk als je dood bent", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0153", "canonical_form": "Als je veel eet, dan ben je lelijk als je dood bent", "paraphrase_suggestion": "Je kunt beter matig eten.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0154", "canonical_form": "Als jut voor de haakmand staan", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0155", "canonical_form": "Als katten muizen, mauwen ze niet", "paraphrase_suggestion": "Wie echt bezig is, praat er niet over.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0156", "canonical_form": "Als klap op de vuurpijl", "paraphrase_suggestion": "Als hoogtepunt of afsluiter.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -212,7 +212,7 @@
 {"proverb_id": "p0212", "canonical_form": "Beter rapen aan eigen dis dan elders vlees of vis", "paraphrase_suggestion": "Eenvoudig eten thuis is beter dan luxe bij anderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0213", "canonical_form": "Beter ten halve gekeerd dan ten hele gedwaald", "paraphrase_suggestion": "Je keert beter halverwege om dan dat je helemaal verkeerd blijft gaan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0214", "canonical_form": "Beter thuis rapen eten dan elders gebraad", "paraphrase_suggestion": "Eenvoudig eten thuis is beter dan luxe bij anderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0215", "canonical_form": "Beter van een stad dan van een dorp", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0215", "canonical_form": "Beter van een stad dan van een dorp", "paraphrase_suggestion": "Afkomst uit de stad wordt hoger geacht dan uit het platteland.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0216", "canonical_form": "Beurs op de knip / Hand op de knip", "paraphrase_suggestion": "Zuinig zijn met geld; niet zomaar iets uitgeven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0217", "canonical_form": "Bezint eer ge begint", "paraphrase_suggestion": "Denk goed na voordat je aan iets begint.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0218", "canonical_form": "Bezoek en vis blijven drie dagen fris", "paraphrase_suggestion": "Bezoek dat te lang blijft, wordt vervelend, net als vis die te oud wordt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -233,7 +233,7 @@
 {"proverb_id": "p0233", "canonical_form": "Boompje groot, plantertje dood", "paraphrase_suggestion": "Wie een boom plant, ziet hem zelden helemaal volgroeid.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0234", "canonical_form": "Boter bij de vis", "paraphrase_suggestion": "Direct en contant betalen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0235", "canonical_form": "Botertje aan de boom zijn / het is botertje tot de boom", "paraphrase_suggestion": "Het gaat heel goed, alles loopt gesmeerd.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0236", "canonical_form": "Botten blijven platvis", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0236", "canonical_form": "Botten blijven platvis", "paraphrase_suggestion": "Mensen blijven wie ze zijn, ook al lijken ze iets anders.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0237", "canonical_form": "Bouw geen molen om een bak zaad", "paraphrase_suggestion": "Maak niet veel kosten of moeite voor iets wat weinig oplevert.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0238", "canonical_form": "Boven zijn theewater", "paraphrase_suggestion": "Een beetje dronken zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0239", "canonical_form": "Branden als een fakkel", "paraphrase_suggestion": "Heel fel en snel branden.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -387,9 +387,9 @@
 {"proverb_id": "p0387", "canonical_form": "De aard van het beestje", "paraphrase_suggestion": "Iemands aangeboren karakter, dat je niet kunt veranderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0388", "canonical_form": "De achilleshiel", "paraphrase_suggestion": "Iemands zwakke plek.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0389", "canonical_form": "De alfa en omega", "paraphrase_suggestion": "Het begin en het einde; het belangrijkste.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0390", "canonical_form": "De appel smaakt bomig", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0390", "canonical_form": "De appel smaakt bomig", "paraphrase_suggestion": "Iets heeft een bijsmaak van waar het vandaan komt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0391", "canonical_form": "De appel valt niet ver van de stam/boom", "paraphrase_suggestion": "Kinderen lijken op hun ouders.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0392", "canonical_form": "De bastaard van de graaf wordt later bisschop", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0392", "canonical_form": "De bastaard van de graaf wordt later bisschop", "paraphrase_suggestion": "Wie op een slinkse manier begint, kan toch hoog opklimmen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0393", "canonical_form": "De beer is los", "paraphrase_suggestion": "Nu breekt de chaos of het feest los.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0394", "canonical_form": "De berg heeft een muis gebaard", "paraphrase_suggestion": "Na veel ophef komt er maar heel weinig uit.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0395", "canonical_form": "De beste paarden staan op stal", "paraphrase_suggestion": "De beste mensen of dingen doen niet mee of blijven onbenut.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -404,7 +404,7 @@
 {"proverb_id": "p0404", "canonical_form": "De derde streng houdt de kabel", "paraphrase_suggestion": "Met een extra steun houdt iets het veel beter.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0405", "canonical_form": "De draad van Ariadne", "paraphrase_suggestion": "Een leidraad die je helpt uit een ingewikkelde situatie.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0406", "canonical_form": "De drager kan het beste zeggen waar de schoen wringt", "paraphrase_suggestion": "Wie het probleem zelf ervaart, weet het best wat er schort.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0407", "canonical_form": "De drempel is glad", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0407", "canonical_form": "De drempel is glad", "paraphrase_suggestion": "Een gevaarlijke situatie; je kunt makkelijk uitglijden.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0408", "canonical_form": "De druiven hangen te hoog", "paraphrase_suggestion": "Het doel is te hoog gegrepen, niet haalbaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0409", "canonical_form": "De druiven zijn zuur (zei de vos maar hij kon er niet bij)", "paraphrase_suggestion": "Wat je niet kunt krijgen, doe je af als iets wat je niet wilt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0410", "canonical_form": "De druk is van ketel", "paraphrase_suggestion": "De spanning of druk is weg.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -428,7 +428,7 @@
 {"proverb_id": "p0428", "canonical_form": "De gelegenheid maakt de dief", "paraphrase_suggestion": "Als stelen makkelijk gemaakt wordt, gaan mensen stelen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0429", "canonical_form": "De gestadige jager wint", "paraphrase_suggestion": "Wie volhoudt, bereikt zijn doel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0430", "canonical_form": "De gestage drup holt de steen (uit)", "paraphrase_suggestion": "Met geduld en volharding bereik je uiteindelijk veel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0431", "canonical_form": "De grote kaars gaat uit", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0431", "canonical_form": "De grote kaars gaat uit", "paraphrase_suggestion": "De belangrijkste persoon of steun valt weg.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0432", "canonical_form": "De grote vissen eten de kleine", "paraphrase_suggestion": "De machtigen buiten de zwakken uit.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0433", "canonical_form": "De groten rijden te paard en de kleinen hangen tussen hemel en aarde", "paraphrase_suggestion": "De machtigen ontsnappen aan straf, de kleinen worden gestraft.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0434", "canonical_form": "De gulden middenweg (houden/bewandelen/verkiezen)", "paraphrase_suggestion": "Een gematigde tussenweg kiezen en uitersten vermijden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -443,7 +443,7 @@
 {"proverb_id": "p0443", "canonical_form": "De hel breekt los", "paraphrase_suggestion": "Er barst plots een grote chaos of ruzie los.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0444", "canonical_form": "De heler is net zo goed als de steler", "paraphrase_suggestion": "Wie gestolen goed koopt of verbergt, is even schuldig als de dief.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0445", "canonical_form": "De huid van de beer niet verkopen voor hij geschoten is", "paraphrase_suggestion": "Niet rekenen op winst die je nog niet hebt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0446", "canonical_form": "De jongste schepen wijst het vonnis", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0446", "canonical_form": "De jongste schepen wijst het vonnis", "paraphrase_suggestion": "Wie het minst ervaren is, beslist.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0447", "canonical_form": "De jure et de facto", "paraphrase_suggestion": "Zowel volgens de wet als in werkelijkheid.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0448", "canonical_form": "De kap maakt de monnik niet", "paraphrase_suggestion": "Uiterlijk zegt niets over wie iemand werkelijk is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0449", "canonical_form": "De klop is er op", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -467,7 +467,7 @@
 {"proverb_id": "p0467", "canonical_form": "De omgekeerde wereld", "paraphrase_suggestion": "Een situatie waarin alles anders is dan normaal.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0468", "canonical_form": "De oude adam", "paraphrase_suggestion": "De oude, slechte gewoonten of neigingen van een mens.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0469", "canonical_form": "De paarden die de haver verdienen krijgen ze niet", "paraphrase_suggestion": "Wie het werk doet, krijgt vaak niet de beloning.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0470", "canonical_form": "De pastoor gaat voor en de dominee loopt met hem mee", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0470", "canonical_form": "De pastoor gaat voor en de dominee loopt met hem mee", "paraphrase_suggestion": "De ene volgt gedwee de andere, ook al zijn ze tegenstanders.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0471", "canonical_form": "De peer is nog niet rijp", "paraphrase_suggestion": "De zaak is nog niet klaar of rijp om te beslissen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0472", "canonical_form": "De pen is machtiger dan het zwaard", "paraphrase_suggestion": "Met woorden bereik je meer dan met geweld.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0473", "canonical_form": "De pot verwijt de ketel dat die zwart ziet", "paraphrase_suggestion": "Iemand verwijt een ander een fout die hij zelf ook maakt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -493,7 +493,7 @@
 {"proverb_id": "p0493", "canonical_form": "De wereld is een pijp kaneel ieder likt eraan maar krijgt niet veel", "paraphrase_suggestion": "Iedereen probeert iets van de wereld te krijgen, maar niemand krijgt veel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0494", "canonical_form": "De wereld is een schouwtoneel elk speelt zijn rol en krijgt zijn deel", "paraphrase_suggestion": "Het leven is als een toneelstuk waarin iedereen zijn rol speelt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0495", "canonical_form": "De wind waait uit een andere hoek", "paraphrase_suggestion": "De omstandigheden of meningen zijn veranderd.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0496", "canonical_form": "De zee is altijd zonder water", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0496", "canonical_form": "De zee is altijd zonder water", "paraphrase_suggestion": "Iets wat onmogelijk is; dat gebeurt nooit.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0497", "canonical_form": "Denken moet je aan een paard overlaten, dat heeft een groter hoofd", "paraphrase_suggestion": "Spottend tegen iemand die zegt \"ik dacht\": je moet niet denken, maar weten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0498", "canonical_form": "Denken moet je aan een paard overlaten, die hebben een groter hoofd", "paraphrase_suggestion": "Spottend tegen iemand die zegt \"ik dacht\": je moet niet denken, maar weten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0499", "canonical_form": "Denkt aleer gij doende zijt en doende denkt dan nog. (Guido Gezelle)", "paraphrase_suggestion": "Denk goed na voordat je iets doet, en blijf nadenken terwijl je het doet.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -553,7 +553,7 @@
 {"proverb_id": "p0553", "canonical_form": "Een ketting is niet sterker dan de zwakste schakel", "paraphrase_suggestion": "Een geheel is maar zo sterk als het zwakste onderdeel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0554", "canonical_form": "Een kinderhand is gauw gevuld", "paraphrase_suggestion": "Een kind is met weinig al tevreden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0555", "canonical_form": "Een koperen bruiloft", "paraphrase_suggestion": "Een huwelijk dat 12,5 jaar duurt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0556", "canonical_form": "Een kruisje is genoeg voor een boterham uit het vuistje", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0556", "canonical_form": "Een kruisje is genoeg voor een boterham uit het vuistje", "paraphrase_suggestion": "Met weinig kun je al tevreden zijn.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0557", "canonical_form": "Een krul meer in zijn staart hebben dan een ander", "paraphrase_suggestion": "Zich beter of belangrijker voelen dan anderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0558", "canonical_form": "Een krul meer in zijn staart hebben dan een gewoon mens", "paraphrase_suggestion": "Zich beter of belangrijker voelen dan anderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0559", "canonical_form": "Eén kwade dag maakt de winter niet", "paraphrase_suggestion": "Eén slechte gebeurtenis maakt het geheel nog niet slecht.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -570,20 +570,20 @@
 {"proverb_id": "p0570", "canonical_form": "Een oorblazer", "paraphrase_suggestion": "Iemand die anderen kwaad influistert.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0571", "canonical_form": "Een oud voerman hoort nog graag het klappen van de zweep", "paraphrase_suggestion": "Wie een beroep heeft opgegeven, blijft het graag van dichtbij volgen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0572", "canonical_form": "Een oude rot in het vak (zijn)", "paraphrase_suggestion": "Iemand met veel ervaring in zijn beroep.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0573", "canonical_form": "Een pakje wordt een zakje", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0573", "canonical_form": "Een pakje wordt een zakje", "paraphrase_suggestion": "Kleine dingen worden vanzelf groter.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0574", "canonical_form": "Eén rotte appel in de mand, maakt al het gave fruit te schand", "paraphrase_suggestion": "Eén slecht persoon kan een hele groep bederven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0575", "canonical_form": "Een spiering is vis als er anders niet is", "paraphrase_suggestion": "Als er niets beters is, ben je met weinig tevreden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0576", "canonical_form": "Een vliegende kraai/vogel vangt/vindt altijd wat", "paraphrase_suggestion": "Wie actief is en rondkijkt, vindt altijd wel iets.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0577", "canonical_form": "Een zondagse steek houdt geen week", "paraphrase_suggestion": "Wat haastig of slordig gemaakt is, houdt niet lang.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0578", "canonical_form": "Eens gezegd, blijft gezegd", "paraphrase_suggestion": "Wat je gezegd hebt, kun je niet meer terugnemen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0579", "canonical_form": "Eer is teer", "paraphrase_suggestion": "Een goede naam is kwetsbaar en snel beschadigd.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0580", "canonical_form": "Eet geen paaseieren op goede vrijdag", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0580", "canonical_form": "Eet geen paaseieren op goede vrijdag", "paraphrase_suggestion": "Vier niet te vroeg feest.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0581", "canonical_form": "Eind goed, al goed", "paraphrase_suggestion": "Als het goed afloopt, is alles goed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0582", "canonical_form": "Elk zijn meug, zei de boer en hij at paardenkeutels in plaats van vijgen", "paraphrase_suggestion": "Over smaak valt niet te twisten; iedereen heeft zijn eigen voorkeur.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0583", "canonical_form": "Elke dag een draadje is een hemdsmouw in een jaar", "paraphrase_suggestion": "Met elke dag een beetje bereik je na een tijd veel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0584", "canonical_form": "Er is geen ijs of het kost mensenvleis", "paraphrase_suggestion": "Elk jaar met ijs eist ook slachtoffers.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0585", "canonical_form": "Er is meer dan een koe die blaar/bles heet", "paraphrase_suggestion": "Er zijn meer mensen of dingen met dezelfde naam.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0586", "canonical_form": "Er is meer gelijk dan eigen gelijk", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0586", "canonical_form": "Er is meer gelijk dan eigen gelijk", "paraphrase_suggestion": "Ook anderen kunnen gelijk hebben.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0587", "canonical_form": "Gedeeld geheim, verloren geheim", "paraphrase_suggestion": "Een geheim dat je deelt, blijft niet lang geheim.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0588", "canonical_form": "Gedeelde smart is halve smart", "paraphrase_suggestion": "Als je verdriet deelt met iemand, wordt het minder zwaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0589", "canonical_form": "Geen bericht is goed bericht", "paraphrase_suggestion": "Als je niets hoort, is er waarschijnlijk niets mis.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -634,7 +634,7 @@
 {"proverb_id": "p0634", "canonical_form": "Het water komt op de dijk", "paraphrase_suggestion": "Het wordt ernstig; de toestand wordt kritiek.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0635", "canonical_form": "Het zilte nat", "paraphrase_suggestion": "De zee.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0636", "canonical_form": "Het zit eraan bij hem/haar", "paraphrase_suggestion": "Hij of zij heeft geld; hij of zij kan het betalen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0637", "canonical_form": "Hoe meer vis, hoe droever water", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0637", "canonical_form": "Hoe meer vis, hoe droever water", "paraphrase_suggestion": "Hoe meer er te verdelen is, hoe minder ieder krijgt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0638", "canonical_form": "Holle vaten klinken het hardst", "paraphrase_suggestion": "Wie het minst te zeggen heeft, maakt vaak het meeste lawaai.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0639", "canonical_form": "Homo homini lupus", "paraphrase_suggestion": "De mens is een wolf voor de mens; mensen doen elkaar kwaad.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0640", "canonical_form": "Honger maakt rauwe bonen zoet", "paraphrase_suggestion": "Wie honger heeft, is niet kieskeurig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -649,21 +649,21 @@
 {"proverb_id": "p0649", "canonical_form": "In het getouw", "paraphrase_suggestion": "Aan het werk; druk bezig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0650", "canonical_form": "Je bent om op te eten (met boter en suiker)", "paraphrase_suggestion": "Je bent heel schattig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0651", "canonical_form": "Je doet de boter in de pan, maar bakt er niks van", "paraphrase_suggestion": "Je maakt veel voorbereidingen, maar er komt niets van terecht.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0652", "canonical_form": "Je kan niet door een muur lopen, behalve als er een deur in zit", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0652", "canonical_form": "Je kan niet door een muur lopen, behalve als er een deur in zit", "paraphrase_suggestion": "Er is altijd een uitweg als je die zoekt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0653", "canonical_form": "Je uitkleden voor men naar bed gaat", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0654", "canonical_form": "Je woorden worden weer thuisgebracht", "paraphrase_suggestion": "Wat je over iemand zegt, komt hem toch ter ore.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0655", "canonical_form": "Jong te paard, oud te voet", "paraphrase_suggestion": "Wie jong veel uitgeeft, is op zijn oude dag arm.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0656", "canonical_form": "Jongens van Jan de Witt", "paraphrase_suggestion": "Mensen die alles kunnen oplossen, ook in moeilijke situaties.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0657", "canonical_form": "Kap en keuvel", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0657", "canonical_form": "Kap en keuvel", "paraphrase_suggestion": "Het hele religieuze uiterlijk; alles wat erbij hoort.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0658", "canonical_form": "Ketters wonen het dichtst bij de paus", "paraphrase_suggestion": "Wie het dichtst bij het gezag staat, heeft er vaak het minste ontzag voor.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0659", "canonical_form": "Keur baart angst", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0659", "canonical_form": "Keur baart angst", "paraphrase_suggestion": "Te veel keuze maakt het kiezen moeilijk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0660", "canonical_form": "Kijken als een hard geschilde aardappel", "paraphrase_suggestion": "Heel nors of chagrijnig kijken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0661", "canonical_form": "Kijken als Jonas in de walvis", "paraphrase_suggestion": "Benauwd of verbaasd kijken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0662", "canonical_form": "Komt men over de hond, dan komt men over de staart", "paraphrase_suggestion": "Als het moeilijkste deel gedaan is, lukt de rest ook.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0663", "canonical_form": "Komt tijd komt raad", "paraphrase_suggestion": "Na verloop van tijd vindt men wel een oplossing.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0664", "canonical_form": "Kunst baart gunst", "paraphrase_suggestion": "Wie iets goed kan, wordt gewaardeerd.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0665", "canonical_form": "Laat je linkerhand niet weten wat je rechterhand doet", "paraphrase_suggestion": "Doe goed zonder er ophef over te maken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0666", "canonical_form": "Lach als je begraven wordt", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0666", "canonical_form": "Lach als je begraven wordt", "paraphrase_suggestion": "Neem het leven luchtig, wat er ook gebeurt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0667", "canonical_form": "Landen verzanden, zanden verlanden", "paraphrase_suggestion": "Land en water veranderen voortdurend; niets blijft hetzelfde.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0668", "canonical_form": "Lapsus memoriae", "paraphrase_suggestion": "Een vergissing door het geheugen; iets vergeten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0669", "canonical_form": "Lector benevolente", "paraphrase_suggestion": "Welwillende lezer (aanspreking van de lezer).", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -726,7 +726,7 @@
 {"proverb_id": "p0726", "canonical_form": "Vasthouden aan een strootje", "paraphrase_suggestion": "Hoop houden op iets heel kleins.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0727", "canonical_form": "Vele handen maken licht werk", "paraphrase_suggestion": "Als veel mensen helpen, gaat het werk gemakkelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0728", "canonical_form": "Verandering van weide doet de koeien goed", "paraphrase_suggestion": "Afwisseling of een nieuwe omgeving doet iemand goed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0729", "canonical_form": "Visnamig", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0729", "canonical_form": "Visnamig", "paraphrase_suggestion": "Naar vis ruikend of smakend.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0730", "canonical_form": "Voeling houden met", "paraphrase_suggestion": "In contact blijven met iets of iemand.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0731", "canonical_form": "Volgens Bartjens", "paraphrase_suggestion": "Volgens de berekening; als je het precies uitrekent.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0732", "canonical_form": "Voor het zingen de kerk uit", "paraphrase_suggestion": "Seks stoppen vóór de zaadlozing.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -890,7 +890,7 @@
 {"proverb_id": "p0890", "canonical_form": "Achter het net vissen", "paraphrase_suggestion": "Te laat komen; de kans gemist hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0891", "canonical_form": "Achter iemand zoeken", "paraphrase_suggestion": "Iets kwaads van iemand vermoeden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0892", "canonical_form": "Achter iets zitten", "paraphrase_suggestion": "De oorzaak of aanstichter van iets zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0893", "canonical_form": "Achterna kakelen de kippen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0893", "canonical_form": "Achterna kakelen de kippen", "paraphrase_suggestion": "Achteraf weet iedereen het beter.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0894", "canonical_form": "Achteruit zeilen", "paraphrase_suggestion": "Achteruitgaan; slechter worden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0895", "canonical_form": "Acte de présence geven", "paraphrase_suggestion": "Even aanwezig zijn, zonder echt mee te doen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0896", "canonical_form": "Ad acta leggen", "paraphrase_suggestion": "Afsluiten; als afgehandeld opbergen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -984,7 +984,7 @@
 {"proverb_id": "p0984", "canonical_form": "Bij schering en inslag gebeuren", "paraphrase_suggestion": "Heel vaak gebeuren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0985", "canonical_form": "Bij Sint Joris in de kost zijn", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0986", "canonical_form": "Bij zijn positieven blijven", "paraphrase_suggestion": "Bij bewustzijn of helder van geest blijven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p0987", "canonical_form": "Bijl en blok zijn behouden", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p0987", "canonical_form": "Bijl en blok zijn behouden", "paraphrase_suggestion": "Het belangrijkste is gered.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p0988", "canonical_form": "Binnen de kortste keren", "paraphrase_suggestion": "Heel snel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0989", "canonical_form": "Binnen de lijntjes kleuren", "paraphrase_suggestion": "Zich netjes aan de regels houden; niet creatief zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p0990", "canonical_form": "Binnen de perken blijven", "paraphrase_suggestion": "Binnen de grenzen van het toelaatbare blijven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1047,7 +1047,7 @@
 {"proverb_id": "p1047", "canonical_form": "De aap binnen/weg hebben", "paraphrase_suggestion": "Iets eindelijk begrijpen (binnen) of verloren hebben (weg).", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1048", "canonical_form": "De aap vlooien", "paraphrase_suggestion": "Het geld verdelen of iemand uitkleden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1049", "canonical_form": "De aardappelen afgieten", "paraphrase_suggestion": "Plassen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1050", "canonical_form": "De aardappelen komen niet voor de eikenblaren", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1050", "canonical_form": "De aardappelen komen niet voor de eikenblaren", "paraphrase_suggestion": "Alles gebeurt op zijn tijd.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1051", "canonical_form": "De admiraal heeft geschoten", "paraphrase_suggestion": "Het is tijd om te gaan (of om het werk te stoppen).", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1052", "canonical_form": "De aftocht blazen", "paraphrase_suggestion": "Zich terugtrekken; opgeven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1053", "canonical_form": "De appel wegdragen/winnen", "paraphrase_suggestion": "Winnen; de prijs krijgen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1147,7 +1147,7 @@
 {"proverb_id": "p1147", "canonical_form": "De fiets aan de haak hangen", "paraphrase_suggestion": "Stoppen met wielrennen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1148", "canonical_form": "De fiolen van zijn toorn uitstorten", "paraphrase_suggestion": "Zijn woede laten blijken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1149", "canonical_form": "De gaande en komende man", "paraphrase_suggestion": "Alle bezoekers; iedereen die komt en gaat.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1150", "canonical_form": "De ganzen geloven niet dat de kuikens hooi eten", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1150", "canonical_form": "De ganzen geloven niet dat de kuikens hooi eten", "paraphrase_suggestion": "Wie iets niet zelf meemaakt, gelooft het niet.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1151", "canonical_form": "De gebeten hond zijn", "paraphrase_suggestion": "De schuld krijgen; de dupe zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1152", "canonical_form": "De gebraden haan uithangen", "paraphrase_suggestion": "De grote heer uithangen; opscheppen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1153", "canonical_form": "De gek in de mouw dragen", "paraphrase_suggestion": "Gek doen; zich dom voordoen.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1268,7 +1268,7 @@
 {"proverb_id": "p1268", "canonical_form": "De regen schuwen en in de sloot vallen", "paraphrase_suggestion": "Een klein probleem ontwijken en in een groter belanden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1269", "canonical_form": "De rokende vlaswiek niet uitblussen", "paraphrase_suggestion": "Wie zwak is, niet verder kapotmaken; iets kleins nog een kans geven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1270", "canonical_form": "De rollen omkeren", "paraphrase_suggestion": "De verhoudingen omdraaien.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1271", "canonical_form": "De rook kan het hangerijzer niet deren", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1271", "canonical_form": "De rook kan het hangerijzer niet deren", "paraphrase_suggestion": "Wie gehard is, heeft geen last van kleinigheden.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1272", "canonical_form": "De rotte appels uit de mand halen", "paraphrase_suggestion": "De slechte elementen uit een groep verwijderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1273", "canonical_form": "De rubicon overtrekken", "paraphrase_suggestion": "Een beslissende stap zetten waarna je niet meer terug kunt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1274", "canonical_form": "De scepter zwaaien", "paraphrase_suggestion": "De baas zijn; regeren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1385,7 +1385,7 @@
 {"proverb_id": "p1385", "canonical_form": "Een kater hebben", "paraphrase_suggestion": "Je slecht voelen na te veel drinken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1386", "canonical_form": "Een keel als schuurpapier hebben", "paraphrase_suggestion": "Een droge, schorre keel hebben.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1387", "canonical_form": "Een keer nemen", "paraphrase_suggestion": "Een wending nemen; veranderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1388", "canonical_form": "Een kleine aardappel moet je niet schillen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1388", "canonical_form": "Een kleine aardappel moet je niet schillen", "paraphrase_suggestion": "Verspil geen moeite aan kleine zaken.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1389", "canonical_form": "Een knuppel in het hoenderhok gooien", "paraphrase_suggestion": "Opschudding veroorzaken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1390", "canonical_form": "Een knuppel in het honderd gooien", "paraphrase_suggestion": "Opschudding veroorzaken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1391", "canonical_form": "Een koopje leveren", "paraphrase_suggestion": "Iets slecht doen; het verknoeien.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1472,7 +1472,7 @@
 {"proverb_id": "p1472", "canonical_form": "Het lood al in de bil hebben", "paraphrase_suggestion": "Al ernstig gewond zijn; al verloren hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1473", "canonical_form": "Het moeras insturen", "paraphrase_suggestion": "Iemand in moeilijkheden brengen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1474", "canonical_form": "Het naadje van de kous willen weten", "paraphrase_suggestion": "Alle details willen weten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1475", "canonical_form": "Het oog ziet altijd van zich af", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1475", "canonical_form": "Het oog ziet altijd van zich af", "paraphrase_suggestion": "Je ziet de fouten van anderen, maar niet die van jezelf.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1476", "canonical_form": "Het oor scherpen/spitsen", "paraphrase_suggestion": "Goed luisteren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1477", "canonical_form": "Het oor strelen", "paraphrase_suggestion": "Prettig klinken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1478", "canonical_form": "Het op de klompen aanvoelen", "paraphrase_suggestion": "Iets intuïtief aanvoelen; het zonder veel uitleg begrijpen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1568,7 +1568,7 @@
 {"proverb_id": "p1568", "canonical_form": "Kies het minste van twee kwaden", "paraphrase_suggestion": "Kies de minst slechte optie.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1569", "canonical_form": "Kinderen die vragen worden overgeslagen", "paraphrase_suggestion": "Wie aandringt of zeurt, krijgt niets.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1570", "canonical_form": "Kinderen die zwijgen zullen ook nooit wat krijgen", "paraphrase_suggestion": "Wie niets vraagt, krijgt ook niets.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1571", "canonical_form": "Koffen en smakken zijn waterbakken", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1571", "canonical_form": "Koffen en smakken zijn waterbakken", "paraphrase_suggestion": "Opscheppers hebben weinig te bieden.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1572", "canonical_form": "Kreupel wil altijd voordansen", "paraphrase_suggestion": "Wie het minst kan, wil altijd de eerste zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1573", "canonical_form": "Kromme sprongen maken", "paraphrase_suggestion": "Onverwacht en raar gedrag vertonen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1574", "canonical_form": "Kunnen lezen en schrijven", "paraphrase_suggestion": "Goed bij elkaar passen; goed met elkaar kunnen opschieten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1577,7 +1577,7 @@
 {"proverb_id": "p1577", "canonical_form": "Long en lever verteren", "paraphrase_suggestion": "Zich heel erg ergeren of opvreten van zorgen.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1578", "canonical_form": "Magere Hein", "paraphrase_suggestion": "De dood.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1579", "canonical_form": "Mastiek maken", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1580", "canonical_form": "Mejen kan geen paard al lopende beslaan", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1580", "canonical_form": "Mejen kan geen paard al lopende beslaan", "paraphrase_suggestion": "Je kunt geen twee dingen tegelijk goed doen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1581", "canonical_form": "Met alle winden draaien", "paraphrase_suggestion": "Zich telkens aanpassen aan de heersende mening.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1582", "canonical_form": "Met alle winden meedraaien", "paraphrase_suggestion": "Zich telkens aanpassen aan de heersende mening.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1583", "canonical_form": "Met alle winden waaien", "paraphrase_suggestion": "Zich telkens aanpassen aan de heersende mening.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1737,7 +1737,7 @@
 {"proverb_id": "p1737", "canonical_form": "De laatste loodjes wegen het zwaarst", "paraphrase_suggestion": "Het laatste deel van een taak is het zwaarst.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1738", "canonical_form": "De lamp hangt scheef", "paraphrase_suggestion": "Er is iets mis; de sfeer is niet goed.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1739", "canonical_form": "De liefde van een man gaat door de maag", "paraphrase_suggestion": "Een man win je voor je door goed voor hem te koken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1740", "canonical_form": "De man wel, maar het paard niet", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1740", "canonical_form": "De man wel, maar het paard niet", "paraphrase_suggestion": "Je mag wel binnen, maar niet alles wat je meebrengt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1741", "canonical_form": "De muizen dansen in het spek", "paraphrase_suggestion": "Er is overvloed; men heeft het zeer goed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1742", "canonical_form": "De ochtendstond/morgenstond heeft goud in de mond", "paraphrase_suggestion": "Wie vroeg opstaat, krijgt veel gedaan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1743", "canonical_form": "De rechte weg is de beste", "paraphrase_suggestion": "De eerlijke aanpak is de beste.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1837,7 +1837,7 @@
 {"proverb_id": "p1837", "canonical_form": "Een zondagssteek houdt geen week", "paraphrase_suggestion": "Wat haastig of slordig gemaakt is, houdt niet lang.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1838", "canonical_form": "Een zwaluw maakt de lente niet", "paraphrase_suggestion": "Eén teken zegt nog niets over het geheel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1839", "canonical_form": "Één zwaluw maakt nog geen zomer", "paraphrase_suggestion": "Eén teken zegt nog niets over het geheel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1840", "canonical_form": "Een zwarte kat krabt niet", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1840", "canonical_form": "Een zwarte kat krabt niet", "paraphrase_suggestion": "Een dreigende verschijning is niet altijd gevaarlijk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1841", "canonical_form": "Eerlijk duurt het langst", "paraphrase_suggestion": "Eerlijkheid loont op lange termijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1842", "canonical_form": "Eerst komt het eten dan de moraal", "paraphrase_suggestion": "Eerst moet je kunnen eten, daarna komt de moraal.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1843", "canonical_form": "Eet vis, als er vis is", "paraphrase_suggestion": "Neem wat er is; gebruik de gelegenheid.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -1856,7 +1856,7 @@
 {"proverb_id": "p1856", "canonical_form": "Het scheelde maar een haartje", "paraphrase_suggestion": "Het was heel krap; het ging net goed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1857", "canonical_form": "Het sop is de kool niet waard", "paraphrase_suggestion": "Het is de moeite niet waard.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1858", "canonical_form": "Hoe eerder dood, hoe eerder begraven", "paraphrase_suggestion": "Als iets toch moet gebeuren, kan het maar beter snel.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p1859", "canonical_form": "In het eerst", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p1859", "canonical_form": "In het eerst", "paraphrase_suggestion": "In het begin; eerst.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p1860", "canonical_form": "Ipso facto", "paraphrase_suggestion": "Door het feit zelf; daardoor alleen al.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1861", "canonical_form": "Is de paus katholiek?", "paraphrase_suggestion": "Natuurlijk; dat spreekt vanzelf.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p1862", "canonical_form": "Je mag wel ergens anders honger krijgen, als je thuis maar komt eten", "paraphrase_suggestion": "Je mag naar anderen kijken, als je maar trouw blijft.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2235,7 +2235,7 @@
 {"proverb_id": "p2235", "canonical_form": "De wind waait uit die hoek", "paraphrase_suggestion": "Zo zit het dus; dat is de achterliggende reden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2236", "canonical_form": "Die heeft een graat in z'n keel", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2237", "canonical_form": "Die is vis", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2238", "canonical_form": "Die wijn drinkt kweekt luizen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2238", "canonical_form": "Die wijn drinkt kweekt luizen", "paraphrase_suggestion": "Overmatig drinken maakt je arm en vies.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2239", "canonical_form": "Die zit", "paraphrase_suggestion": "Dat is raak; dat is gelukt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2240", "canonical_form": "Doen is een ding", "paraphrase_suggestion": "Iets doen is moeilijker dan erover praten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2241", "canonical_form": "Doorgestoken kaart", "paraphrase_suggestion": "Een vooraf geregelde, oneerlijke zaak.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2276,14 +2276,14 @@
 {"proverb_id": "p2276", "canonical_form": "Een lijk in de kast", "paraphrase_suggestion": "Een verborgen schandaal uit het verleden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2277", "canonical_form": "Een nieuwe lap op een oud kleed", "paraphrase_suggestion": "Een nieuwe oplossing die niet past bij iets ouds.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2278", "canonical_form": "Een oude rat vindt licht een gat", "paraphrase_suggestion": "Wie ervaren is, vindt makkelijk een uitweg.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2279", "canonical_form": "Een papieren zoldertje", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2280", "canonical_form": "Een rak in de wind", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2279", "canonical_form": "Een papieren zoldertje", "paraphrase_suggestion": "Iets wat er goed uitziet, maar niet stevig is.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
+{"proverb_id": "p2280", "canonical_form": "Een rak in de wind", "paraphrase_suggestion": "Een korte, gunstige periode.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2281", "canonical_form": "Een ridder van de el", "paraphrase_suggestion": "Een winkelbediende in een stoffenwinkel (spottend).", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2282", "canonical_form": "Een rijke stinkerd", "paraphrase_suggestion": "Een heel rijk iemand.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2283", "canonical_form": "Een streep door de rekening", "paraphrase_suggestion": "Een tegenvaller die plannen doet mislukken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2284", "canonical_form": "Een tang van een wijf. / Een oude tang", "paraphrase_suggestion": "Een vervelende, bazige vrouw.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2285", "canonical_form": "Een Uriasbrief", "paraphrase_suggestion": "Een brief die nadelig is voor wie hem moet afgeven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2286", "canonical_form": "Een varken heeft wel een krul in zijn staart", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2286", "canonical_form": "Een varken heeft wel een krul in zijn staart", "paraphrase_suggestion": "Iedereen heeft wel een eigenaardigheid.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2287", "canonical_form": "Een verschil van dag en nacht", "paraphrase_suggestion": "Een heel groot verschil.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2288", "canonical_form": "Een vogel zingt zowel van armoe als van weelde", "paraphrase_suggestion": "Je kunt aan iemands vrolijkheid niet zien of hij arm of rijk is.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2289", "canonical_form": "Een volle buik peinst op geen lege", "paraphrase_suggestion": "Wie genoeg heeft, denkt niet aan wie honger heeft.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2294,7 +2294,7 @@
 {"proverb_id": "p2294", "canonical_form": "Elk is een dief in zijn nering", "paraphrase_suggestion": "Iedereen is een beetje oneerlijk in zijn eigen vak.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2295", "canonical_form": "Elke bos stro waait voor de wind", "paraphrase_suggestion": "Wie geen ruggengraat heeft, gaat met elke mening mee.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2296", "canonical_form": "Er gaan veel makke schapen in een hok", "paraphrase_suggestion": "Rustige, inschikkelijke mensen kunnen gemakkelijk met velen samen zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2297", "canonical_form": "Er is maar een f in het abc", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2297", "canonical_form": "Er is maar een f in het abc", "paraphrase_suggestion": "Er is maar één manier.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2298", "canonical_form": "Er is onkruid onder de tarwe", "paraphrase_suggestion": "Er zitten slechte elementen tussen de goede.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2299", "canonical_form": "Er kan nog een kabeljauw onderdoor", "paraphrase_suggestion": "Er is nog ruimte; het kan er nog bij.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2300", "canonical_form": "Er komt een dominee voorbij", "paraphrase_suggestion": "Er valt een stilte in het gesprek.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2324,7 +2324,7 @@
 {"proverb_id": "p2324", "canonical_form": "Geen haring zo mager of men braadt er vet uit", "paraphrase_suggestion": "Uit alles kun je wel iets halen.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2325", "canonical_form": "Geen mens zo gek of hij heeft een goeie trek", "paraphrase_suggestion": "Iedereen heeft wel een goede eigenschap.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2326", "canonical_form": "Geen nieuws is goed nieuws", "paraphrase_suggestion": "Als je niets hoort, is er waarschijnlijk niets mis.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2327", "canonical_form": "Geen oud wijf bleef aan het spinnewiel", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2327", "canonical_form": "Geen oud wijf bleef aan het spinnewiel", "paraphrase_suggestion": "Niemand blijft eeuwig bij zijn werk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2328", "canonical_form": "Geen profeet is in zijn (eigen) land geëerd", "paraphrase_suggestion": "Iemand wordt in zijn eigen omgeving minder gewaardeerd dan elders.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2329", "canonical_form": "Geen rooie cent waard", "paraphrase_suggestion": "Helemaal niets waard.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2330", "canonical_form": "Geen tien paarden brengen me daar naar toe", "paraphrase_suggestion": "Daar ga ik nooit naartoe.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2347,7 +2347,7 @@
 {"proverb_id": "p2347", "canonical_form": "Grote pracht, weinig macht", "paraphrase_suggestion": "Veel uiterlijk vertoon, maar weinig echte macht.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2348", "canonical_form": "Gunst/winst baart nijd", "paraphrase_suggestion": "Wie succes heeft, wekt jaloezie op.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2349", "canonical_form": "Haagse wind", "paraphrase_suggestion": "Mooie woorden zonder inhoud; politieke praat.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2350", "canonical_form": "Halfjes en motregen dringen door", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2350", "canonical_form": "Halfjes en motregen dringen door", "paraphrase_suggestion": "Kleine hoeveelheden die steeds terugkomen, hebben toch effect.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2351", "canonical_form": "Haring bij de vleet", "paraphrase_suggestion": "In grote hoeveelheden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2352", "canonical_form": "Haring in het land, dokter aan de kant", "paraphrase_suggestion": "Wie gezond eet, heeft geen dokter nodig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2353", "canonical_form": "Heden in hoogheid verheven morgen onder de aarde", "paraphrase_suggestion": "Wie vandaag machtig is, kan morgen dood zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2374,7 +2374,7 @@
 {"proverb_id": "p2374", "canonical_form": "Het is een hopje in een brouwketel", "paraphrase_suggestion": "Het stelt nauwelijks iets voor.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2375", "canonical_form": "Het is een kwade wind die niemand voordeel brengt", "paraphrase_suggestion": "Bijna elke tegenslag brengt wel iemand voordeel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2376", "canonical_form": "Het is een slechte muis die maar een hol heeft", "paraphrase_suggestion": "Je moet altijd een uitweg of alternatief hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2377", "canonical_form": "Het is een wijze man, die maat ramen kan", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2377", "canonical_form": "Het is een wijze man, die maat ramen kan", "paraphrase_suggestion": "Wijs is wie maat kan houden.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2378", "canonical_form": "Het is er de dood in de pot", "paraphrase_suggestion": "Het is er doodsaai.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2379", "canonical_form": "Het is er zo veilig als vlees in een hondenkot", "paraphrase_suggestion": "Het is er helemaal niet veilig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2380", "canonical_form": "Het is goed riemen snijden uit andermans leer", "paraphrase_suggestion": "Met andermans geld ben je makkelijk gul.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2414,7 +2414,7 @@
 {"proverb_id": "p2414", "canonical_form": "Sisyfusarbeid", "paraphrase_suggestion": "Zwaar werk dat nooit af raakt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2415", "canonical_form": "Teken aan de wand", "paraphrase_suggestion": "Een teken dat er iets ergs gaat gebeuren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2416", "canonical_form": "Terminus ad quem", "paraphrase_suggestion": "Het eindpunt; de uiterste datum.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2417", "canonical_form": "Thuis is in je schuur", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2417", "canonical_form": "Thuis is in je schuur", "paraphrase_suggestion": "Thuis kun je doen wat je wilt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2418", "canonical_form": "Tijd brengt raad", "paraphrase_suggestion": "Na verloop van tijd vindt men wel een oplossing.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2419", "canonical_form": "Veel gewrijf en geschrijf", "paraphrase_suggestion": "Veel moeite en papierwerk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2420", "canonical_form": "Verbi causa", "paraphrase_suggestion": "Bijvoorbeeld.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2423,7 +2423,7 @@
 {"proverb_id": "p2423", "canonical_form": "Wat helpt fluiten, als het paard niet pissen wil", "paraphrase_suggestion": "Het heeft geen zin om aan te dringen als iemand niet wil.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2424", "canonical_form": "Wie werkt als een paard zal haver eten", "paraphrase_suggestion": "Wie hard werkt, zal er weinig voor terugkrijgen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2425", "canonical_form": "Willen weten welk vlees men in de kuip heeft", "paraphrase_suggestion": "Willen weten met wie je te maken hebt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2426", "canonical_form": "Ziek of ziekenhuis?", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2426", "canonical_form": "Ziek of ziekenhuis?", "paraphrase_suggestion": "Een spottende reactie op iemand die overdrijft over zijn ziekte.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2427", "canonical_form": "Zuipen als een ketter", "paraphrase_suggestion": "Heel veel drinken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2428", "canonical_form": "Conditio sine qua non", "paraphrase_suggestion": "Een noodzakelijke voorwaarde.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2429", "canonical_form": "De kat in de gordijnen jagen", "paraphrase_suggestion": "Iemand boos maken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2501,7 +2501,7 @@
 {"proverb_id": "p2501", "canonical_form": "Een kies uittrekken", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2502", "canonical_form": "Een kind kan de was doen", "paraphrase_suggestion": "Het is heel eenvoudig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2503", "canonical_form": "Een kind om een boodschap sturen", "paraphrase_suggestion": "Iemand een taak geven die hij niet aankan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2504", "canonical_form": "Een kind van Laban", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2504", "canonical_form": "Een kind van Laban", "paraphrase_suggestion": "Een sluw en bedrieglijk persoon.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2505", "canonical_form": "Een kink in de kabel komen", "paraphrase_suggestion": "Er ontstaat een probleem dat alles vertraagt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2506", "canonical_form": "Een klap van de molen gekregen hebben", "paraphrase_suggestion": "Een beetje gek zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2507", "canonical_form": "Een klap van een lamme aap krijgen", "paraphrase_suggestion": "Ergens van schrikken; iets onverwachts meemaken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2714,7 +2714,7 @@
 {"proverb_id": "p2714", "canonical_form": "Het in Keulen horen donderen", "paraphrase_suggestion": "Heel verbaasd zijn; er niets van begrijpen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2715", "canonical_form": "Het in tienen geven", "paraphrase_suggestion": "Opgeven; zich gewonnen geven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2716", "canonical_form": "Het in zijn broek doen", "paraphrase_suggestion": "Heel erg bang zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2717", "canonical_form": "Het is gezond om in het vuur te pissen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2717", "canonical_form": "Het is gezond om in het vuur te pissen", "paraphrase_suggestion": "Een spottende reactie op een onzinnige bewering.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2718", "canonical_form": "Het is hem (hoog) in de bol geslagen", "paraphrase_suggestion": "Hij is verwaand geworden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2719", "canonical_form": "Het is niet iedereen gegeven ajuin met droge ogen te schillen", "paraphrase_suggestion": "Niet iedereen kan iets moeilijks of verdrietigs onbewogen doorstaan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2720", "canonical_form": "Het is nog ver van zingen", "paraphrase_suggestion": "Het is nog lang niet zover.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2812,7 +2812,7 @@
 {"proverb_id": "p2812", "canonical_form": "Zwemmen als een vis kunnen", "paraphrase_suggestion": "Heel goed kunnen zwemmen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2813", "canonical_form": "Alle waar is naar zijn geld", "paraphrase_suggestion": "Je krijgt waar je voor betaalt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2814", "canonical_form": "Beidt Uw tijd, duur Uw uur", "paraphrase_suggestion": "Wacht geduldig op je kans.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2815", "canonical_form": "Bloot slaat dood", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2815", "canonical_form": "Bloot slaat dood", "paraphrase_suggestion": "Armoede maakt alles kapot.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2816", "canonical_form": "Boontje komt om zijn loontje", "paraphrase_suggestion": "Wie kwaad doet, wordt uiteindelijk gestraft.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2817", "canonical_form": "Broodnodig", "paraphrase_suggestion": "Heel hard nodig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2818", "canonical_form": "De maat is vol", "paraphrase_suggestion": "Het is genoeg geweest.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2824,7 +2824,7 @@
 {"proverb_id": "p2824", "canonical_form": "Een mens is alleen onmisbaar bij zijn begrafenis", "paraphrase_suggestion": "Niemand is echt onmisbaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2825", "canonical_form": "Een Poolse landdag", "paraphrase_suggestion": "Een chaotische vergadering.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2826", "canonical_form": "Een schot voor open doel", "paraphrase_suggestion": "Een kans die je bijna niet kunt missen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2827", "canonical_form": "Een snijder heeft maar een darm", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2827", "canonical_form": "Een snijder heeft maar een darm", "paraphrase_suggestion": "Een kleermaker eet weinig.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2828", "canonical_form": "Een speld heeft ook een kop", "paraphrase_suggestion": "Ook kleine mensen hebben hun eigen wil of waardigheid.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2829", "canonical_form": "Een spreekwoord is een waar woord", "paraphrase_suggestion": "Spreekwoorden bevatten waarheid.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2830", "canonical_form": "Een tong als een scheermes", "paraphrase_suggestion": "Een scherpe tong hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -2881,9 +2881,9 @@
 {"proverb_id": "p2881", "canonical_form": "Luisteren als een vink", "paraphrase_suggestion": "Heel aandachtig luisteren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2882", "canonical_form": "Magnum opus", "paraphrase_suggestion": "Het grootste of belangrijkste werk van iemand.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2883", "canonical_form": "Maken dat men wegkomt", "paraphrase_suggestion": "Snel vertrekken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2884", "canonical_form": "Met de sok op de kop gezet", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2884", "canonical_form": "Met de sok op de kop gezet", "paraphrase_suggestion": "Belachelijk gemaakt; vernederd.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2885", "canonical_form": "Met een opgestoken zeil", "paraphrase_suggestion": "Boos.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p2886", "canonical_form": "Met een staand zeil", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p2886", "canonical_form": "Met een staand zeil", "paraphrase_suggestion": "Zonder te stoppen; in één keer door.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p2887", "canonical_form": "Op een kluitje", "paraphrase_suggestion": "Dicht op elkaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2888", "canonical_form": "Op oud ijs vriest het licht", "paraphrase_suggestion": "Iets wat al eerder gebeurd is, gebeurt snel opnieuw.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p2889", "canonical_form": "Per fas et nefas", "paraphrase_suggestion": "Met alle middelen, of ze toegestaan zijn of niet.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3107,7 +3107,7 @@
 {"proverb_id": "p3107", "canonical_form": "Het leven is net een krentenbol, met af en toe een hard stukje", "paraphrase_suggestion": "Het leven is meestal fijn, maar soms moeilijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3108", "canonical_form": "Het ligt er duimdik bovenop", "paraphrase_suggestion": "Het is overduidelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3109", "canonical_form": "Het niet verzien hebben op", "paraphrase_suggestion": "Iemand niet vertrouwen of niet mogen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3110", "canonical_form": "Het staat geschreven en gedrukt je moet krabben waar het jeukt", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3110", "canonical_form": "Het staat geschreven en gedrukt je moet krabben waar het jeukt", "paraphrase_suggestion": "Wie last heeft van iets, moet er zelf iets aan doen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3111", "canonical_form": "Het vet is van de ketel", "paraphrase_suggestion": "Het beste is eraf; het voordeel is weg.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3112", "canonical_form": "Het water is veel te diep", "paraphrase_suggestion": "Het is te moeilijk of te gevaarlijk.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3113", "canonical_form": "Hoe geleerder, hoe verkeerder", "paraphrase_suggestion": "Geleerde mensen vergissen zich soms het meest.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3118,7 +3118,7 @@
 {"proverb_id": "p3118", "canonical_form": "Honoris causa", "paraphrase_suggestion": "Als eerbetoon; eredoctoraat zonder studie.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3119", "canonical_form": "Hoogmoed komt voor de val", "paraphrase_suggestion": "Wie te trots is, komt ten val.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3120", "canonical_form": "Hora est", "paraphrase_suggestion": "Het is tijd; de spreektijd is voorbij.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3121", "canonical_form": "Horzels steken niet en hommels doden niet", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3121", "canonical_form": "Horzels steken niet en hommels doden niet", "paraphrase_suggestion": "Wie veel lawaai maakt, is daarom nog niet gevaarlijk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3122", "canonical_form": "Hou en trouw (beloven)", "paraphrase_suggestion": "Liefde en trouw beloven, zoals bij een huwelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3123", "canonical_form": "Huilen met de wolven in het bos", "paraphrase_suggestion": "Zich aanpassen aan de groep om niet op te vallen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3124", "canonical_form": "Ieder huisje heeft zijn kruisje", "paraphrase_suggestion": "Elk gezin heeft zijn eigen zorgen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3505,7 +3505,7 @@
 {"proverb_id": "p3505", "canonical_form": "Voor anker gaan", "paraphrase_suggestion": "Stoppen; zich ergens vestigen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3506", "canonical_form": "Voor goede munt aannemen", "paraphrase_suggestion": "Iets zonder kritiek geloven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3507", "canonical_form": "Vuur in de ogen hebben", "paraphrase_suggestion": "Bezield of hartstochtelijk zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3508", "canonical_form": "Wortelen doet 't gat bortelen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3508", "canonical_form": "Wortelen doet 't gat bortelen", "paraphrase_suggestion": "Wortels eten bevordert de stoelgang.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3509", "canonical_form": "Zoveel geven om iets als een boer om een kers", "paraphrase_suggestion": "Er helemaal niets om geven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3510", "canonical_form": "Zwijgen in alle talen", "paraphrase_suggestion": "Helemaal niets zeggen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3511", "canonical_form": "Appeltje eitje", "paraphrase_suggestion": "Heel gemakkelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3546,14 +3546,14 @@
 {"proverb_id": "p3546", "canonical_form": "Heet van de naald", "paraphrase_suggestion": "Heel nieuw; net klaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3547", "canonical_form": "Het dunkt elke uil dat zijn jong een valke is", "paraphrase_suggestion": "Iedereen vindt zijn eigen kinderen de beste.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3548", "canonical_form": "Het ene ongeluk roept het ander", "paraphrase_suggestion": "Na één tegenslag volgen vaak nog meer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3549", "canonical_form": "Het gaat van sassenbloed", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3549", "canonical_form": "Het gaat van sassenbloed", "paraphrase_suggestion": "Het gaat moeizaam; met veel moeite.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3550", "canonical_form": "Het hek is van de dam", "paraphrase_suggestion": "Alle controle is weg; iedereen gaat zijn gang.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3551", "canonical_form": "Het ijzer smeden als het heet is", "paraphrase_suggestion": "Een kans grijpen zolang ze er is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3552", "canonical_form": "Het is beter de bakkers te paard, als de dokters", "paraphrase_suggestion": "Je geeft beter geld uit aan goed eten dan aan de dokter.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3553", "canonical_form": "Het is boter aan de galg gesmeerd", "paraphrase_suggestion": "Moeite of geld verspillen aan iemand die het niet waard is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3554", "canonical_form": "Het is een dubbeltje op zijn kant", "paraphrase_suggestion": "Het is heel onzeker hoe het afloopt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3555", "canonical_form": "Het is een slechte bruiloft waar maar één bruid is", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3556", "canonical_form": "Het is er haardje bij schuurtje", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3555", "canonical_form": "Het is een slechte bruiloft waar maar één bruid is", "paraphrase_suggestion": "Een feest is pas geslaagd als er genoeg vrouwen zijn.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
+{"proverb_id": "p3556", "canonical_form": "Het is er haardje bij schuurtje", "paraphrase_suggestion": "Alles staat dicht bij elkaar; het is er krap.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3557", "canonical_form": "Het is maar een strovuurtje", "paraphrase_suggestion": "Een kort enthousiasme dat snel voorbij is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3558", "canonical_form": "Het is melk en water", "paraphrase_suggestion": "Het is slap en flauw; zonder kracht.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3559", "canonical_form": "Het is of de drommel er mee speelt", "paraphrase_suggestion": "Alles loopt mis; het lijkt behekst.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3561,7 +3561,7 @@
 {"proverb_id": "p3561", "canonical_form": "Het is water en melk", "paraphrase_suggestion": "Het is slap en flauw; zonder kracht.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3562", "canonical_form": "Het is zondegeld", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3563", "canonical_form": "Het komt te paard en het gaat te voet", "paraphrase_suggestion": "Het komt snel en gaat langzaam weg.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3564", "canonical_form": "Het krullen van de staart is het fatsoen van de hond", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3564", "canonical_form": "Het krullen van de staart is het fatsoen van de hond", "paraphrase_suggestion": "Een klein gebaar maakt een goede indruk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3565", "canonical_form": "Het kwaad straft zichzelf", "paraphrase_suggestion": "Wie kwaad doet, wordt er zelf voor gestraft.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3566", "canonical_form": "Het lot valt altijd op Jonas", "paraphrase_suggestion": "Altijd dezelfde krijgt de schuld of de pech.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3567", "canonical_form": "Het muist al wat van katten komt", "paraphrase_suggestion": "Kinderen lijken op hun ouders.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3572,7 +3572,7 @@
 {"proverb_id": "p3572", "canonical_form": "Het werkt als haarlemmerolie", "paraphrase_suggestion": "Het helpt tegen alles.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3573", "canonical_form": "Het zwaard van Damocles", "paraphrase_suggestion": "Een voortdurende dreiging.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3574", "canonical_form": "Het zwarte schaap van de familie", "paraphrase_suggestion": "Het familielid dat zich anders of slecht gedraagt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3575", "canonical_form": "Hij droomt van schol maar eet graag platvis", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3575", "canonical_form": "Hij droomt van schol maar eet graag platvis", "paraphrase_suggestion": "Hij droomt van iets groots, maar is tevreden met minder.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3576", "canonical_form": "Hij zoekt zijn paard en hij zit er op", "paraphrase_suggestion": "Hij zoekt iets wat hij al heeft.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3577", "canonical_form": "Hoc anno", "paraphrase_suggestion": "In dit jaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3578", "canonical_form": "Hoe hoger het hart, hoe lager de ziel (uit het Fries)", "paraphrase_suggestion": "Hoe trotser iemand is, hoe minder deugdzaam.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3628,7 +3628,7 @@
 {"proverb_id": "p3628", "canonical_form": "Zo dicht als een pot zijn", "paraphrase_suggestion": "Heel goed geheimen kunnen bewaren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3629", "canonical_form": "Zo hard als een spijker", "paraphrase_suggestion": "Heel hard en ongevoelig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3630", "canonical_form": "Zo komt het luie zweet eruit", "paraphrase_suggestion": "Zo moet de luiheid eruit; nu moet je werken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3631", "canonical_form": "Zo veeg als een luis op een kam", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3631", "canonical_form": "Zo veeg als een luis op een kam", "paraphrase_suggestion": "In groot gevaar; ten dode opgeschreven.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3632", "canonical_form": "Zo wijs als Salomo's kat zijn", "paraphrase_suggestion": "Heel wijs zijn (vaak spottend).", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3633", "canonical_form": "Zo zat als een deur", "paraphrase_suggestion": "Heel dronken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3634", "canonical_form": "Zo zwaar als een aambeeld", "paraphrase_suggestion": "Heel zwaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3842,7 +3842,7 @@
 {"proverb_id": "p3842", "canonical_form": "Geen licht zonder schaduw", "paraphrase_suggestion": "Alles heeft ook een nadeel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3843", "canonical_form": "Gouden handdruk", "paraphrase_suggestion": "Een grote vergoeding bij vertrek.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3844", "canonical_form": "Grote vissen scheuren het net", "paraphrase_suggestion": "De machtigen ontsnappen aan de regels.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3845", "canonical_form": "Had je me gisteren gehuurd dan was ik vandaag je knecht geweest", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3845", "canonical_form": "Had je me gisteren gehuurd dan was ik vandaag je knecht geweest", "paraphrase_suggestion": "Je had me eerder moeten vragen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3846", "canonical_form": "Het is bij de konijnen af", "paraphrase_suggestion": "Het is waardeloos; belachelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3847", "canonical_form": "Het is bij de (wilde) beesten af", "paraphrase_suggestion": "Het is waardeloos; belachelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3848", "canonical_form": "Het is dun gezaaid", "paraphrase_suggestion": "Het komt weinig voor.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3921,7 +3921,7 @@
 {"proverb_id": "p3921", "canonical_form": "Op den boer", "paraphrase_suggestion": "Op goed geluk; zonder plan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3922", "canonical_form": "Op je boerenfluitjes", "paraphrase_suggestion": "Op je gemak; zonder je te haasten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3923", "canonical_form": "Op je elfendertigst", "paraphrase_suggestion": "Heel traag.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3924", "canonical_form": "Paard in de wieg, kind in de wei", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3924", "canonical_form": "Paard in de wieg, kind in de wei", "paraphrase_suggestion": "Een kind moet buiten opgroeien, een paard moet vroeg leren werken.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3925", "canonical_form": "Parijs is wel een mis waard", "paraphrase_suggestion": "Voor iets groots mag je best een principe opgeven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3926", "canonical_form": "Per acquit", "paraphrase_suggestion": "Voor voldaan; betaald.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3927", "canonical_form": "Per slot van rekening", "paraphrase_suggestion": "Uiteindelijk; als alles bekeken is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -3952,7 +3952,7 @@
 {"proverb_id": "p3952", "canonical_form": "Zo fris als een hoentje", "paraphrase_suggestion": "Heel fris en uitgerust.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3953", "canonical_form": "Zo gaan er geen twaalf in een dozijn", "paraphrase_suggestion": "Dat is uitzonderlijk; daar zijn er niet veel van.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3954", "canonical_form": "Zo helder als koffiedik", "paraphrase_suggestion": "Helemaal niet duidelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p3955", "canonical_form": "Zo het handje thuis tost, tost het nergens", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p3955", "canonical_form": "Zo het handje thuis tost, tost het nergens", "paraphrase_suggestion": "Nergens is het zoals thuis.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p3956", "canonical_form": "Zo lang er leven is, is er hoop", "paraphrase_suggestion": "Zolang je leeft, is er hoop.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3957", "canonical_form": "Zoals het klokje thuis tikt, tikt het nergens", "paraphrase_suggestion": "Thuis is het het fijnst.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p3958", "canonical_form": "Zuidwest, regennest", "paraphrase_suggestion": "Wind uit het zuidwesten brengt regen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4189,12 +4189,12 @@
 {"proverb_id": "p4189", "canonical_form": "Op je duimpje kennen", "paraphrase_suggestion": "Iets heel goed kennen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4190", "canonical_form": "Op je hoede (of qui-vive) zijn", "paraphrase_suggestion": "Voorzichtig en alert zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4191", "canonical_form": "Op je krent zitten", "paraphrase_suggestion": "Lui zijn; niets doen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4192", "canonical_form": "Op je luimen/luipen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4192", "canonical_form": "Op je luimen/luipen", "paraphrase_suggestion": "Goedgehumeurd; in de stemming.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4193", "canonical_form": "Op je qui vive zijn", "paraphrase_suggestion": "Voorzichtig en alert zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4194", "canonical_form": "Op je tandvlees lopen", "paraphrase_suggestion": "Uitgeput zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4195", "canonical_form": "Op verhaal komen", "paraphrase_suggestion": "Bijkomen na een inspanning.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4196", "canonical_form": "Oude bomen moet men niet verplanten", "paraphrase_suggestion": "Oude mensen moet je niet meer naar een nieuwe omgeving verhuizen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4197", "canonical_form": "Oude kerken hebben duistere glazen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4197", "canonical_form": "Oude kerken hebben duistere glazen", "paraphrase_suggestion": "Oude mensen zien slecht.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4198", "canonical_form": "Oude koeien uit de sloot halen", "paraphrase_suggestion": "Oude zaken opnieuw oprakelen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4199", "canonical_form": "Over de balk gooien", "paraphrase_suggestion": "Geld verkwisten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4200", "canonical_form": "Over land en zand praten", "paraphrase_suggestion": "Over van alles en nog wat praten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4307,7 +4307,7 @@
 {"proverb_id": "p4307", "canonical_form": "Ten voeten uit", "paraphrase_suggestion": "Volledig; zoals iemand echt is.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4308", "canonical_form": "Ter wereld is er geen dodelijker venijn, dan vriend te schijnen en vijand te zijn", "paraphrase_suggestion": "Er is niets erger dan een valse vriend.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4309", "canonical_form": "Uit het jaar nul", "paraphrase_suggestion": "Heel ouderwets.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4310", "canonical_form": "Van aver tot aver", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4310", "canonical_form": "Van aver tot aver", "paraphrase_suggestion": "Van het ene uiterste naar het andere.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4311", "canonical_form": "Veel koks bederven/verzouten de brij", "paraphrase_suggestion": "Te veel mensen die meebeslissen, bederven het resultaat.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4312", "canonical_form": "Verkleumen tot op het bot", "paraphrase_suggestion": "Heel koud hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4313", "canonical_form": "Vissers en jagers, zijn vrouwenplagers", "paraphrase_suggestion": "Mannen die veel gaan vissen of jagen, laten hun vrouw alleen.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4323,7 +4323,7 @@
 {"proverb_id": "p4323", "canonical_form": "Wie eten wil moet de kok niet beledigen", "paraphrase_suggestion": "Wie iets van iemand nodig heeft, moet hem niet beledigen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4324", "canonical_form": "Wie het eerst komt, het eerst maalt", "paraphrase_suggestion": "Wie het eerst komt, wordt het eerst geholpen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4325", "canonical_form": "Wie het grootste hoofd heeft, moet de grootste hoed hebben", "paraphrase_suggestion": "Wie het meest verantwoordelijk is, moet ook het meeste dragen.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4326", "canonical_form": "Wie naar zijn moeder en vader niet hoort moet het kalfsvel volgen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4326", "canonical_form": "Wie naar zijn moeder en vader niet hoort moet het kalfsvel volgen", "paraphrase_suggestion": "Wie niet naar zijn ouders luistert, belandt in het leger.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4327", "canonical_form": "Wie pleit om een paard, behoudt de staart", "paraphrase_suggestion": "Wie om iets kleins procedeert, houdt vaak bijna niets over.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4328", "canonical_form": "Wie staat ziet toe dat hij niet valle", "paraphrase_suggestion": "Wie denkt dat hij sterk staat, moet oppassen dat hij niet valt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4329", "canonical_form": "Witte paarden hebben veel stro nodig", "paraphrase_suggestion": "Mooie dingen kosten veel onderhoud.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4576,7 +4576,7 @@
 {"proverb_id": "p4576", "canonical_form": "Niet het vele is goed, maar het goede is veel", "paraphrase_suggestion": "Kwaliteit is belangrijker dan hoeveelheid.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4577", "canonical_form": "Niet veel zaaks", "paraphrase_suggestion": "Niet veel waard.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4578", "canonical_form": "Niet verder zien/kijken dan je neus lang is", "paraphrase_suggestion": "Niet vooruitdenken; kortzichtig zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4579", "canonical_form": "Niet volgens Lucas", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4579", "canonical_form": "Niet volgens Lucas", "paraphrase_suggestion": "Niet volgens de regels; niet zoals het hoort.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4580", "canonical_form": "Niet wel bij het hoofd", "paraphrase_suggestion": "Niet goed bij zijn verstand.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4581", "canonical_form": "Nieuw bloed", "paraphrase_suggestion": "Nieuwe mensen met frisse ideeën.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4582", "canonical_form": "Nieuwe messen snijden scherp", "paraphrase_suggestion": "Nieuwe mensen werken met veel energie.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4588,7 +4588,7 @@
 {"proverb_id": "p4588", "canonical_form": "Op grote schaal", "paraphrase_suggestion": "In grote mate.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4589", "canonical_form": "Op het hellend vlak", "paraphrase_suggestion": "Op weg naar het slechte; achteruitgaan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4590", "canonical_form": "Over de doden niets dan goeds", "paraphrase_suggestion": "Over doden spreek je alleen goed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4591", "canonical_form": "Platvis eet je met de ramen open en rondvis met de ramen dicht", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4591", "canonical_form": "Platvis eet je met de ramen open en rondvis met de ramen dicht", "paraphrase_suggestion": "Elk soort eten vraagt zijn eigen aanpak.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4592", "canonical_form": "Prijs de dag niet voor het avond is", "paraphrase_suggestion": "Juich niet te vroeg.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4593", "canonical_form": "Prijs stellen op", "paraphrase_suggestion": "Iets belangrijk vinden; waarderen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4594", "canonical_form": "Quod bonum felix faustumque sit", "paraphrase_suggestion": "Moge het goed, gelukkig en voorspoedig zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4600,7 +4600,7 @@
 {"proverb_id": "p4600", "canonical_form": "Soort zoekt soort", "paraphrase_suggestion": "Mensen zoeken gelijkgestemden op.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4601", "canonical_form": "Spelen om des keizers baard", "paraphrase_suggestion": "Om iets waardeloos spelen of twisten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4602", "canonical_form": "Spreeuwen willen wel kersen eten, maar geen bomen planten", "paraphrase_suggestion": "Iedereen wil wel genieten, maar niemand wil ervoor werken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4603", "canonical_form": "Stoot je hielen niet", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4603", "canonical_form": "Stoot je hielen niet", "paraphrase_suggestion": "Ga voorzichtig te werk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4604", "canonical_form": "Strenge heren regeren niet lang", "paraphrase_suggestion": "Wie te streng regeert, blijft niet lang aan de macht.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4605", "canonical_form": "Struisvogelpolitiek", "paraphrase_suggestion": "Problemen negeren in plaats van ze aan te pakken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4606", "canonical_form": "Te kust en te keur", "paraphrase_suggestion": "Een grote keuze; in overvloed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4616,7 +4616,7 @@
 {"proverb_id": "p4616", "canonical_form": "Twisten om des keizers baard", "paraphrase_suggestion": "Om iets onbelangrijks ruzie maken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4617", "canonical_form": "Van de wieg tot aan het graf", "paraphrase_suggestion": "Het hele leven lang.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4618", "canonical_form": "Van december tot maart is de schol de pan niet waard", "paraphrase_suggestion": "In de winter is schol niet lekker.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4619", "canonical_form": "Van koper blijf je proper en van ijzer word je niks wijzer", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4619", "canonical_form": "Van koper blijf je proper en van ijzer word je niks wijzer", "paraphrase_suggestion": "Goed materiaal is beter dan goedkoop materiaal.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4620", "canonical_form": "Van liefde rookt de schoorsteen niet", "paraphrase_suggestion": "Van liefde alleen kun je niet leven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4621", "canonical_form": "Van voren niet weten dat je van achteren leeft", "paraphrase_suggestion": "Heel verward of verbaasd zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4622", "canonical_form": "Van voren niet weten of men van achteren leeft", "paraphrase_suggestion": "Heel verward of verbaasd zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4630,12 +4630,12 @@
 {"proverb_id": "p4630", "canonical_form": "Verkopen terwijl hij erbij staat", "paraphrase_suggestion": "Iemand bedriegen terwijl hij erbij staat.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4631", "canonical_form": "Verrijzen als paddenstoelen na een regenachtige dag", "paraphrase_suggestion": "In korte tijd in groten getale ontstaan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4632", "canonical_form": "Vieze varkens worden niet vet", "paraphrase_suggestion": "Vieze of oneerlijke mensen hebben geen succes.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4633", "canonical_form": "Vliegt de blauwvoet storm op zee", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4633", "canonical_form": "Vliegt de blauwvoet storm op zee", "paraphrase_suggestion": "Als de meeuwen landinwaarts vliegen, komt er storm op zee.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4634", "canonical_form": "Vlugge eters zijn vlugge werkers", "paraphrase_suggestion": "Wie snel eet, werkt ook snel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4635", "canonical_form": "Vogeltjes die zo vroeg zingen zijn voor de poes", "paraphrase_suggestion": "Wie te vroeg juicht, kan bedrogen uitkomen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4636", "canonical_form": "Voor hetzelfde geld", "paraphrase_suggestion": "Het had net zo goed anders kunnen zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4637", "canonical_form": "Vreemde zorgen doden de ezel", "paraphrase_suggestion": "Je moet je niet druk maken over andermans zaken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4638", "canonical_form": "Vroeger, toen kraaiden de hanen nog. Tegenwoordig gapen ze alleen nog maar, zei de dove", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4638", "canonical_form": "Vroeger, toen kraaiden de hanen nog. Tegenwoordig gapen ze alleen nog maar, zei de dove", "paraphrase_suggestion": "Vroeger was alles beter, zegt wie het niet meer goed kan beoordelen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4639", "canonical_form": "Waar het hart vol van is, loopt/vloeit/stroomt de mond van over", "paraphrase_suggestion": "Waar je vol van bent, daar praat je over.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4640", "canonical_form": "Waar je u tegen zegt", "paraphrase_suggestion": "Indrukwekkend; heel groot of goed.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4641", "canonical_form": "Waar niets is verliest de keizer zijn recht", "paraphrase_suggestion": "Waar niets is, valt niets te halen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4652,12 +4652,12 @@
 {"proverb_id": "p4652", "canonical_form": "Wie aan de weg timmert heeft veel bekijks", "paraphrase_suggestion": "Wie opvalt, krijgt veel aandacht en kritiek.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4653", "canonical_form": "Wie bang leeft, gaat ook bang dood", "paraphrase_suggestion": "Wie altijd angstig leeft, mist veel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4654", "canonical_form": "Wie de naam heeft, krijgt de daad", "paraphrase_suggestion": "Wie een slechte naam heeft, krijgt overal de schuld van.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4655", "canonical_form": "Wie de pastoor niet eert, wie zijn absolutie riskeert", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4655", "canonical_form": "Wie de pastoor niet eert, wie zijn absolutie riskeert", "paraphrase_suggestion": "Wie geen respect toont voor de gezagsdrager, verliest zijn steun.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4656", "canonical_form": "Wie de schoen past trekke hem aan", "paraphrase_suggestion": "Wie zich aangesproken voelt, moet de kritiek aanvaarden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4657", "canonical_form": "Wie een kluitje heeft, heeft er graag een turfje bij", "paraphrase_suggestion": "Wie iets heeft, wil altijd nog meer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4658", "canonical_form": "Wie een kuil graaft voor een ander valt er zelf in", "paraphrase_suggestion": "Wie een ander kwaad wil doen, wordt er zelf het slachtoffer van.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4659", "canonical_form": "Wie een paard uit de wei wil halen, moet het beest niet eerst met het halster tegen de kop slaan", "paraphrase_suggestion": "Wie iets van iemand wil, moet hem niet eerst slecht behandelen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4660", "canonical_form": "Wie een varken is moet in het schot", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4660", "canonical_form": "Wie een varken is moet in het schot", "paraphrase_suggestion": "Wie zich slecht gedraagt, wordt ook zo behandeld.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4661", "canonical_form": "Wie een zin begint met ik is een grote stommerik", "paraphrase_suggestion": "Wie altijd over zichzelf praat, is dom.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4662", "canonical_form": "Wie eerst komt eerst maalt", "paraphrase_suggestion": "Wie het eerst komt, wordt het eerst geholpen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4663", "canonical_form": "Wie gaat slapen zonder te hebben gegeten, staat op zonder te hebben geslapen", "paraphrase_suggestion": "Wie hongerig gaat slapen, slaapt slecht.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4694,7 +4694,7 @@
 {"proverb_id": "p4694", "canonical_form": "Wie wind zaait zal storm oogsten", "paraphrase_suggestion": "Wie onrust zaait, krijgt grote problemen terug.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4695", "canonical_form": "Wie zich aan een ander spiegelt spiegelt zich zacht", "paraphrase_suggestion": "Wie leert van de fouten van een ander, leert het zonder pijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4696", "canonical_form": "Wie zich voor hond verhuurt, moet de botten kluiven", "paraphrase_suggestion": "Wie zich als dienaar aanbiedt, moet ook het vuile werk doen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4697", "canonical_form": "Wie zichzelf bewaart, bewaart geen rotte appel", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4697", "canonical_form": "Wie zichzelf bewaart, bewaart geen rotte appel", "paraphrase_suggestion": "Wie goed voor zichzelf zorgt, bewaart iets waardevols.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4698", "canonical_form": "Wie zijn gat brandt, moet op de blaren zitten", "paraphrase_suggestion": "Wie zelf iets verkeerds doet, moet ook de gevolgen dragen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4699", "canonical_form": "Wie zijn neus schendt schendt zijn aangezicht", "paraphrase_suggestion": "Wie zijn familie benadeelt, benadeelt zichzelf.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4700", "canonical_form": "Wie zijn pap gemorst heeft kan niet alles weer oprapen", "paraphrase_suggestion": "Wat eenmaal verloren is, krijg je niet helemaal terug.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4841,7 +4841,7 @@
 {"proverb_id": "p4841", "canonical_form": "Nog niet jarig zijn", "paraphrase_suggestion": "Dat wordt een probleem voor je; je zit in de problemen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4842", "canonical_form": "Nog niet op eigen benen kunnen staan", "paraphrase_suggestion": "Nog niet zelfstandig zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4843", "canonical_form": "Ondank is 's werelds loon", "paraphrase_suggestion": "Je krijgt vaak ondank voor wat je doet.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4844", "canonical_form": "Onder een staand zeiltje is het goed roeien", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4844", "canonical_form": "Onder een staand zeiltje is het goed roeien", "paraphrase_suggestion": "Met hulp of gunstige omstandigheden gaat het werk makkelijk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4845", "canonical_form": "Onze lieve heer is aan het kegelen", "paraphrase_suggestion": "Het onweert.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4846", "canonical_form": "Oogkleppen dragen", "paraphrase_suggestion": "Kortzichtig zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4847", "canonical_form": "Ook van de mosterd eten", "paraphrase_suggestion": "Ook de nadelen ervaren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4915,7 +4915,7 @@
 {"proverb_id": "p4915", "canonical_form": "Willens en wetens iets doen", "paraphrase_suggestion": "Bewust en met opzet iets doen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4916", "canonical_form": "Ze niet alle vijf hebben", "paraphrase_suggestion": "Niet goed bij zijn verstand zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4917", "canonical_form": "Ze zien vliegen", "paraphrase_suggestion": "Niet goed bij zijn verstand zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4918", "canonical_form": "Zeeman geen man", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4918", "canonical_form": "Zeeman geen man", "paraphrase_suggestion": "Een zeeman is zelden thuis.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4919", "canonical_form": "Zeven kleuren bagger schijten", "paraphrase_suggestion": "Heel erg schrikken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4920", "canonical_form": "Zich de kaas niet van het brood laten eten", "paraphrase_suggestion": "Zich niet laten benadelen; voor zichzelf opkomen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4921", "canonical_form": "Ziende blind en horende doof zijn", "paraphrase_suggestion": "Iets niet willen zien of horen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4935,7 +4935,7 @@
 {"proverb_id": "p4935", "canonical_form": "Lekker is maar één vinger lang", "paraphrase_suggestion": "Genieten duurt maar kort.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4936", "canonical_form": "Lust je nog peultjes", "paraphrase_suggestion": "Heb je er genoeg van? Nu weet je het.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4937", "canonical_form": "Maart heeft knepen in zijn staart", "paraphrase_suggestion": "Maart heeft nog onverwacht slecht weer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4938", "canonical_form": "Mensen vertellen veel op een zomerse dag", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4938", "canonical_form": "Mensen vertellen veel op een zomerse dag", "paraphrase_suggestion": "Bij mooi weer praten mensen veel en vertellen ze ook veel onzin.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4939", "canonical_form": "Met de hersens van een garnaal", "paraphrase_suggestion": "Heel dom.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4940", "canonical_form": "Met je hoed in je hand kom je door het ganse land (maar met je pet op je test kom je er ook best)", "paraphrase_suggestion": "Met beleefdheid kom je overal.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4941", "canonical_form": "Met vragen komt men in Rome", "paraphrase_suggestion": "Door te vragen, kom je waar je wilt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -4947,7 +4947,7 @@
 {"proverb_id": "p4947", "canonical_form": "Om de haverklap", "paraphrase_suggestion": "Heel vaak.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4948", "canonical_form": "Oog om oog en tand om tand", "paraphrase_suggestion": "Wraak in gelijke mate.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4949", "canonical_form": "Op de kop af", "paraphrase_suggestion": "Precies.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p4950", "canonical_form": "Op de reutel", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p4950", "canonical_form": "Op de reutel", "paraphrase_suggestion": "Op het laatste moment; bijna dood.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p4951", "canonical_form": "Op gespannen voet (zijn)", "paraphrase_suggestion": "Een gespannen verhouding hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4952", "canonical_form": "Praatjes vullen geen gaatjes", "paraphrase_suggestion": "Met praten alleen los je niets op.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p4953", "canonical_form": "Quod deus bene vertat", "paraphrase_suggestion": "Moge God het ten goede keren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5098,16 +5098,16 @@
 {"proverb_id": "p5098", "canonical_form": "Voor galg en rad opgroeien", "paraphrase_suggestion": "Opgroeien tot een misdadiger.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5099", "canonical_form": "Voor zijn eigen deur vegen", "paraphrase_suggestion": "Eerst je eigen zaken in orde brengen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5100", "canonical_form": "Weer boven water komen", "paraphrase_suggestion": "Weer gevonden worden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5101", "canonical_form": "Wolven dromen van bossen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5101", "canonical_form": "Wolven dromen van bossen", "paraphrase_suggestion": "Iedereen verlangt naar wat bij zijn aard past.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5102", "canonical_form": "Kleine potjes lopen gauw over", "paraphrase_suggestion": "Wie klein is, wordt snel kwaad.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5103", "canonical_form": "Lachende monden, bijtende honden", "paraphrase_suggestion": "Wie lacht, kan toch gevaarlijk zijn.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5104", "canonical_form": "Maart roert zijn staart", "paraphrase_suggestion": "Maart heeft nog onverwacht slecht weer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5105", "canonical_form": "Naar de kabeljauwskelder", "paraphrase_suggestion": "Naar de bodem van de zee; verdrinken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5106", "canonical_form": "Overdaad schaadt", "paraphrase_suggestion": "Te veel van iets is schadelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5107", "canonical_form": "Spijers zijn dijers", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5107", "canonical_form": "Spijers zijn dijers", "paraphrase_suggestion": "Wie goed eet, gedijt goed.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5108", "canonical_form": "Testantibus actis", "paraphrase_suggestion": "Zoals blijkt uit de stukken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5109", "canonical_form": "Uitgaan als een nachtkaars", "paraphrase_suggestion": "Langzaam en onopvallend aflopen, zonder resultaat.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5110", "canonical_form": "Van de gaffel in de greep", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5110", "canonical_form": "Van de gaffel in de greep", "paraphrase_suggestion": "Van het ene probleem in het andere.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5111", "canonical_form": "Van de naald tot de draad", "paraphrase_suggestion": "Tot in de kleinste details.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5112", "canonical_form": "Van naald tot draad", "paraphrase_suggestion": "Tot in de kleinste details.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5113", "canonical_form": "Vergeld geen kwaad met kwaad", "paraphrase_suggestion": "Beantwoord kwaad niet met kwaad.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5121,7 +5121,7 @@
 {"proverb_id": "p5121", "canonical_form": "Zachtgekookt ei", "paraphrase_suggestion": "Een slap, besluiteloos iemand.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5122", "canonical_form": "Zo dik als een pad", "paraphrase_suggestion": "Heel dik.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5123", "canonical_form": "Zo kwaad als een spin zijn", "paraphrase_suggestion": "Heel kwaad zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5124", "canonical_form": "Zo scheel als de hondenwacht", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5124", "canonical_form": "Zo scheel als de hondenwacht", "paraphrase_suggestion": "Erg scheel.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5125", "canonical_form": "Een losse tong hebben", "paraphrase_suggestion": "Veel praten; geheimen verklappen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5126", "canonical_form": "Er gezoden en gebraden liggen", "paraphrase_suggestion": "Er klaar voor zijn; alles is geregeld.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5127", "canonical_form": "Er op hameren", "paraphrase_suggestion": "Er steeds op aandringen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5166,11 +5166,11 @@
 {"proverb_id": "p5166", "canonical_form": "Ex cathedra", "paraphrase_suggestion": "Met gezag; officieel en onfeilbaar.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5167", "canonical_form": "Heden ten dage", "paraphrase_suggestion": "Tegenwoordig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5168", "canonical_form": "In de dagen van olim", "paraphrase_suggestion": "Vroeger; lang geleden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5169", "canonical_form": "Job krijgt op zijn kop", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5169", "canonical_form": "Job krijgt op zijn kop", "paraphrase_suggestion": "Een onschuldige krijgt de schuld.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5170", "canonical_form": "Laag bij de grond", "paraphrase_suggestion": "Plat en onbeschaafd.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5171", "canonical_form": "Met pak en zak (gaan)", "paraphrase_suggestion": "Met al zijn bezittingen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5172", "canonical_form": "Meten is weten, gissen is missen", "paraphrase_suggestion": "Wie meet, weet het zeker; wie gokt, vergist zich.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5173", "canonical_form": "Op de rooi af", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5173", "canonical_form": "Op de rooi af", "paraphrase_suggestion": "Op het oog; ongeveer.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5174", "canonical_form": "Op slag", "paraphrase_suggestion": "Onmiddellijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5175", "canonical_form": "Petje af", "paraphrase_suggestion": "Respect!", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5176", "canonical_form": "Piae memoriae", "paraphrase_suggestion": "Zaliger gedachtenis.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5272,7 +5272,7 @@
 {"proverb_id": "p5272", "canonical_form": "Onbekend maakt onbemind", "paraphrase_suggestion": "Wat je niet kent, vind je niet aantrekkelijk.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5273", "canonical_form": "Ongelijke paarden trekken kwalijk", "paraphrase_suggestion": "Mensen die niet bij elkaar passen, werken slecht samen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5274", "canonical_form": "Op z'n dooie akkertje", "paraphrase_suggestion": "Heel rustig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5275", "canonical_form": "Te veel pannen op het dak", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5275", "canonical_form": "Te veel pannen op het dak", "paraphrase_suggestion": "Er luisteren mensen mee die het niet mogen horen.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5276", "canonical_form": "Twee handen op een buik", "paraphrase_suggestion": "Heel goede vrienden zijn; samenspannen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5277", "canonical_form": "Uit het lood (staan)", "paraphrase_suggestion": "Scheef staan; van slag zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5278", "canonical_form": "Varen waar de grote mast vaart", "paraphrase_suggestion": "Met de leider meegaan.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5359,9 +5359,9 @@
 {"proverb_id": "p5359", "canonical_form": "Tot de tanden bewapend", "paraphrase_suggestion": "Zwaarbewapend.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5360", "canonical_form": "Tussen de soep en de aardappels", "paraphrase_suggestion": "Tussendoor; even snel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5361", "canonical_form": "Veel poespas", "paraphrase_suggestion": "Veel overbodige drukte.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5362", "canonical_form": "Vuile boter, vuile vis", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5362", "canonical_form": "Vuile boter, vuile vis", "paraphrase_suggestion": "Slechte betaling voor slechte waar.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5363", "canonical_form": "Wat was hij op zijn paardje", "paraphrase_suggestion": "Wat was hij blij of trots.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5364", "canonical_form": "Zo lang aardappels poten als je mest hebt", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5364", "canonical_form": "Zo lang aardappels poten als je mest hebt", "paraphrase_suggestion": "Gebruik je middelen zolang je ze hebt.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5365", "canonical_form": "Zo onschuldig als een pasgeboren kind", "paraphrase_suggestion": "Helemaal onschuldig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5366", "canonical_form": "Ervan tussen", "paraphrase_suggestion": "Ervandoor.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5367", "canonical_form": "Het klappen van de zweep kennen", "paraphrase_suggestion": "Weten hoe het in een vak werkt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5450,7 +5450,7 @@
 {"proverb_id": "p5450", "canonical_form": "Op de lat kopen", "paraphrase_suggestion": "Op krediet kopen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5451", "canonical_form": "Op je lauweren rusten", "paraphrase_suggestion": "Na succes niets meer doen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5452", "canonical_form": "Van de hand in de tand leven", "paraphrase_suggestion": "Alles meteen opmaken; geen reserves hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5453", "canonical_form": "Gevulde heer", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5453", "canonical_form": "Gevulde heer", "paraphrase_suggestion": "Een rijke, welgedane man.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5454", "canonical_form": "Liever te dik in de kist dan een feestje gemist", "paraphrase_suggestion": "Liever wat te dik dan iets leuks missen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5455", "canonical_form": "Roep geen haring voor hij in het net is", "paraphrase_suggestion": "Juich niet te vroeg.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5456", "canonical_form": "Spreek wat waar is, drink wat klaar is, eet wat gaar is", "paraphrase_suggestion": "Wees eerlijk en verstandig in alles.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5590,7 +5590,7 @@
 {"proverb_id": "p5590", "canonical_form": "Trillen als een juffershondje", "paraphrase_suggestion": "Hevig trillen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5591", "canonical_form": "Onder een hoedje te vangen zijn", "paraphrase_suggestion": "Heel gedwee of handelbaar zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5592", "canonical_form": "Op je stokpaardje zitten", "paraphrase_suggestion": "Over je favoriete onderwerp praten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5593", "canonical_form": "Moedoen voor Piet Snot", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5593", "canonical_form": "Moedoen voor Piet Snot", "paraphrase_suggestion": "Moeite doen voor iets onbelangrijks.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5594", "canonical_form": "Tussen de bedrijven door", "paraphrase_suggestion": "Tussendoor.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5595", "canonical_form": "Zo doof als een kanon", "paraphrase_suggestion": "Heel doof.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5596", "canonical_form": "Zo doof als een kwartel", "paraphrase_suggestion": "Heel doof.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5665,7 +5665,7 @@
 {"proverb_id": "p5665", "canonical_form": "Zo vol als mut", "paraphrase_suggestion": "Helemaal vol.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5666", "canonical_form": "In de penarie zitten", "paraphrase_suggestion": "In de problemen zitten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5667", "canonical_form": "Je hand in een wespennest steken", "paraphrase_suggestion": "Zich in een gevaarlijke situatie begeven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5668", "canonical_form": "Kip zonder eieren", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5668", "canonical_form": "Kip zonder eieren", "paraphrase_suggestion": "Iets of iemand die niets oplevert.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5669", "canonical_form": "Leven als vrienden en rekenen als vijanden", "paraphrase_suggestion": "Vriendschap is mooi, maar in geldzaken moet je precies zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5670", "canonical_form": "Met de noorderzon vertrekken", "paraphrase_suggestion": "Stilletjes vertrekken zonder te betalen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5671", "canonical_form": "Met een zwarte kool aangetekend staan", "paraphrase_suggestion": "Een slechte reputatie hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5704,7 +5704,7 @@
 {"proverb_id": "p5704", "canonical_form": "Zo gezond als een vis", "paraphrase_suggestion": "Heel gezond.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5705", "canonical_form": "Met zijn hoofd in de wolken", "paraphrase_suggestion": "Dromerig; niet met de werkelijkheid bezig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5706", "canonical_form": "Over het hoofd zien", "paraphrase_suggestion": "Niet opmerken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5707", "canonical_form": "Zo fijn als gemalen poppenstront", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5707", "canonical_form": "Zo fijn als gemalen poppenstront", "paraphrase_suggestion": "Heel fijn of verfijnd; vaak spottend bedoeld.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5708", "canonical_form": "Vissen met de handen vangen", "paraphrase_suggestion": "Iets heel gemakkelijk bereiken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5709", "canonical_form": "Pro forma", "paraphrase_suggestion": "Voor de vorm.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5710", "canonical_form": "Op de hoogte stellen", "paraphrase_suggestion": "Informeren.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5724,7 +5724,7 @@
 {"proverb_id": "p5724", "canonical_form": "Van hot naar haar", "paraphrase_suggestion": "Van de ene plaats naar de andere; zonder vast doel heen en weer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5725", "canonical_form": "Met de ogen meten", "paraphrase_suggestion": "Een afstand of grootte schatten door ernaar te kijken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5726", "canonical_form": "Van alle markten thuis zijn", "paraphrase_suggestion": "Overal verstand van hebben; veel verschillende dingen kunnen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5727", "canonical_form": "Vis laat de mens zoals hij is", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5727", "canonical_form": "Vis laat de mens zoals hij is", "paraphrase_suggestion": "Eten maakt een mens niet anders dan hij is.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5728", "canonical_form": "Onder de mantel van", "paraphrase_suggestion": "Onder het voorwendsel van; zogezegd om.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5729", "canonical_form": "Weten hoe laat het is", "paraphrase_suggestion": "Begrijpen hoe de situatie echt in elkaar zit.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5730", "canonical_form": "Weten wat de klok slaat", "paraphrase_suggestion": "Goed op de hoogte zijn van hoe de zaken staan.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5742,7 +5742,7 @@
 {"proverb_id": "p5742", "canonical_form": "Zitten als een kikker op een kluitje", "paraphrase_suggestion": "Met veel mensen dicht op elkaar zitten.", "zekerheid": "onzeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5743", "canonical_form": "Op de kop tikken", "paraphrase_suggestion": "Iets voordelig kopen of bemachtigen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5744", "canonical_form": "Weten van kikken noch mikken", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5745", "canonical_form": "Woorden zijn geen oorden", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5745", "canonical_form": "Woorden zijn geen oorden", "paraphrase_suggestion": "Woorden hebben weinig waarde zonder daden.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5746", "canonical_form": "Zo slim als een vos zijn", "paraphrase_suggestion": "Heel sluw en slim zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5747", "canonical_form": "Met een zilveren hengel vissen", "paraphrase_suggestion": "Met geld je zin proberen te krijgen; omkopen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5748", "canonical_form": "Vang vossen met vossen", "paraphrase_suggestion": "Bestrijd sluwe mensen met hun eigen listen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5750,7 +5750,7 @@
 {"proverb_id": "p5750", "canonical_form": "Salvis titulis", "paraphrase_suggestion": "Met behoud van titels en eer.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5751", "canonical_form": "Uit de koets vallen", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5752", "canonical_form": "Uitgeteld zijn", "paraphrase_suggestion": "Uitgeput zijn; niet meer kunnen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5753", "canonical_form": "Van jan Pet", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5753", "canonical_form": "Van jan Pet", "paraphrase_suggestion": "Een gewone man; iemand van het volk.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5754", "canonical_form": "In een mum van tijd", "paraphrase_suggestion": "Heel snel.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5755", "canonical_form": "In geen tijden", "paraphrase_suggestion": "Al heel lang niet.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5756", "canonical_form": "Je lot getroost zijn", "paraphrase_suggestion": "Je neerleggen bij wat je overkomt.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5768,7 +5768,7 @@
 {"proverb_id": "p5768", "canonical_form": "Van de wal in de sloot belanden", "paraphrase_suggestion": "Van het ene probleem in het andere, nog ergere terechtkomen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5769", "canonical_form": "Met lange tanden eten", "paraphrase_suggestion": "Met tegenzin eten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5770", "canonical_form": "In het oog lopen", "paraphrase_suggestion": "Opvallen.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5771", "canonical_form": "Je zus", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5771", "canonical_form": "Je zus", "paraphrase_suggestion": "Zo gaat het; op die manier.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5772", "canonical_form": "Zo arm als de mieren", "paraphrase_suggestion": "Heel arm zijn.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5773", "canonical_form": "Zo rot als een mispel", "paraphrase_suggestion": "Helemaal rot of bedorven.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5774", "canonical_form": "Zo scheel als een otter", "paraphrase_suggestion": "Erg scheel kijken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
@@ -5777,8 +5777,8 @@
 {"proverb_id": "p5777", "canonical_form": "Op de vingers zien", "paraphrase_suggestion": "Iemand streng in het oog houden.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5778", "canonical_form": "Pro rata", "paraphrase_suggestion": "Naar verhouding.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5779", "canonical_form": "Onder ogen zien", "paraphrase_suggestion": "Iets onder ogen zien: een probleem erkennen en aanpakken.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5780", "canonical_form": "Maar zus of zo", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
-{"proverb_id": "p5781", "canonical_form": "Stok en steen verwend", "paraphrase_suggestion": null, "zekerheid": "onbekend", "model": "claude-opus-5-5", "created": "2026-11-04"}
+{"proverb_id": "p5780", "canonical_form": "Maar zus of zo", "paraphrase_suggestion": "Op de een of andere manier.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
+{"proverb_id": "p5781", "canonical_form": "Stok en steen verwend", "paraphrase_suggestion": "Helemaal bedorven.", "zekerheid": "gok", "model": "claude-opus-5-5", "created": "2026-11-06"}
 {"proverb_id": "p5782", "canonical_form": "Á propos!", "paraphrase_suggestion": "Trouwens; nu we het daar toch over hebben.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5783", "canonical_form": "Van a tot z", "paraphrase_suggestion": "Van begin tot eind; volledig.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
 {"proverb_id": "p5784", "canonical_form": "Zand erover", "paraphrase_suggestion": "Laten we het vergeten en er niet meer over praten.", "zekerheid": "zeker", "model": "claude-opus-5-5", "created": "2026-11-04"}
