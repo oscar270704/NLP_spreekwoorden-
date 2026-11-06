@@ -6,13 +6,13 @@
 seed: 13
 
 # Names the run folder under <outputs_dir>/runs/. Keep it fixed so a Colab session can resume.
-run_name: qwen2.5-0.5b-grpo-v4
+run_name: qwen2.5-0.5b-grpo-v5
 
 model:
   # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
-  name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  name_or_path: Qwen/Qwen2.5-1.5B-Instruct
   # Pin a Hub commit hash before final runs, so a later upload cannot change the model.
-  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
 
 embedder:
   # Used for the meaning and fit parts of the reward, and for retrieval. Check its model card.
@@ -28,7 +28,7 @@ retrieval:
   # `embedding` compares meaning through the embedder. `tfidf` compares letters and is the simple
   # baseline; it uses analyzer and ngram_range. The index is built from the lexicon only.
   method: embedding
-  top_k: 3
+  top_k: 2
   min_score: 0.2          # candidates below this are dropped, so unrelated proverbs are not proposed
   analyzer: char_wb
   ngram_range: [3, 5]
@@ -41,16 +41,20 @@ prompt:
     echt passen en schrijf natuurlijk Nederlands.
   # {candidates} and {text} are filled in; no other placeholders are allowed.
   user: |-
+    Voorbeeld
+    Tekst: Ik denk nog vaak aan de fout van vorig jaar, maar ik kan er niets meer aan veranderen.
+    Spreekwoord: "Gedane zaken nemen geen keer" (betekenis: wat gebeurd is, kun je niet veranderen)
+    Herschreven: Ik denk nog vaak aan de fout van vorig jaar, maar gedane zaken nemen geen keer.
+
     Mogelijk passende spreekwoorden:
     {candidates}
 
-    Herschrijf de tekst hieronder. Vervang een deel van een zin door minstens één spreekwoord uit de
-    lijst dat past, en behoud de rest van de tekst en de betekenis. Neem de lijst en de uitleg niet
-    over. Geef alleen de herschreven tekst.
+    Herschrijf de tekst hieronder zoals in het voorbeeld: vervang één zinsdeel door het spreekwoord
+    dat het best past, en laat de rest van de tekst zoals hij is. Schrijf geen lijst en geen uitleg.
+    Geef alleen de herschreven tekst.
 
     Tekst:
     {text}
-
 reward:
   # total = meaning * (base + proverbs * integration * max(gain, 0))
   #         + proverbs * min(gain, 0) + length * length_penalty
@@ -67,6 +71,7 @@ reward:
     max_per_sentence: 1.0   # natural density: allowed = max(1, ceil(this * source sentences))
     excess_penalty: 0.5     # per proverb beyond the allowance
     repeat_penalty: 0.5     # per extra occurrence of the same proverb
+    dump_penalty: 0.0
   meaning:
     # Similarity of source and completion, with added proverbs replaced by their paraphrases.
     low: 0.6

@@ -38,6 +38,7 @@ class ProverbSettings:
     max_per_sentence: float
     excess_penalty: float
     repeat_penalty: float
+    dump_penalty: float = 0.5  # per proverb copied from the candidate list
 
 
 @dataclass(frozen=True)
@@ -269,7 +270,7 @@ def score_completion(
         matches=matches,
         fit_by_id=fit_by_id,
     )
-    gain = proverbs["score"] - settings.proverb.excess_penalty * len(dumped)
+    gain = proverbs["score"] - settings.proverb.dump_penalty * len(dumped)
     meaning = meaning_score(text, source_text, added, paraphrases, embedder, settings.meaning)
     added = [m for m in added if m["proverb_id"] not in dumped]
     integration = integration_score(text, source_text, added, settings.integration)

@@ -403,8 +403,15 @@ def test_integration_floor():
 
 def test_list_with_paraphrases_earns_nothing():
     dumped = "blorp de kwarg: hard werken aan je huis. zwiep na vrol: de zee is blauw en koud."
-    good, bad = repo_total(GOOD_REWRITE, dumped)
-    assert bad <= 0.0 < good
+    good, bad, copy = repo_total(GOOD_REWRITE, dumped, SOURCE)
+    assert bad <= copy == 0.0 < good
+
+
+def test_dump_penalty_is_a_setting():
+    from spreekwoord.config import load_train_config
+
+    config = load_train_config()["reward"]
+    assert config["proverb"]["dump_penalty"] == 0.0
 
 
 def test_proverb_followed_by_a_colon_is_dumped():

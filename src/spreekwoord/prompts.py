@@ -9,7 +9,8 @@ NO_CANDIDATES = "(geen)"
 def format_candidates(entries: Sequence[Mapping]) -> str:
     if not entries:
         return NO_CANDIDATES
-    return "\n".join(f"- {e['canonical_form']}: {e['paraphrase']}" for e in entries)
+    # Quotes and "betekenis" instead of "form: meaning", which run v3 copied as a list.
+    return "\n".join(f"- \"{e['canonical_form']}\" (betekenis: {e['paraphrase']})" for e in entries)
 
 
 def build_messages(text: str, candidates: Sequence[Mapping], settings: Mapping) -> list[dict]:
