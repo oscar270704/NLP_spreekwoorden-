@@ -1,0 +1,5 @@
+source: woorden.org (https://www.woorden.org/spreekwoord.php), opgehaald met scripts/scrape_woorden_org.py
+licence: >-
+  woorden.org heeft geen open licentie (alle rechten voorbehouden). Enkel de
+  spreekwoordvormen zijn overgenomen, geen uitleg. Niet publiceren zonder
+  toestemming van woorden.org; zie docs/sources.md.
