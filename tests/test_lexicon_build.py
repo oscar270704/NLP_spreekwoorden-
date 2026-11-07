@@ -1,4 +1,4 @@
-"""The draft lexicon: which meanings are used must be a setting, and never reach data/gold."""
+"""The draft lexicon: which files and meanings are used are settings, and it never reaches data/gold."""
 from __future__ import annotations
 
 import json
@@ -10,34 +10,34 @@ from spreekwoord.lexicon_build import DEFAULT_LEXICON_CONFIG, build_lexicon
 from spreekwoord.schema import validate_lexicon_entry
 
 
-def form(proverb_id, paraphrase=None):
-    return {"proverb_id": proverb_id, "canonical_form": f"vorm {proverb_id}", "paraphrase": paraphrase, "type": None, "source": "site"}
+def entry(proverb_id, paraphrase, kind="spreekwoord"):
+    return {"proverb_id": proverb_id, "canonical_form": f"vorm {proverb_id}", "paraphrase": paraphrase, "type": kind, "source": "site"}
 
 
-def suggestion(proverb_id, level, text):
-    return {"proverb_id": proverb_id, "paraphrase_suggestion": text, "zekerheid": level}
+def write(path, rows):
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
 
 
 @pytest.fixture
 def run(tmp_path):
-    (tmp_path / "forms.jsonl").write_text(
-        "".join(json.dumps(r) + "\n" for r in [form("a"), form("b"), form("c"), form("d", "met de hand")]),
-        encoding="utf-8",
-    )
-    (tmp_path / "sug.jsonl").write_text(
-        "".join(
-            json.dumps(r) + "\n"
-            for r in [suggestion("a", "zeker", "A"), suggestion("b", "onzeker", "B"), suggestion("c", "onbekend", None), suggestion("d", "zeker", "fout")]
-        ),
-        encoding="utf-8",
+    write(tmp_path / "main.jsonl", [entry("a", "A"), entry("b", "B"), entry("c", "met de hand"), entry("e", "")])
+    write(tmp_path / "unsure.jsonl", [entry("d", "D", kind=None)])
+    write(
+        tmp_path / "sug.jsonl",
+        [
+            {"proverb_id": "a", "paraphrase_suggestion": "A", "zekerheid": "zeker"},
+            {"proverb_id": "b", "paraphrase_suggestion": "B", "zekerheid": "onzeker"},
+            {"proverb_id": "c", "paraphrase_suggestion": "voorstel", "zekerheid": "gok"},
+            {"proverb_id": "d", "paraphrase_suggestion": "D", "zekerheid": "gok"},
+        ],
     )
 
-    def _run(levels, output="draft.jsonl"):
+    def _run(meanings, unsure=False, output="draft.jsonl", main=True):
         config = {
-            "proverbs": str(tmp_path / "forms.jsonl"),
+            "files": {str(tmp_path / "main.jsonl"): main, str(tmp_path / "unsure.jsonl"): unsure},
+            "meanings": meanings,
             "suggestions": str(tmp_path / "sug.jsonl"),
             "output": str(tmp_path / output),
-            "use_suggestions": levels,
             "default_type": "onbekend",
             "licence": "x",
             "suggestion_note": "niet nagekeken",
@@ -51,33 +51,41 @@ def run(tmp_path):
     return _run
 
 
-def test_only_zeker_by_default_setting(run):
+def test_zeker_meanings_and_hand_edits(run):
     report, rows = run(["zeker"])
-    assert set(rows) == {"a", "d"}
-    assert report["suggestion_zeker"] == 1 and report["by_hand"] == 1 and report["left_out"] == 2
+    assert set(rows) == {"a", "c"}
+    assert report["left_out_onzeker"] == 1 and report["left_out_no_meaning"] == 1 and report["by_hand"] == 1
 
 
-def test_the_setting_changes_the_selection(run):
-    assert set(run(["zeker", "onzeker"])[1]) == {"a", "b", "d"}
-    assert set(run([])[1]) == {"d"}
+def test_meaning_levels_are_a_setting(run):
+    assert set(run(["zeker", "onzeker"])[1]) == {"a", "b", "c"}
 
 
-def test_meaning_by_hand_always_wins(run):
-    assert run(["zeker"])[1]["d"]["paraphrase"] == "met de hand"
+def test_files_are_a_setting(run):
+    assert set(run(["zeker", "gok"], unsure=True)[1]) == {"a", "c", "d"}
+    assert set(run(["gok"], unsure=True, main=False)[1]) == {"d"}
 
 
 def test_rows_are_valid_and_marked_unreviewed(run):
-    rows = run(["zeker"])[1]
-    for entry in rows.values():
-        validate_lexicon_entry(entry)
+    rows = run(["zeker"], unsure=True)[1]
+    for row in rows.values():
+        validate_lexicon_entry(row)
     assert "niet nagekeken" in rows["a"]["source"]
-    assert "niet nagekeken" not in rows["d"]["source"]
-    assert rows["a"]["type"] == "onbekend"
+    assert "niet nagekeken" not in rows["c"]["source"]
 
 
-def test_unknown_setting_is_refused(run):
-    with pytest.raises(ValueError, match="use_suggestions"):
+def test_empty_type_gets_the_default(run):
+    assert run(["gok"], unsure=True)[1]["d"]["type"] == "onbekend"
+
+
+def test_unknown_level_is_refused(run):
+    with pytest.raises(ValueError, match="meanings"):
         run(["misschien"])
+
+
+def test_no_file_is_refused(run):
+    with pytest.raises(ValueError, match="files"):
+        run(["zeker"], main=False)
 
 
 def test_never_writes_to_gold(run):
@@ -85,5 +93,7 @@ def test_never_writes_to_gold(run):
         run(["zeker"], output="gold/x.jsonl")
 
 
-def test_repo_setting_is_the_agreed_default():
-    assert yaml.safe_load(DEFAULT_LEXICON_CONFIG.read_text(encoding="utf-8"))["use_suggestions"] == ["zeker"]
+def test_repo_settings():
+    config = yaml.safe_load(DEFAULT_LEXICON_CONFIG.read_text(encoding="utf-8"))
+    assert config["meanings"] == ["zeker"]
+    assert config["files"]["data/interim/spreekwoorden_gezegden.jsonl"] is True

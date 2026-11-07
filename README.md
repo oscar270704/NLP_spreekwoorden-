@@ -60,15 +60,16 @@ Outputs go under `outputs_dir`, in `runs/<run_name>/`: `checkpoints/`, `adapter/
 uv run python run.py build-lexicon
 ```
 
-This combines `data/interim/proverbs.jsonl` with `paraphrase_suggestions.jsonl` into `data/interim/lexicon_draft.jsonl`. To change which meanings are used, edit `use_suggestions` in `configs/lexicon.yaml`, run the command again and commit the result:
+This builds `data/interim/lexicon_draft.jsonl` from Person A's files, as set in `configs/lexicon.yaml`:
 
-| `use_suggestions` | Meanings used |
-|---|---|
-| `[zeker]` (default) | Suggestions marked `zeker`, plus anything filled in by hand |
-| `[zeker, onzeker]` | Also suggestions marked `onzeker` |
-| `[]` | Only meanings filled in by hand in `proverbs.jsonl` |
+| Setting | Default | Options |
+|---|---|---|
+| `files` | `spreekwoorden_gezegden.jsonl` on, `spreekwoorden_gezegden_onzeker.jsonl` off | Set a file to `true` to include it |
+| `meanings` | `[zeker]` | Any of `zeker`, `onzeker`, `gok` |
 
-A meaning filled in by hand always wins. Once the meanings are checked, people copy the file to `data/gold/lexicon.jsonl`; then set `lexicon` to that path in `configs/paths.yaml` and `configs/paths.colab.yaml`. Real runs warn for as long as they use the draft, and results from it must say so.
+A meaning that differs from its suggestion in `paraphrase_suggestions.jsonl` was edited by hand and is always kept. After a change, run the command again and commit the result.
+
+Once the meanings are checked, people copy the file to `data/gold/lexicon.jsonl`; then set `lexicon` to that path in `configs/paths.yaml` and `configs/paths.colab.yaml`. Real runs warn for as long as they use the draft, and results from it must say so.
 
 `find_proverbs` (`src/spreekwoord/matcher.py`) ignores capitals and accents, and handles alternatives, optional parts, placeholders and verbs that are conjugated or moved. It cannot tell literal from figurative use.
 
