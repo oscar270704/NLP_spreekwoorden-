@@ -1,12 +1,14 @@
 """Reward for rewriting Dutch text with fitting proverbs while keeping its meaning.
 
-    total = meaning * (base + proverbs_weight * integration * max(gain, 0))
+    total = meaning * coverage * (base + proverbs_weight * integration * max(gain, 0))
             + proverbs_weight * min(gain, 0) + length_weight * length
 
 - meaning (0..1): similarity between the source and the completion, with each added proverb
   replaced by its paraphrase. It multiplies the rest, so proverbs cannot buy back lost meaning.
 - gain: credit per added proverb, scaled by how well its paraphrase fits the source, with
   diminishing returns, a density allowance, and penalties for excess and repeats.
+- coverage (0..1): how much of the source is still there. Each added proverb may replace a few
+  words; dropping more (run v6 cut off the last sentences) lowers the whole reward.
 - integration (floor..1): how much source wording the proverbs replaced. Pasting a proverb next to an
   unchanged source earns only the floor, so replacing wording always pays more.
 - length (-1..0): penalty outside a length-ratio band; -1 for an empty completion.
@@ -27,7 +29,7 @@ from typing import Any
 from spreekwoord import matching
 from spreekwoord.semantic import cosine
 
-COMPONENTS = ("proverbs", "meaning", "fit", "integration", "length", "dumped")
+COMPONENTS = ("proverbs", "meaning", "fit", "integration", "coverage", "length", "dumped")
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,7 @@ class ProverbSettings:
     excess_penalty: float
     repeat_penalty: float
     dump_penalty: float = 0.5  # per proverb copied from the candidate list
+    max_per_text: int | None = None  # upper limit on the allowance, whatever the text length
 
 
 @dataclass(frozen=True)
@@ -116,6 +119,8 @@ def proverb_score(
         reverse=True,
     )
     allowed = max(1, math.ceil(settings.max_per_sentence * n_source_sentences))
+    if settings.max_per_text is not None:
+        allowed = min(allowed, settings.max_per_text)
     excess = max(0, len(credits) - allowed)
     repeats = sum(n - 1 for n in counts.values())
     score = sum(credit * settings.decay**i for i, credit in enumerate(credits[:allowed]))
@@ -197,6 +202,33 @@ def integration_score(
     return settings.floor + (1.0 - settings.floor) * share
 
 
+@dataclass(frozen=True)
+class CoverageSettings:
+    max_removed_words_per_proverb: int
+    low: float
+    high: float
+
+
+def coverage_score(
+    completion: str,
+    source: str,
+    added_matches: Sequence[Mapping[str, Any]],
+    settings: CoverageSettings | None,
+) -> float:
+    """Share of source words still present, beyond the words each added proverb may replace."""
+    if settings is None:
+        return 1.0
+    source_words = Counter(_WORD.findall(source.lower()))
+    total = sum(source_words.values())
+    if total == 0:
+        return 1.0
+    remainder = replace_spans(completion, [(m["span"], " ") for m in added_matches])
+    removed = sum((source_words - Counter(_WORD.findall(remainder.lower()))).values())
+    allowance = settings.max_removed_words_per_proverb * len({m["proverb_id"] for m in added_matches})
+    kept = 1.0 - max(0, removed - allowance) / total
+    return ScaleSettings(settings.low, settings.high).apply(kept)
+
+
 def length_score(completion: str, source: str, settings: LengthSettings) -> float:
     if not completion.strip():
         return -1.0
@@ -220,6 +252,7 @@ class RewardSettings:
     fit: ScaleSettings
     integration: IntegrationSettings
     length: LengthSettings
+    coverage: CoverageSettings | None = None
 
     @classmethod
     def from_config(cls, config: Mapping[str, Any]) -> "RewardSettings":
@@ -236,6 +269,7 @@ class RewardSettings:
             fit=ScaleSettings(**config["fit"]),
             integration=IntegrationSettings(**config["integration"]),
             length=LengthSettings(**config["length"]),
+            coverage=CoverageSettings(**config["coverage"]) if config.get("coverage") else None,
         )
 
 
@@ -275,8 +309,9 @@ def score_completion(
     added = [m for m in added if m["proverb_id"] not in dumped]
     integration = integration_score(text, source_text, added, settings.integration)
     length = length_score(text, source_text, settings.length)
+    coverage = coverage_score(text, source_text, added, settings.coverage)
     total = (
-        meaning * (settings.base + settings.proverbs_weight * integration * max(gain, 0.0))
+        meaning * coverage * (settings.base + settings.proverbs_weight * integration * max(gain, 0.0))
         + settings.proverbs_weight * min(gain, 0.0)
         + settings.length_weight * length
     )
@@ -286,6 +321,7 @@ def score_completion(
         "fit": mean(fit_by_id.values()) if fit_by_id else 0.0,
         "integration": integration,
         "length": length,
+        "coverage": coverage,
         "dumped": float(len(dumped)),
         "total": float(total),
         "detail": {k: v for k, v in proverbs.items() if k != "score"},

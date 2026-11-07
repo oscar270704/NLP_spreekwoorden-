@@ -6,7 +6,7 @@
 seed: 13
 
 # Names the run folder under <outputs_dir>/runs/. Keep it fixed so a Colab session can resume.
-run_name: qwen2.5-1.5b-grpo-v6
+run_name: qwen2.5-1.5b-grpo-v7
 
 model:
   # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
@@ -28,7 +28,7 @@ retrieval:
   # `embedding` compares meaning through the embedder. `tfidf` compares letters and is the simple
   # baseline; it uses analyzer and ngram_range. The index is built from the lexicon only.
   method: embedding
-  top_k: 2
+  top_k: 3
   min_score: 0.2          # candidates below this are dropped, so unrelated proverbs are not proposed
   analyzer: char_wb
   ngram_range: [3, 5]
@@ -42,16 +42,16 @@ prompt:
   # {candidates} and {text} are filled in; no other placeholders are allowed.
   user: |-
     Voorbeeld
-    Tekst: Ik denk nog vaak aan de fout van vorig jaar, maar ik kan er niets meer aan veranderen.
-    Spreekwoord: "Gedane zaken nemen geen keer" (betekenis: wat gebeurd is, kun je niet veranderen)
-    Herschreven: Ik denk nog vaak aan de fout van vorig jaar, maar gedane zaken nemen geen keer.
+    Tekst: Ik wilde dit jaar te veel projecten tegelijk doen, en dat ging mis. Ik kan er nu niets meer aan veranderen.
+    Spreekwoorden: "Te veel hooi op je vork nemen" en "Gedane zaken nemen geen keer"
+    Herschreven: Ik nam dit jaar te veel hooi op mijn vork, en dat ging mis. Gedane zaken nemen geen keer.
 
     Mogelijk passende spreekwoorden:
     {candidates}
 
-    Herschrijf de tekst hieronder zoals in het voorbeeld: vervang één zinsdeel door het spreekwoord
-    dat het best past, en laat de rest van de tekst zoals hij is. Schrijf geen lijst en geen uitleg.
-    Geef alleen de herschreven tekst.
+    Herschrijf de tekst hieronder zoals in het voorbeeld: vervang twee verschillende zinsdelen elk
+    door een ander spreekwoord uit de lijst dat past. Laat de rest van de tekst volledig staan en laat
+    geen zinnen weg. Schrijf geen lijst en geen uitleg. Geef alleen de herschreven tekst.
 
     Tekst:
     {text}
@@ -67,8 +67,9 @@ reward:
   proverb:
     candidate_credit: 1.0   # credit for a new proverb that retrieval proposed
     other_credit: 0.25      # credit for a new proverb outside the candidates
-    decay: 0.7              # the i-th proverb (best first) counts decay**i
+    decay: 1.0              # the i-th proverb (best first) counts decay**i
     max_per_sentence: 1.0   # natural density: allowed = max(1, ceil(this * source sentences))
+    max_per_text: 2
     excess_penalty: 0.5     # per proverb beyond the allowance
     repeat_penalty: 0.5     # per extra occurrence of the same proverb
     dump_penalty: 0.0
@@ -85,6 +86,10 @@ reward:
     min_removed_words_per_proverb: 3
     # Share of the credit for a proverb that replaces nothing: a first step towards real rewrites.
     floor: 0.25
+  coverage:
+    max_removed_words_per_proverb: 8
+    low: 0.7
+    high: 0.95
   length:
     # Ratio of completion to source length in characters; outside this band costs up to -1.
     min_ratio: 0.6

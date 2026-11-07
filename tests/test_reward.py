@@ -310,7 +310,7 @@ def total(*completions, source=SOURCE, candidates=("p1", "p2")):
         log_metric=logged.__setitem__,
     )
     assert all(isinstance(r, float) and math.isfinite(r) for r in rewards)
-    assert set(logged) == {f"reward_parts/{k}" for k in ("proverbs", "meaning", "fit", "integration", "length", "dumped")}
+    assert set(logged) == {f"reward_parts/{k}" for k in ("proverbs", "meaning", "fit", "integration", "coverage", "length", "dumped")}
     return rewards
 
 
@@ -425,3 +425,43 @@ def test_proverb_used_in_a_sentence_is_not_dumped():
     from spreekwoord.reward import is_dumped
 
     assert not is_dumped(added(GOOD_REWRITE, "p1", "blorp de kwarg")[0], GOOD_REWRITE, PARAPHRASES["p1"])
+
+
+# --- run v6: one proverb per text, and texts cut short ------------------------------------------
+
+
+def test_cutting_the_text_short_costs_reward():
+    from spreekwoord.reward import CoverageSettings, coverage_score
+
+    source = "Hij werkt hard. Zij leest een boek in de tuin. Het regent al de hele dag en het is koud buiten."
+    cut = "Hij zal blorp de kwarg."
+    settings = CoverageSettings(max_removed_words_per_proverb=8, low=0.7, high=0.95)
+    assert coverage_score(cut, source, added(cut, "p1", "blorp de kwarg"), settings) == 0.0
+    whole = "Hij zal blorp de kwarg. Zij leest een boek in de tuin. Het regent al de hele dag en het is koud buiten."
+    assert coverage_score(whole, source, added(whole, "p1", "blorp de kwarg"), settings) == 1.0
+
+
+def test_coverage_is_off_without_settings():
+    from spreekwoord.reward import coverage_score
+
+    assert coverage_score("", "Iets.", [], None) == 1.0
+
+
+def test_second_proverb_counts_fully_and_a_third_costs():
+    settings = ProverbSettings(1.0, 0.25, 1.0, 1.0, 0.5, 0.5, max_per_text=2)
+
+    def score(text):
+        return proverb_score(
+            text, source_proverb_ids=[], candidate_ids=["p1", "p2", "p3"], n_source_sentences=5, settings=settings
+        )
+
+    one, two = score("blorp de kwarg."), score("blorp de kwarg. zwiep na vrol.")
+    assert two["score"] == pytest.approx(2 * one["score"])
+    assert two["allowed"] == 2
+
+
+def test_repo_config_aims_for_two_proverbs():
+    from spreekwoord.config import load_train_config
+
+    proverb = load_train_config()["reward"]["proverb"]
+    assert proverb["max_per_text"] == 2 and proverb["decay"] == 1.0

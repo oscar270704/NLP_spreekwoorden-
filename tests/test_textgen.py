@@ -158,6 +158,7 @@ def test_texts_with_a_lexicon_proverb_are_rejected(workspace, monkeypatch):
         ("Dit is een tekst zonder einde", "cut_off"),
         ("Hier is de tekst die je vroeg.", "meta_text"),
         ("I saw that the tree is not on the hill.", "not_dutch"),
+        ("Hallo [Naam vriend], ik zag een boom.", "placeholder"),
     ],
 )
 def test_rejection_reason(text, reason):

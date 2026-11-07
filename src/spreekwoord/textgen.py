@@ -24,6 +24,7 @@ from spreekwoord.schema import validate_split_row
 DEFAULT_TEXTGEN_CONFIG = REPO_ROOT / "configs" / "generate_texts.yaml"
 SPLITS = ("train", "dev", "test")
 _WORD = re.compile(r"\w+")
+_PLACEHOLDER = re.compile(r"\[[^\]]*\]|<[^>]*>")  # "[Naam vriend]" and the like
 _SENTENCE_END = re.compile(r"[.!?…]+(?=\s|$)")
 _META_START = re.compile(
     r"^(hier is|hieronder|natuurlijk|zeker|tekst:|titel:|onderwerp:|beste lezer)", re.IGNORECASE
@@ -77,6 +78,8 @@ def rejection_reason(text: str, filters: Mapping[str, Any]) -> str | None:
         return "cut_off"
     if _META_START.match(text):
         return "meta_text"
+    if _PLACEHOLDER.search(text):
+        return "placeholder"
     counts = Counter(words)
     if sum(counts[w] for w in _ENGLISH - _DUTCH) > sum(counts[w] for w in _DUTCH - _ENGLISH):
         return "not_dutch"
