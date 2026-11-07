@@ -6,7 +6,7 @@
 seed: 13
 
 # Names the run folder under <outputs_dir>/runs/. Keep it fixed so a Colab session can resume.
-run_name: qwen2.5-1.5b-grpo-v5
+run_name: qwen2.5-1.5b-grpo-v6
 
 model:
   # Small instruct model with Dutch in its training mix. Check its model card and licence before use.
