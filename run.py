@@ -15,6 +15,11 @@ def _load_config(args: argparse.Namespace) -> dict:
     from spreekwoord.config import apply_smoke, load_train_config
 
     config = load_train_config(args.config)
+    seed = getattr(args, "seed", None)
+    if seed is not None and seed != config["seed"]:
+        # Another training seed is another run, in its own folder next to the configured one.
+        config["seed"] = seed
+        config["run_name"] = f"{config['run_name']}-seed{seed}"
     return apply_smoke(config) if getattr(args, "smoke", False) else config
 
 
@@ -55,6 +60,45 @@ def cmd_generate_texts(args: argparse.Namespace) -> int:
             config, smoke=args.smoke, overwrite=args.overwrite, filter_proverbs=not args.no_proverb_filter
         )
     )
+    return 0
+
+
+def _outputs_dir() -> Path:
+    from spreekwoord.paths import load_paths
+
+    return load_paths()["outputs_dir"]
+
+
+def cmd_rating_sheet(args: argparse.Namespace) -> int:
+    from spreekwoord.validation import make_sheets
+
+    out = Path(args.out) if args.out else _outputs_dir() / "validation" / args.name
+    print(
+        make_sheets(
+            args.generations,
+            out,
+            raters=args.raters,
+            per_source=args.per_source,
+            seed=args.seed_sample,
+            good_reward=args.good_reward,
+        )
+    )
+    return 0
+
+
+def cmd_validate_metric(args: argparse.Namespace) -> int:
+    from spreekwoord.validation import analyse
+
+    ratings = dict(item.split("=", 1) for item in args.ratings)
+    print(analyse(Path(args.sheets), ratings))
+    return 0
+
+
+def cmd_seeds_summary(args: argparse.Namespace) -> int:
+    from spreekwoord.validation import seeds_summary
+
+    out = Path(args.out) if args.out else _outputs_dir() / "validation" / "seeds_summary.json"
+    print(seeds_summary(args.comparisons, out))
     return 0
 
 
@@ -158,6 +202,28 @@ def build_parser() -> argparse.ArgumentParser:
     compare = add("compare", cmd_compare, "Compare two scored models on the same texts with a paired bootstrap.")
     compare.add_argument("--baseline", required=True, help="the baseline's .scores.jsonl file")
     compare.add_argument("--model", required=True, help="the trained model's .scores.jsonl file")
+
+    for sub_parser in (train, generate):
+        sub_parser.add_argument(
+            "--seed", type=int, default=None, help="training seed; another seed is its own run, <run_name>-seed<N>"
+        )
+
+    sheet = add("rating-sheet", cmd_rating_sheet, "Make blind rating sheets for the metric validation.")
+    sheet.add_argument("--generations", nargs="+", required=True, help="evaluated generations files, one per model")
+    sheet.add_argument("--raters", nargs="+", default=["persoonA", "persoonB"])
+    sheet.add_argument("--per-source", type=int, default=30, help="items per generations file")
+    sheet.add_argument("--name", default="test", help="folder under <outputs_dir>/validation/")
+    sheet.add_argument("--out", default=None, help="another folder for the sheets")
+    sheet.add_argument("--seed-sample", type=int, default=13, help="seed for picking and ordering items")
+    sheet.add_argument("--good-reward", type=float, default=0.5, help="reward counted as 'good', fixed before rating")
+
+    validate = add("validate-metric", cmd_validate_metric, "Compare the reward with the filled rating sheets.")
+    validate.add_argument("--sheets", required=True, help="the folder made by rating-sheet")
+    validate.add_argument("--ratings", nargs="+", required=True, help="rater=path to a filled sheet, for each rater")
+
+    seeds = add("seeds-summary", cmd_seeds_summary, "Summarise model-minus-baseline differences over training seeds.")
+    seeds.add_argument("--comparisons", nargs="+", required=True, help="one .comparison.json per training seed")
+    seeds.add_argument("--out", default=None)
     return parser
 
 

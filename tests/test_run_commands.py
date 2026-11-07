@@ -8,7 +8,7 @@ import pytest
 
 from spreekwoord.paths import REPO_ROOT
 
-COMMANDS = ["retrieve", "train", "generate", "evaluate", "compare", "generate-texts", "build-lexicon"]
+COMMANDS = ["retrieve", "train", "generate", "evaluate", "compare", "generate-texts", "build-lexicon", "rating-sheet", "validate-metric", "seeds-summary"]
 
 
 def run(*args):

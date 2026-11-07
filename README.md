@@ -73,6 +73,12 @@ Once the meanings are checked, people copy the file to `data/gold/lexicon.jsonl`
 
 `find_proverbs` (`src/spreekwoord/matcher.py`) ignores capitals and accents, and handles alternatives, optional parts, placeholders and verbs that are conjugated or moved. It cannot tell literal from figurative use.
 
+### Training seeds and metric validation
+
+`--seed N` on `train` and `generate` makes another run, `<run_name>-seed<N>`, with everything else the same. The configured seed keeps the plain run name. `seeds-summary` reports the spread over seeds of each model-minus-baseline difference from `compare`.
+
+`rating-sheet` picks outputs from several evaluated generations files, spread over low, middle and high reward, and writes one blind CSV per rater (`;`-separated, for Excel), `INSTRUCTIES.md` and a separate `key.json`. Each text appears once, and raters never see the model, seed or reward. `validate-metric` reads the filled sheets and reports Spearman correlations with bootstrap intervals, weighted kappa between raters, human scores per model, precision above the reward threshold set when the sheets were made, and the largest disagreements.
+
 ### Input texts
 
 `generate-texts` writes all three split files with a small Dutch LLM, set in `configs/generate_texts.yaml`. Topics differ per split, and texts that are cut off, not Dutch, near-duplicates or contain a lexicon proverb are rejected. All data sources are recorded in `configs/data_sources.yaml`; fill in `lexicon` there before real runs.
