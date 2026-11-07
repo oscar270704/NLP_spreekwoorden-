@@ -190,7 +190,7 @@ def test_shared_topics_are_refused(tmp_path):
 
 def test_unpinned_model_is_refused():
     config = load_textgen_config()
-    assert config["model"]["revision"] is None
+    config["model"]["revision"] = None
     assert any("revision" in p for p in textgen_problems(config))
 
 
