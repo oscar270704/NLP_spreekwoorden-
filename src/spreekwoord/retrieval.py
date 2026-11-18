@@ -156,6 +156,7 @@ def retrieve_split(config: Mapping[str, Any], split: str) -> Path:
     from spreekwoord.runmeta import run_metadata, write_meta
 
     from spreekwoord.examples import select_candidates
+    from spreekwoord.lexicon_filter import describe
 
     retriever = build_retriever(config)
     rows = read_split(split)
@@ -166,7 +167,11 @@ def retrieve_split(config: Mapping[str, Any], split: str) -> Path:
     selected = select_candidates(rows, retriever, share)
     with output.open("w", encoding="utf-8") as handle:
         for row, (_, candidate_ids) in zip(rows, selected, strict=True):
-            record = {"text_id": row["text_id"], "candidate_ids": candidate_ids}
+            record = {
+                "text_id": row["text_id"],
+                "candidate_ids": candidate_ids,
+                "candidates": [describe(pid, retriever._by_id) for pid in candidate_ids],
+            }
             if retriever.rerank and candidate_ids:
                 record["fit"] = {pid: round(v, 3) for pid, v in retriever.fits(row["text"], candidate_ids).items()}
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")

@@ -140,6 +140,9 @@ def reward_check(
                 "kind": "reward too high" if gap > 0 else "reward too low",
                 "reward_total": scored[i]["total"],
                 "human_totaal": ratings[i]["totaal"],
+                "proverbs_used": [
+                    {k: p[k] for k in ("proverb_id", "form", "fit", "dumped")} for p in scored[i].get("proverbs_used", [])
+                ],
                 "completion": by_id[i]["completion"],
             }
             for i, gap in gaps

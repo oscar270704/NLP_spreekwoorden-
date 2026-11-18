@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from pathlib import Path
+from collections.abc import Mapping
 from statistics import mean
 from typing import Any
 
@@ -17,26 +18,45 @@ def score_rows(rows: list[dict[str, Any]], config: dict[str, Any], resources=Non
     source_proverb_ids, completion), with the reward settings of `config`."""
     from spreekwoord.reward import build_resources
 
+    from spreekwoord.lexicon_filter import describe
+
     settings = RewardSettings.from_config(config["reward"])
     resources = resources or build_resources(config)
-    return [
+    scored = []
+    for row in rows:
+        result = score_completion(
+            row["completion"],
+            source_text=row["source_text"],
+            candidate_ids=row["candidate_ids"],
+            source_proverb_ids=row.get("source_proverb_ids") or [],
+            settings=settings,
+            paraphrases=resources.paraphrases,
+            embedder=resources.embedder,
+            nli=resources.nli,
+            ignored_ids=resources.ignored_ids,
+            fit_table=resources.fit_table,
+        )
+        scored.append(_with_names({"text_id": row["text_id"], **result}, row, resources.entries, describe))
+    return scored
+
+
+def _with_names(scored: dict[str, Any], row: Mapping[str, Any], entries, describe) -> dict[str, Any]:
+    """Add the proverbs by name next to their ids: the candidates offered, and those the completion
+    used, with fit and whether they counted as dumped."""
+    detail = scored["detail"]
+    dumped = set(detail.get("dumped_ids") or ())
+    matched = {m["proverb_id"]: m["matched_text"] for m in scored["matches"]}
+    scored["candidates"] = [describe(pid, entries) for pid in row.get("candidate_ids") or []]
+    scored["proverbs_used"] = [
         {
-            "text_id": row["text_id"],
-            **score_completion(
-                row["completion"],
-                source_text=row["source_text"],
-                candidate_ids=row["candidate_ids"],
-                source_proverb_ids=row.get("source_proverb_ids") or [],
-                settings=settings,
-                paraphrases=resources.paraphrases,
-                embedder=resources.embedder,
-                nli=resources.nli,
-                ignored_ids=resources.ignored_ids,
-                fit_table=resources.fit_table,
-            ),
+            **describe(pid, entries),
+            "matched_text": matched.get(pid),
+            "fit": (detail.get("fit_by_id") or {}).get(pid),
+            "dumped": pid in dumped,
         }
-        for row in rows
+        for pid in [*detail["new_ids"], *sorted(dumped - set(detail["new_ids"]))]
     ]
+    return scored
 
 
 def evaluate(generations: Path, config: dict[str, Any]) -> Path:
@@ -76,7 +96,10 @@ def evaluate(generations: Path, config: dict[str, Any]) -> Path:
             for flag in ("duplicate", "repetition", "slash", "unfinished")
         },
         "distinct_proverbs_used": len(used),
-        "most_used_proverbs": used.most_common(20),
+        "most_used_proverbs": [
+            {"proverb_id": pid, "form": next((p["form"] for s in scored for p in s["proverbs_used"] if p["proverb_id"] == pid), None), "count": n}
+            for pid, n in used.most_common(20)
+        ],
         "caveat": "These numbers come from the training reward and the find_proverbs in use; "
         "they do not replace human judgement of fit and meaning.",
     }

@@ -218,5 +218,10 @@ def test_v8_config_trains_generates_and_evaluates(workspace):
     generations = generate(config, "dev", adapter=run_dir / "adapter")
     rows = [json.loads(line) for line in generations.read_text(encoding="utf-8").splitlines()]
     assert all(r["candidate_ids"] == ["p1"] for r in rows)  # p2 and p3 are judged below min_fit
-    report = json.loads(evaluate(generations, config).read_text(encoding="utf-8"))
+    assert all(r["candidates"] == [{"proverb_id": "p1", "form": "blorp de kwarg"}] for r in rows)
+    report_path = evaluate(generations, config)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     assert {"faithfulness", "form"} <= set(report["mean"])
+    scores = [json.loads(line) for line in report_path.with_name("dev.scores.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert scores[0]["candidates"][0] == {"proverb_id": "p1", "form": "blorp de kwarg", "paraphrase": "grompel met zorg"}
+    assert all(isinstance(s["proverbs_used"], list) for s in scores)

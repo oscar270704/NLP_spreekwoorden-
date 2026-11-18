@@ -170,3 +170,23 @@ def test_reward_check_end_to_end(use_lexicon, tmp_path):
     assert path.exists() and report["n"] == 12
     assert report["spearman_total"] > 0.8
     assert report["pairwise_agreement_total"] == 1.0
+
+
+def test_add_proverb_names_to_an_old_scores_file(use_lexicon, tmp_path):
+    import importlib.util
+
+    use_lexicon(LEXICON)
+    spec = importlib.util.spec_from_file_location("add_names", REPO / "scripts" / "add_proverb_names.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    old = {"text_id": "d1", "candidate_ids": ["p2", "pX"], "detail": {"new_ids": ["p2"], "fit_by_id": {"p2": 0.7}},
+           "matches": [{"proverb_id": "p2", "span": [0, 13], "matched_text": "zwiep na vrol"}]}
+    source = tmp_path / "old.scores.jsonl"
+    source.write_text(json.dumps(old) + "\n", encoding="utf-8")
+    assert module.main([str(source)]) == 0
+    row = json.loads((tmp_path / "old.scores.named.jsonl").read_text(encoding="utf-8"))
+    assert row["candidates"][0]["form"] == "zwiep na vrol"
+    assert row["candidates"][1] == {"proverb_id": "pX", "form": None, "paraphrase": None}
+    assert row["proverbs_used"] == [
+        {"proverb_id": "p2", "form": "zwiep na vrol", "paraphrase": LEXICON[1]["paraphrase"], "matched_text": "zwiep na vrol", "fit": 0.7}
+    ]

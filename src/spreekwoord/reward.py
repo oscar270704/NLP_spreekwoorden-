@@ -665,6 +665,7 @@ class RewardResources:
     nli: Any = None
     ignored_ids: frozenset[str] = field(default_factory=frozenset)
     fit_table: Any = None
+    entries: dict[str, Any] = field(default_factory=dict)  # proverb_id -> lexicon row, for readable output
 
 
 def build_resources(config: Mapping[str, Any]) -> RewardResources:
@@ -689,6 +690,7 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
         nli=nli,
         ignored_ids=ignored_ids(lexicon, config),
         fit_table=fit_table,
+        entries={entry["proverb_id"]: entry for entry in lexicon},
     )
 
 

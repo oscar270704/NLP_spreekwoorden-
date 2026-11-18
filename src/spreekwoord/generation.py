@@ -55,6 +55,7 @@ def generate(
     from spreekwoord.data import read_split
     from spreekwoord.device import detect_device, precision_settings
     from spreekwoord.examples import build_examples
+    from spreekwoord.lexicon_filter import display_form
     from spreekwoord.retrieval import build_retriever
     from spreekwoord.runmeta import read_sidecar, run_metadata, write_meta
     from spreekwoord.training import load_model, load_tokenizer, run_dir_for
@@ -133,6 +134,11 @@ def generate(
                 completions = tokenizer.batch_decode(new_tokens, skip_special_tokens=True)
                 for example, completion in zip(batch, completions, strict=True):
                     record = {k: example[k] for k in ("text_id", "source_text", "candidate_ids", "source_proverb_ids")}
+                    # The candidates by name as well, so the file can be read without the lexicon.
+                    record["candidates"] = [
+                        {"proverb_id": pid, "form": display_form(retriever.entry(pid)["canonical_form"])}
+                        for pid in example["candidate_ids"]
+                    ]
                     record["completion"] = completion.strip()
                     handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 handle.flush()

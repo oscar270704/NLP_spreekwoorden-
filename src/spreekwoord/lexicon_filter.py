@@ -33,6 +33,14 @@ def display_form(form: str) -> str:
     return " ".join(w for w in words if w)
 
 
+def describe(proverb_id: str, entries: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """A proverb id with its readable form and meaning, for output files people read."""
+    entry = entries.get(proverb_id)
+    if entry is None:
+        return {"proverb_id": proverb_id, "form": None, "paraphrase": None}
+    return {"proverb_id": proverb_id, "form": display_form(entry["canonical_form"]), "paraphrase": entry["paraphrase"]}
+
+
 def form_words(form: str) -> int:
     return len(_WORD.findall(display_form(form)))
 
