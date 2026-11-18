@@ -86,12 +86,16 @@ class ScaleSettings:
 
 @dataclass(frozen=True)
 class FitSettings(ScaleSettings):
+    """`table`: the fit judged beforehand by an instruction model (spreekwoord.judge), looked up per
+    (source, proverb). A pair missing from the table counts as fit 0, so the policy is pushed towards
+    the judged candidates; `run.py judge-fit --generations` fills the gaps before an evaluation."""
+
     method: str = "embedding"
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        if self.method not in {"embedding", "nli"}:
-            raise ValueError(f"fit.method must be 'embedding' or 'nli', got {self.method!r}")
+        if self.method not in {"embedding", "nli", "table"}:
+            raise ValueError(f"fit.method must be 'embedding', 'nli' or 'table', got {self.method!r}")
 
 
 @dataclass(frozen=True)
@@ -389,10 +393,20 @@ def fit_score(
     embedder: Any,
     settings: ScaleSettings,
     nli: Any = None,
+    *,
+    table: Any = None,
+    proverb_id: str | None = None,
 ) -> float:
-    """Best match of the paraphrase with the whole source or one sentence, so long texts are fair."""
+    """Best match of the paraphrase with the whole source or one sentence, so long texts are fair;
+    or, with `method: table`, the judged fit of this proverb for this source."""
+    method = getattr(settings, "method", "embedding")
+    if method == "table":
+        if table is None:
+            raise ValueError("reward.fit.method 'table' needs a fit table (fit_judge section, run.py judge-fit)")
+        judged = table.get(source, proverb_id)
+        return 0.0 if judged is None else settings.apply(judged)
     parts = [source, *_sentences(source)]
-    if getattr(settings, "method", "embedding") == "nli":
+    if method == "nli":
         if nli is None:
             raise ValueError("reward.fit.method 'nli' needs an `nli` section in the config")
         return settings.apply(float(max(nli.entail([(part, paraphrase) for part in parts]))))
@@ -573,6 +587,7 @@ def score_completion(
     embedder: Any,
     nli: Any = None,
     ignored_ids: Collection[str] = frozenset(),
+    fit_table: Any = None,
 ) -> dict[str, Any]:
     """All components for one completion, with one find_proverbs call."""
     text = completion_text(completion)
@@ -585,7 +600,7 @@ def score_completion(
     # A dumped proverb earns no credit and counts as excess; the meaning checks still see it.
     matches = [m for m in matches if m["proverb_id"] not in dumped]
     fit_by_id = {
-        pid: fit_score(paraphrases[pid], source_text, embedder, settings.fit, nli=nli)
+        pid: fit_score(paraphrases[pid], source_text, embedder, settings.fit, nli=nli, table=fit_table, proverb_id=pid)
         for pid in {m["proverb_id"] for m in added}
     }
     proverbs = proverb_score(
@@ -649,6 +664,7 @@ class RewardResources:
     embedder: Any
     nli: Any = None
     ignored_ids: frozenset[str] = field(default_factory=frozenset)
+    fit_table: Any = None
 
 
 def build_resources(config: Mapping[str, Any]) -> RewardResources:
@@ -658,14 +674,21 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
 
     lexicon = read_lexicon()
     settings = RewardSettings.from_config(config["reward"])
-    nli = build_nli(config.get("nli"))
+    # The NLI model is loaded only when the reward uses it (fit.method nli or faithfulness.method nli).
+    nli = build_nli(config.get("nli")) if settings.needs_nli else None
     if settings.needs_nli and nli is None:
         raise ValueError("the reward uses NLI (fit.method 'nli' or faithfulness); add an `nli` section")
+    fit_table = None
+    if getattr(settings.fit, "method", "") == "table":
+        from spreekwoord.judge import FitTable, table_path
+
+        fit_table = FitTable.load(table_path(config))
     return RewardResources(
         paraphrases={entry["proverb_id"]: entry["paraphrase"] for entry in lexicon},
         embedder=build_embedder(config["embedder"]),
         nli=nli,
         ignored_ids=ignored_ids(lexicon, config),
+        fit_table=fit_table,
     )
 
 
@@ -676,6 +699,7 @@ def make_reward_funcs(
     embedder: Any,
     nli: Any = None,
     ignored_ids: Collection[str] = frozenset(),
+    fit_table: Any = None,
 ):
     """One reward function for trl.GRPOTrainer, and its weight.
 
@@ -685,6 +709,8 @@ def make_reward_funcs(
     settings = RewardSettings.from_config(config)
     if settings.needs_nli and nli is None:
         raise ValueError("the reward uses NLI (fit.method 'nli' or faithfulness); pass an nli scorer")
+    if getattr(settings.fit, "method", "") == "table" and fit_table is None:
+        raise ValueError("reward.fit.method 'table' needs a fit table; pass fit_table")
     ignored = frozenset(ignored_ids)
 
     def reward_total(completions, source_text, candidate_ids, source_proverb_ids, log_metric=None, **_):
@@ -699,6 +725,7 @@ def make_reward_funcs(
                 embedder=embedder,
                 nli=nli,
                 ignored_ids=ignored,
+                fit_table=fit_table,
             )
             for completion, source, candidates, in_source in zip(
                 completions, source_text, candidate_ids, source_proverb_ids, strict=True

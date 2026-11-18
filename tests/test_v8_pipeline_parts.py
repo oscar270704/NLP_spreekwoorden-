@@ -137,8 +137,21 @@ def test_reward_check_end_to_end(use_lexicon, tmp_path):
 
     use_lexicon(LEXICON)
     patch = yaml.safe_load((REPO / "configs" / "train.v8.patch.yaml").read_text(encoding="utf-8"))
-    config = {"seed": 1, "reward": patch["reward"], "embedder": {"backend": "hashing"}, "nli": {"backend": "overlap"}}
+    config = {
+        "seed": 1,
+        "reward": patch["reward"],
+        "embedder": {"backend": "hashing"},
+        "fit_judge": {"model": "fake", "table": "check-test"},
+    }
     source = "Het familie feest was een chaos vol rommel en lawaai. Iedereen at taart."
+    from spreekwoord.judge import FitTable, judge_pairs, table_path
+
+    class FakeJudge:
+        def score(self, items):
+            return [{"score": 5.0, "probs": [], "mass": 1.0} for _ in items]
+
+    judge_pairs([(source, "p2")], {e["proverb_id"]: e for e in LEXICON}, config, judge=FakeJudge(), progress=False)
+    assert FitTable.load(table_path(config)).get(source, "p2") == 1.0
     rows, lines = [], ["text_id;totaal"]
     for i in range(12):
         good = i % 2 == 0

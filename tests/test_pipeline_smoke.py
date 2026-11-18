@@ -196,6 +196,18 @@ def test_v8_config_trains_generates_and_evaluates(workspace):
     config = module.apply_patch(workspace, patch, with_prompt=True)
     config["nli"] = {"backend": "overlap"}
     config["grpo"].update({"max_completion_length": 8, "mask_truncated_completions": False})
+
+    # The fit table, from a fake judge that finds only p1 ("grompel met zorg") fitting.
+    from spreekwoord.data import read_lexicon
+    from spreekwoord.judge import judge_pairs, pool_pairs
+
+    class FakeJudge:
+        def score(self, items):
+            return [{"score": 5.0 if "grompel" in m else 1.0, "probs": [], "mass": 1.0} for _, _, m in items]
+
+    lexicon = {e["proverb_id"]: e for e in read_lexicon()}
+    for split in ("train", "dev"):
+        judge_pairs(pool_pairs(config, split), lexicon, config, judge=FakeJudge(), progress=False)
     # 4 train texts and a 5% cap leave p1 as a candidate for one text; the other three are dropped.
 
     run_dir = train(config)
@@ -205,6 +217,6 @@ def test_v8_config_trains_generates_and_evaluates(workspace):
     }
     generations = generate(config, "dev", adapter=run_dir / "adapter")
     rows = [json.loads(line) for line in generations.read_text(encoding="utf-8").splitlines()]
-    assert all(r["candidate_ids"] == ["p1"] for r in rows)  # p2 and p3 fall below min_fit
+    assert all(r["candidate_ids"] == ["p1"] for r in rows)  # p2 and p3 are judged below min_fit
     report = json.loads(evaluate(generations, config).read_text(encoding="utf-8"))
     assert {"faithfulness", "form"} <= set(report["mean"])

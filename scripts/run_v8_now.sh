@@ -8,7 +8,6 @@ cd "$(dirname "$0")/.."
 export PYTHONUTF8=1
 export SEEDS="${SEEDS:-13 14 15}"
 CONFIG=configs/train.v8.yaml
-NLI_MODEL="MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
 
 step() { echo; echo "=================== $* ==================="; }
 clean_tree() {
@@ -71,20 +70,16 @@ fi
 step "3. Tests"
 uv run pytest -q
 
-step "4. NLI-model vastzetten en configs/train.v8.yaml maken"
-SHA="$(uv run python -c "from huggingface_hub import HfApi; print(HfApi().model_info('$NLI_MODEL').sha)")"
-echo "NLI-revisie: $SHA"
-uv run python - "$SHA" <<'EOF'
-import re, sys
-path = "configs/train.v8.patch.yaml"
-text = open(path, encoding="utf-8", newline="").read()
-new, n = re.subn(r"(?m)^(  revision: )\S+(.*)$", lambda m: m.group(1) + sys.argv[1] + m.group(2), text, count=1)
-assert n == 1, "nli.revision niet gevonden in de patch"
-open(path, "w", encoding="utf-8", newline="").write(new)
-EOF
-uv run python scripts/make_v8_config.py ${WITH_PROMPT:+--with-prompt}
+step "4. Modellen vastzetten (NLI en fit-rechter) en configs/train.v8.yaml maken"
+uv run python scripts/make_v8_config.py --pin-revisions ${WITH_PROMPT:+--with-prompt}
 git add configs/train.v8.patch.yaml "$CONFIG"
-git diff --cached --quiet || git commit -m "Run v8: NLI-revisie vastgezet, train.v8.yaml gemaakt"
+git diff --cached --quiet || git commit -m "Run v8: revisies vastgezet, train.v8.yaml gemaakt"
+clean_tree
+
+step "4b. Fit beoordelen met Qwen2.5-7B (eenmalig, hervat waar het stopte)"
+CONFIG="$CONFIG" bash scripts/run_all.sh judge
+git add data/interim/fit_table/
+git diff --cached --quiet || git commit -m "Fit-tabel van de fit-rechter"
 clean_tree
 
 step "5. Controles vóór training (lexicon-audit, reward-poort, kandidaten)"

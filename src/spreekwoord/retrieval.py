@@ -27,17 +27,24 @@ class ProverbRetriever:
         settings: Mapping[str, Any],
         embedder: Any = None,
         nli: Any = None,
+        fit_table: Any = None,
     ):
         if not lexicon:
             raise ValueError("retrieval needs a non-empty lexicon")
         self.rerank = dict(settings.get("rerank") or {})
         if self.rerank:
-            unknown = sorted(set(self.rerank) - {"pool", "min_fit"})
+            unknown = sorted(set(self.rerank) - {"pool", "min_fit", "method"})
             if unknown:
                 raise ValueError(f"retrieval.rerank has unknown keys {unknown}")
-            if nli is None:
+            method = self.rerank.get("method", "nli")
+            if method not in {"nli", "table"}:
+                raise ValueError(f"retrieval.rerank.method must be 'nli' or 'table', got {method!r}")
+            if method == "nli" and nli is None:
                 raise ValueError("retrieval.rerank needs an NLI scorer (the config's `nli` section)")
+            if method == "table" and fit_table is None:
+                raise ValueError("retrieval.rerank.method 'table' needs a fit table (run.py judge-fit)")
         self.nli = nli
+        self.fit_table = fit_table
         fields = list(settings["fields"])
         unknown = sorted(set(fields) - set(SEARCHABLE_FIELDS))
         if unknown or not fields:
@@ -101,8 +108,12 @@ class ProverbRetriever:
         return [pid for pid in sorted(pool, key=lambda pid: -fits[pid]) if fits[pid] >= minimum]
 
     def fits(self, text: str, proverb_ids: Sequence[str]) -> dict[str, float]:
-        """P(text entails meaning), the best of the whole text and each sentence, as the reward does."""
+        """P(text entails meaning), the best of the whole text and each sentence, as the reward does;
+        or, with `method: table`, the judged fit (0 for a pair the table lacks)."""
         from spreekwoord.reward import _sentences
+
+        if self.rerank.get("method") == "table":
+            return {pid: self.fit_table.get(text, pid) or 0.0 for pid in proverb_ids}
 
         parts = [text, *_sentences(text)]
         pairs = [(part, self._by_id[pid]["paraphrase"]) for pid in proverb_ids for part in parts]
@@ -124,8 +135,16 @@ def build_retriever(config: Mapping[str, Any]) -> ProverbRetriever:
 
     settings = config["retrieval"]
     embedder = build_embedder(config["embedder"]) if settings.get("method") == "embedding" else None
-    nli = build_nli(config.get("nli")) if settings.get("rerank") else None
-    return ProverbRetriever(kept_entries(read_lexicon(), config), settings, embedder=embedder, nli=nli)
+    rerank = settings.get("rerank") or {}
+    nli = build_nli(config.get("nli")) if rerank and rerank.get("method", "nli") == "nli" else None
+    fit_table = None
+    if rerank.get("method") == "table":
+        from spreekwoord.judge import FitTable, table_path
+
+        fit_table = FitTable.load(table_path(config))
+    return ProverbRetriever(
+        kept_entries(read_lexicon(), config), settings, embedder=embedder, nli=nli, fit_table=fit_table
+    )
 
 
 def retrieve_split(config: Mapping[str, Any], split: str) -> Path:

@@ -32,6 +32,7 @@ def score_rows(rows: list[dict[str, Any]], config: dict[str, Any], resources=Non
                 embedder=resources.embedder,
                 nli=resources.nli,
                 ignored_ids=resources.ignored_ids,
+                fit_table=resources.fit_table,
             ),
         }
         for row in rows

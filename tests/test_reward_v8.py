@@ -25,6 +25,7 @@ from spreekwoord.reward import (
     resolve_overlaps,
     score_completion,
 )
+from spreekwoord.judge import FitTable, table_key
 from spreekwoord.semantic import CachedNLI, OverlapNLI
 
 PATCH = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs" / "train.v8.patch.yaml").read_text("utf-8"))
@@ -54,6 +55,8 @@ LEXICON = [
 ]
 PARAPHRASES = {r["proverb_id"]: r["paraphrase"] for r in LEXICON}
 SOURCE = "Hij werkt heel hard aan zijn oude huis. Het regent buiten. Zijn buurman kijkt elke dag toe."
+# The judged fit for SOURCE, as `run.py judge-fit` would store it: p1 fits (5 of 5), p2 does not (1).
+TABLE = FitTable([{"key": table_key(SOURCE, "p1"), "score": 5.0}, {"key": table_key(SOURCE, "p2"), "score": 1.0}])
 GOOD = "Hij werkt heel hard aan zijn oude huis. Blorp de kwarg, zo is hij. Het regent buiten. Zijn buurman kijkt elke dag toe."
 
 
@@ -86,6 +89,7 @@ def scored(completion, source=SOURCE, candidates=("p1", "p2"), ignored=frozenset
         embedder=TopicEmbedder(),
         nli=CachedNLI(OverlapNLI()),
         ignored_ids=ignored,
+        fit_table=TABLE,
     )
 
 
@@ -97,16 +101,23 @@ def span(text, form):
 # --- config ------------------------------------------------------------------------------------
 
 
-def test_patch_reward_section_is_valid_and_uses_nli():
+def test_patch_reward_section_is_valid_and_uses_the_fit_table():
     settings = RewardSettings.from_config(REWARD)
-    assert settings.needs_nli
+    assert settings.fit.method == "table" and settings.faithfulness.method == "aligned"
+    assert not settings.needs_nli  # neither fit nor faithfulness loads the NLI model any more
     assert settings.integration.mode == "placement"
     assert settings.proverb.dump_penalty > 0 and settings.proverb.decay < 1
 
 
-def test_reward_without_nli_scorer_is_refused():
-    with pytest.raises(ValueError, match="nli"):
+def test_reward_without_fit_table_is_refused():
+    with pytest.raises(ValueError, match="table"):
         make_reward_funcs(REWARD, paraphrases=PARAPHRASES, embedder=TopicEmbedder())
+
+
+def test_nli_fit_still_needs_an_nli_scorer():
+    config = {**REWARD, "fit": {"method": "nli", "low": 0.2, "high": 0.7}}
+    with pytest.raises(ValueError, match="nli"):
+        make_reward_funcs(config, paraphrases=PARAPHRASES, embedder=TopicEmbedder())
 
 
 def test_form_weight_needs_form_section():
@@ -163,7 +174,7 @@ def test_exclude_ids_are_left_out():
 # --- fit and faithfulness --------------------------------------------------------------------
 
 
-def test_nli_fit_separates_fitting_from_unfitting_proverbs():
+def test_judged_fit_separates_fitting_from_unfitting_proverbs():
     fitting = scored(GOOD)
     unfitting = scored(GOOD.replace("Blorp de kwarg", "Zwiep na vrol"))
     assert fitting["fit"] == pytest.approx(1.0)
@@ -284,7 +295,7 @@ def test_good_rewrite_total_by_hand():
 
 
 def test_trl_function_logs_every_component():
-    [func], _ = make_reward_funcs(REWARD, paraphrases=PARAPHRASES, embedder=TopicEmbedder(), nli=CachedNLI(OverlapNLI()))
+    [func], _ = make_reward_funcs(REWARD, paraphrases=PARAPHRASES, embedder=TopicEmbedder(), fit_table=TABLE)
     logged = {}
     rewards = func(
         completions=[[{"role": "assistant", "content": GOOD}]],

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run v8 from start to finish, one stage at a time:
 #
-#   bash scripts/run_all.sh <stage>      stages: setup config check smoke train eval rate validate final
+#   bash scripts/run_all.sh <stage>      stages: setup config judge check smoke train eval rate validate final
 #   bash scripts/run_all.sh all-dev      setup .. eval, stops before the human rating
 #
 # On Colab: export SPREEKWOORD_PATHS=configs/paths.colab.yaml first, in the same %%bash cell.
@@ -40,12 +40,18 @@ stage_setup() {
 }
 
 stage_config() {
-  $PY scripts/make_v8_config.py ${WITH_PROMPT:+--with-prompt}
-  if [ "$(value 'bool((config.get("nli") or {}).get("revision"))')" != "True" ]; then
-    echo "Pin nli.revision in configs/train.v8.patch.yaml, then run this stage again. The commit hash:" >&2
-    echo "  uv run python -c \"from huggingface_hub import HfApi; print(HfApi().model_info('$(value 'config["nli"]["model"]')').sha)\"" >&2
+  $PY scripts/make_v8_config.py --pin-revisions ${WITH_PROMPT:+--with-prompt}
+  if [ "$(value 'all((config.get(s) or {"revision": 1}).get("revision") for s in ("nli", "fit_judge"))')" != "True" ]; then
+    echo "A revision in configs/train.v8.patch.yaml is not pinned; see the NOTE above." >&2
     exit 1
   fi
+}
+
+stage_judge() {
+  # Fit of every (text, candidate) pair, judged once by fit_judge; resumes where it stopped.
+  $PY run.py judge-fit --config "$CONFIG" --generations "$CHECK_DIR/dev_v7_generations.jsonl"
+  $PY run.py judge-fit --config "$CONFIG" --split dev
+  $PY run.py judge-fit --config "$CONFIG" --split train
 }
 
 stage_check() {
@@ -88,10 +94,12 @@ stage_eval() {
   require_clean_git
   for seed in $SEEDS; do
     $PY run.py generate --config "$CONFIG" --seed "$seed" --split dev
+    $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/dev.jsonl"
     $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/dev.jsonl"
   done
   first="$(echo $SEEDS | cut -d' ' -f1)"
   $PY run.py generate --config "$CONFIG" --seed "$first" --split dev --adapter none
+  $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/dev.jsonl"
   $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/dev.jsonl"
   for seed in $SEEDS; do
     $PY run.py compare --config "$CONFIG" \
@@ -118,11 +126,14 @@ stage_validate() {
 stage_final() {
   require_clean_git
   first="$(echo $SEEDS | cut -d' ' -f1)"
+  $PY run.py judge-fit --config "$CONFIG" --split test --final
   $PY run.py generate --config "$CONFIG" --seed "$first" --split test --final --adapter none
+  $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/test.jsonl"
   $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/test.jsonl"
   comparisons=()
   for seed in $SEEDS; do
     $PY run.py generate --config "$CONFIG" --seed "$seed" --split test --final
+    $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/test.jsonl"
     $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/test.jsonl"
     $PY run.py compare --config "$CONFIG" \
       --baseline "$(run_dir "$first")/generations-base/test.scores.jsonl" \
@@ -133,7 +144,7 @@ stage_final() {
 }
 
 case "${1:-}" in
-  setup|config|check|smoke|train|eval|rate|validate|final) "stage_$1" ;;
-  all-dev) stage_setup; stage_config; stage_check; stage_smoke; stage_train; stage_eval; stage_rate ;;
+  setup|config|judge|check|smoke|train|eval|rate|validate|final) "stage_$1" ;;
+  all-dev) stage_setup; stage_config; stage_judge; stage_check; stage_smoke; stage_train; stage_eval; stage_rate ;;
   *) sed -n '2,9p' "$0"; exit 2 ;;
 esac

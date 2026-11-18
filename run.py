@@ -118,6 +118,15 @@ def cmd_reward_check(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_judge_fit(args: argparse.Namespace) -> int:
+    from spreekwoord.judge import run_judge_fit
+
+    if args.split == "test" and not args.final:
+        raise SystemExit("judging the test pool is for the final report only; pass --final")
+    print(run_judge_fit(_load_config(args), split=args.split, generations=args.generations))
+    return 0
+
+
 def cmd_audit_lexicon(args: argparse.Namespace) -> int:
     from spreekwoord.diagnostics import audit_lexicon
 
@@ -252,6 +261,12 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--min-spearman", type=float, default=None, help="exit 1 below this Spearman (total)")
     check.add_argument("--out", default=None)
     check.add_argument("--final", action="store_true", help=argparse.SUPPRESS)
+
+    judge = add("judge-fit", cmd_judge_fit, "Judge proverb fit with the fit_judge model and add it to the fit table.")
+    judge_input = judge.add_mutually_exclusive_group(required=True)
+    judge_input.add_argument("--split", choices=["train", "dev", "test"], help="the retrieval pool of every text")
+    judge_input.add_argument("--generations", help="the proverbs found in a generations file")
+    judge.add_argument("--final", action="store_true", help="allow the test split (final report only)")
 
     audit = add("audit-lexicon", cmd_audit_lexicon, "List lexicon entries to review; changes nothing.")
     audit.add_argument("--scores", nargs="*", default=[], help=".scores.jsonl files, to count how often each is used")

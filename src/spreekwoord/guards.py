@@ -29,6 +29,9 @@ def real_run_problems(config: dict[str, Any]) -> list[str]:
             problems.append("nli.backend must be 'transformer'; 'overlap' does not measure meaning")
         elif not nli.get("revision"):
             problems.append("nli.revision must be pinned to a Hugging Face commit hash")
+    judge = config.get("fit_judge")
+    if judge and not judge.get("revision"):
+        problems.append("fit_judge.revision must be pinned to a Hugging Face commit hash")
     if not config["model"].get("revision"):
         problems.append("model.revision must be pinned to a Hugging Face commit hash")
     git = git_state()
