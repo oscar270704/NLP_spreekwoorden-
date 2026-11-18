@@ -173,14 +173,29 @@ def test_nli_fit_separates_fitting_from_unfitting_proverbs():
 
 def test_dropping_a_sentence_lowers_faithfulness():
     dropped = scored("Hij werkt heel hard aan zijn oude huis. Blorp de kwarg, zo is hij.")
-    assert dropped["detail"]["recall"] <= 0.5  # stand-in NLI: 1, 1/3 and 1/6 over the three sentences
+    # aligned: content words kept per source sentence are 1, 0 and 0, so recall is 1/3
+    assert dropped["detail"]["recall"] == pytest.approx(1 / 3)
     assert dropped["faithfulness"] == 0.0
 
 
-def test_an_invented_sentence_lowers_faithfulness():
+def test_an_invented_sentence_lowers_faithfulness_in_proportion():
     invented = scored(GOOD + " Ik weet dat ik nooit meer terugkom.")
-    assert invented["detail"]["precision"] == 0.0
-    assert invented["total"] <= 0.0
+    # one of four checked sentences is all new words: precision 0.75, scaled (0.75 - 0.4) / 0.55
+    assert invented["detail"]["precision"] == pytest.approx(0.75)
+    assert invented["faithfulness"] == pytest.approx(0.35 / 0.55)
+    assert invented["total"] < scored(GOOD)["total"]
+
+
+def test_aligned_faithfulness_needs_no_nli_and_nli_method_still_works():
+    from spreekwoord.reward import FaithfulnessSettings, ScaleSettings, faithfulness_score
+
+    aligned = FaithfulnessSettings(ScaleSettings(0.6, 0.95), ScaleSettings(0.4, 0.95), method="aligned")
+    assert faithfulness_score(GOOD, SOURCE, [span(GOOD, "Blorp de kwarg")], PARAPHRASES, None, aligned)["score"] == 1.0
+    nli = FaithfulnessSettings(ScaleSettings(0.5, 0.9), ScaleSettings(0.3, 0.8), method="nli")
+    with pytest.raises(ValueError, match="nli"):
+        faithfulness_score(GOOD, SOURCE, [], PARAPHRASES, None, nli)
+    with pytest.raises(ValueError, match="method"):
+        FaithfulnessSettings(ScaleSettings(0.6, 0.95), ScaleSettings(0.4, 0.95), method="other")
 
 
 # --- placement and dumps ----------------------------------------------------------------------

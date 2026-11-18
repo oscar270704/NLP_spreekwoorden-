@@ -31,14 +31,15 @@ reward:
     method: nli             # v7: embedding similarity, Spearman 0.09 with judged fit
     low: 0.2
     high: 0.7
-  faithfulness:             # new: per-sentence NLI, catches dropped and invented sentences
-    recall:
-      low: 0.5
-      high: 0.9
-    precision:
-      low: 0.3
-      high: 0.8
-    min_words: 3
+  faithfulness:             # new: per-sentence check, catches dropped and invented sentences
+    method: aligned         # content words per sentence. `nli` gave 0 for 91 of 100 dev texts
+    recall:                 # mean share of a source sentence's content words still there
+      low: 0.6
+      high: 0.95
+    precision:              # 1 - mean share of new content words per sentence
+      low: 0.4
+      high: 0.95
+    min_content_words: 2
   integration:
     mode: placement         # v7: removed_words, which paid for deleting source sentences
     glued_credit: 0.5

@@ -115,16 +115,32 @@ class LengthSettings:
 
 @dataclass(frozen=True)
 class FaithfulnessSettings:
+    """`method: nli` (first v8 version): P(entailment) with the whole text as premise. On the v7 dev
+    texts the NLI model gave 0.025 for a source sentence against its own source, so 91 of 100 texts
+    got 0. `method: aligned`: content words per sentence, no model, Spearman 0.77 with the dev ratings
+    of meaning kept (0.03 for `nli`)."""
+
     recall: ScaleSettings
     precision: ScaleSettings
-    min_words: int = 3  # shorter leftovers of a sentence are not checked for precision
+    min_words: int = 3  # nli: shorter leftovers of a sentence are not checked for precision
+    method: str = "nli"
+    min_content_words: int = 2  # aligned: sentences with fewer content words are not checked
+
+    def __post_init__(self) -> None:
+        if self.method not in {"nli", "aligned"}:
+            raise ValueError(f"faithfulness.method must be 'nli' or 'aligned', got {self.method!r}")
 
     @classmethod
     def from_config(cls, config: Mapping[str, Any]) -> "FaithfulnessSettings":
+        unknown = sorted(set(config) - {"recall", "precision", "min_words", "method", "min_content_words"})
+        if unknown:
+            raise ValueError(f"reward.faithfulness has unknown keys {unknown}")
         return cls(
             recall=ScaleSettings(**config["recall"]),
             precision=ScaleSettings(**config["precision"]),
             min_words=int(config.get("min_words", 3)),
+            method=str(config.get("method", "nli")),
+            min_content_words=int(config.get("min_content_words", 2)),
         )
 
 
@@ -306,6 +322,41 @@ def meaning_score(
     return settings.apply(cosine(embedder, source, expanded))
 
 
+# Function words that say nothing about content, for the aligned faithfulness check.
+_FUNCTION_WORDS = frozenset(
+    "aan als bij dan dat die door een het hij hun had heeft hebben haar ik je maar met mijn naar niet nog "
+    "ons ook over tot uit van voor was wat we wel werd ze zij zijn er om op te in is de en".split()
+)
+
+
+def _content_words(text: str) -> set[str]:
+    return {w for w in _words(text) if len(w) > 2 and w not in _FUNCTION_WORDS}
+
+
+def aligned_faithfulness(
+    completion: str,
+    source: str,
+    added_matches: Sequence[Mapping[str, Any]],
+    settings: FaithfulnessSettings,
+) -> dict[str, float]:
+    """Recall: mean share of each source sentence's content words still in the completion.
+    Precision: 1 - mean share of new content words per completion sentence (proverbs left out), so
+    an invented sentence lowers it in proportion to how much of the text it is."""
+    stripped = replace_spans(completion, [(m["span"], " ") for m in added_matches])
+    kept = _content_words(stripped)
+    source_words = _content_words(source)
+    recalls = [len(words & kept) / len(words) for words in map(_content_words, _sentences(source)) if words]
+    novelties = [
+        1.0 - len(words & source_words) / len(words)
+        for words in map(_content_words, _sentences(stripped))
+        if len(words) >= settings.min_content_words
+    ]
+    recall = float(mean(recalls)) if recalls else 1.0
+    precision = 1.0 - float(mean(novelties)) if novelties else 1.0
+    score = settings.recall.apply(recall) * settings.precision.apply(precision)
+    return {"score": float(score), "recall": recall, "precision": precision}
+
+
 def faithfulness_score(
     completion: str,
     source: str,
@@ -314,10 +365,12 @@ def faithfulness_score(
     nli: Any,
     settings: FaithfulnessSettings,
 ) -> dict[str, float]:
-    """Recall: mean P(source sentence | completion with paraphrases). Precision: lowest P(new sentence
-    | source), over the completion's sentences without their proverbs."""
+    """`aligned`: see aligned_faithfulness. `nli`: recall is the mean P(source sentence | completion
+    with paraphrases), precision the lowest P(new sentence | source)."""
     if not completion.strip():
         return {"score": 0.0, "recall": 0.0, "precision": 0.0}
+    if settings.method == "aligned":
+        return aligned_faithfulness(completion, source, added_matches, settings)
     if nli is None:
         raise ValueError("reward.faithfulness needs an `nli` section in the config")
     expanded = replace_spans(completion, [(m["span"], paraphrases[m["proverb_id"]]) for m in added_matches])
@@ -479,7 +532,8 @@ class RewardSettings:
 
     @property
     def needs_nli(self) -> bool:
-        return self.faithfulness is not None or getattr(self.fit, "method", "embedding") == "nli"
+        nli_faithfulness = self.faithfulness is not None and self.faithfulness.method == "nli"
+        return nli_faithfulness or getattr(self.fit, "method", "embedding") == "nli"
 
     @classmethod
     def from_config(cls, config: Mapping[str, Any]) -> "RewardSettings":

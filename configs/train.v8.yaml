@@ -81,13 +81,14 @@ reward:
     low: 0.2
     high: 0.7
   faithfulness:
+    method: aligned
     recall:
-      low: 0.5
-      high: 0.9
+      low: 0.6
+      high: 0.95
     precision:
-      low: 0.3
-      high: 0.8
-    min_words: 3
+      low: 0.4
+      high: 0.95
+    min_content_words: 2
   integration:
     mode: placement
     glued_credit: 0.5
