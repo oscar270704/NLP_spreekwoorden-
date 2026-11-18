@@ -7,6 +7,9 @@ source: >-
   werkwoord waarvan tijd en onderwerp kunnen variëren (weggelaten). Latijnse uitdrukkingen zijn weggelaten. Vaste bijzinnen
   ("Als puntje bij paaltje komt") tellen als gezegde. paraphrase komt uit
   paraphrase_suggestions.jsonl (zekerheid zeker, onzeker of gok: een gok is een beste raming zonder bron). Type en paraphrase zijn nog na te kijken.
+  Op 2026-11-18 opgeschoond (dubbels, ouderwetse en anderstalige vormen weg) en
+  aangevuld met de items uit het onzeker-bestand die het team nakeek: daarvan zijn type
+  en paraphrase door een mens ingevuld.
 licence: >-
   woorden.org heeft geen open licentie (alle rechten voorbehouden). Enkel de
   spreekwoordvormen zijn overgenomen, geen uitleg. Niet publiceren zonder
