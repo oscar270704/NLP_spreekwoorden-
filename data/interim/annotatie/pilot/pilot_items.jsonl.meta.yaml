@@ -1,0 +1,93 @@
+step: make_pilot
+created: '2026-11-18T10:02:45+00:00'
+seed: 20261118
+config:
+  seed: 20261118
+  labels:
+    type:
+    - spreekwoord
+    - gezegde
+    - zegswijze
+    - geen
+  annotators:
+  - A
+  - B
+  annotator_names:
+    A: Oscar (Person A)
+    B: Claude (claude-opus-5-5), op vraag van Person A
+  pilot:
+    out_dir: annotatie/pilot
+    candidates: proverbs.jsonl
+    dataset: spreekwoorden_gezegden.jsonl
+    items:
+    - De laatste loodjes wegen het zwaarst
+    - Met hart en ziel
+    - Je laatste adem uitblazen
+    - Joost mag het weten
+    - Als twee druppels water
+    - De appel valt niet ver van de boom
+    - Wie het kleine niet eert, is het grote niet weerd
+    - Beter laat dan nooit
+    - Na regen komt zonneschijn
+    - De kat uit de boom kijken
+    - Iemand een hart onder de riem steken
+    - Door de mand vallen
+    - Met de deur in huis vallen
+    - De koe bij de horens vatten
+    - Een oogje in het zeil houden
+    - Het gras is altijd groener aan de overkant
+    - Hoge bomen vangen veel wind
+    - Oost west, thuis best
+    - Wie A zegt, moet ook B zeggen
+    - De pot verwijt de ketel dat hij zwart ziet
+    - Een gegeven paard niet in de bek kijken
+    - Van een mug een olifant maken
+    - De plank misslaan
+    - Iets onder de knie krijgen
+    - De draad weer oppakken
+    - Iemand in het zonnetje zetten
+    - Met de gebakken peren zitten
+    - Water bij de wijn doen
+    - Twee vliegen in één klap slaan
+    - Wie niet waagt, wie niet wint
+    n_dataset: 22
+    n_not_included: 8
+    exclude_ids: annotatie/al_nagekeken_A.txt
+git:
+  commit: 5c9d1139f77f9e18df99b0654324deaeef2e4876
+  dirty: true
+  branch: final-v7-test
+  error: null
+data_sources:
+  lexicon:
+    site: woorden.org
+    url: https://www.woorden.org/spreekwoord.php
+    citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+    licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+      toestemming van woorden.org
+    meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
+      wat met de hand is aangepast
+    selection: spreekwoorden en gezegden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+  input_texts:
+    generator: LLM
+    model: BramVanroy/fietje-2-chat
+    licence: cc-by-nc-4.0
+    note: Synthetic texts; the model licence does not allow commercial use.
+paths:
+  raw_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/raw
+  interim_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim
+  gold_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/gold
+  outputs_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/outputs
+  lexicon: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/lexicon_draft.jsonl
+  split_train: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/train.jsonl
+  split_dev: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/dev.jsonl
+  split_test: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/test.jsonl
+python: 3.10.12
+packages:
+  torch: null
+  transformers: null
+  trl: null
+  peft: null
+  accelerate: null
+  datasets: null
+  scikit-learn: null

@@ -1,0 +1,268 @@
+step: build_splits_claude
+created: '2026-11-18T14:37:01+00:00'
+seed: 20261118
+config:
+  model: claude-opus-5-5
+  seed: 20261118
+  pool: data/interim/teksten_claude/pool.jsonl
+  counts:
+    train: 1000
+    dev: 100
+    test: 200
+  sentences:
+  - 4
+  - 5
+  words:
+  - 30
+  - 130
+  method: 'Per tekst koos Claude een doelspreekwoord uit het lexicon (data/interim/lexicon_draft.jsonl)
+    en schreef een korte tekst in de ik-vorm van een persona, over een situatie waarop
+    dat spreekwoord past. De tekst noemt het spreekwoord niet en gebruikt letterlijke
+    taal, zonder andere uitdrukkingen. Meestal vier teksten per spreekwoord, elk met
+    een andere persona. Een spreekwoord kan in meer dan een split voorkomen (zo afgesproken);
+    elke tekst staat in precies een split. Het doelspreekwoord is een passend antwoord,
+    niet het enige: andere spreekwoorden kunnen ook passen.'
+git:
+  commit: 5c9d1139f77f9e18df99b0654324deaeef2e4876
+  dirty: true
+  branch: final-v7-test
+  error: null
+data_sources:
+  lexicon:
+    site: woorden.org
+    url: https://www.woorden.org/spreekwoord.php
+    citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+    licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+      toestemming van woorden.org
+    meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
+      wat met de hand is aangepast
+    selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+  input_texts:
+    generator: LLM
+    model: claude-opus-5-5
+    licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+    note: Synthetic texts, each written around one target proverb from the lexicon
+      (see <split>_doelen.jsonl).
+paths:
+  raw_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/raw
+  interim_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim
+  gold_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/gold
+  outputs_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/outputs
+  lexicon: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/lexicon_draft.jsonl
+  split_train: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/train.jsonl
+  split_dev: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/dev.jsonl
+  split_test: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/test.jsonl
+python: 3.10.12
+packages:
+  torch: null
+  transformers: null
+  trl: null
+  peft: null
+  accelerate: null
+  datasets: null
+  scikit-learn: 1.7.2
+split: test
+n: 200
+pool: data/interim/teksten_claude/pool.jsonl
+pool_size: 1323
+pool_index:
+- 958
+- 89
+- 266
+- 166
+- 688
+- 150
+- 1225
+- 144
+- 920
+- 707
+- 1037
+- 731
+- 271
+- 444
+- 1273
+- 776
+- 164
+- 602
+- 885
+- 1261
+- 18
+- 130
+- 871
+- 381
+- 71
+- 13
+- 743
+- 1168
+- 169
+- 1307
+- 339
+- 1107
+- 34
+- 5
+- 1139
+- 481
+- 1157
+- 1009
+- 941
+- 145
+- 488
+- 350
+- 147
+- 782
+- 681
+- 1096
+- 242
+- 355
+- 1270
+- 1183
+- 1255
+- 1233
+- 656
+- 664
+- 234
+- 650
+- 640
+- 1143
+- 789
+- 359
+- 601
+- 323
+- 453
+- 1030
+- 585
+- 989
+- 1001
+- 502
+- 1102
+- 856
+- 859
+- 1049
+- 809
+- 248
+- 463
+- 1080
+- 478
+- 432
+- 906
+- 324
+- 1163
+- 464
+- 1262
+- 215
+- 47
+- 674
+- 1104
+- 635
+- 770
+- 392
+- 520
+- 551
+- 833
+- 348
+- 1144
+- 739
+- 301
+- 1
+- 972
+- 861
+- 1087
+- 555
+- 841
+- 298
+- 286
+- 473
+- 306
+- 1216
+- 384
+- 953
+- 1159
+- 1187
+- 691
+- 52
+- 1184
+- 860
+- 715
+- 373
+- 546
+- 618
+- 828
+- 679
+- 1226
+- 1071
+- 1234
+- 364
+- 296
+- 330
+- 115
+- 983
+- 85
+- 1125
+- 36
+- 347
+- 923
+- 195
+- 1266
+- 784
+- 804
+- 1112
+- 542
+- 967
+- 214
+- 86
+- 706
+- 116
+- 387
+- 1047
+- 190
+- 807
+- 569
+- 58
+- 1095
+- 847
+- 955
+- 774
+- 494
+- 1247
+- 134
+- 309
+- 1148
+- 302
+- 965
+- 888
+- 565
+- 1155
+- 402
+- 226
+- 689
+- 552
+- 815
+- 319
+- 771
+- 1222
+- 1221
+- 700
+- 605
+- 129
+- 117
+- 732
+- 769
+- 822
+- 313
+- 1272
+- 523
+- 1147
+- 369
+- 952
+- 104
+- 442
+- 874
+- 1011
+- 219
+- 474
+- 1194
+- 439
+- 295
+- 799
+- 1304
+- 1061

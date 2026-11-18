@@ -1,0 +1,61 @@
+# Annotatierondes van het project. Zie docs/annotatierichtlijnen.md.
+# Paden zijn relatief ten opzichte van interim_dir uit configs/paths.yaml.
+seed: 20261118
+
+labels:
+  type: [spreekwoord, gezegde, zegswijze, geen]
+
+# Code in de bestandsnamen (pilot_A.xlsx, pilot_B.xlsx) en wie dat blad invult.
+annotators: [A, B]
+annotator_names:
+  A: Oscar (Person A)
+  B: Claude (claude-opus-5-5), op vraag van Person A
+
+# Na het annoteren beoordeelt één persoon per item of de twee parafrases dezelfde betekenis geven.
+meaning:
+  labels: [ja, deels, nee]
+  judge: Oscar (Person A)
+  confidence: 0.95          # voor het Wilson-interval
+
+pilot:
+  out_dir: annotatie/pilot
+  candidates: proverbs.jsonl          # om proverb_id op te zoeken
+  dataset: spreekwoorden.jsonl
+  # Vaste lijst, gekozen door Person A op 2026-11-18. De volgorde bepaalt pilot_id (P01 = eerste).
+  items:
+    - De laatste loodjes wegen het zwaarst
+    - Met hart en ziel
+    - Je laatste adem uitblazen
+    - Joost mag het weten
+    - Als twee druppels water
+    - De appel valt niet ver van de boom
+    - Wie het kleine niet eert, is het grote niet weerd
+    - Beter laat dan nooit
+    - Na regen komt zonneschijn
+    - De kat uit de boom kijken
+    - Iemand een hart onder de riem steken
+    - Door de mand vallen
+    - Met de deur in huis vallen
+    - De koe bij de horens vatten
+    - Een oogje in het zeil houden
+    - Het gras is altijd groener aan de overkant
+    - Hoge bomen vangen veel wind
+    - Oost west, thuis best
+    - Wie A zegt, moet ook B zeggen
+    - De pot verwijt de ketel dat hij zwart ziet
+    - Een gegeven paard niet in de bek kijken
+    - Van een mug een olifant maken
+    - De plank misslaan
+    - Iets onder de knie krijgen
+    - De draad weer oppakken
+    - Iemand in het zonnetje zetten
+    - Met de gebakken peren zitten
+    - Water bij de wijn doen
+    - Twee vliegen in één klap slaan
+    - Wie niet waagt, wie niet wint
+  # Zonder `items` trekt make_pilot.py willekeurig, met de seed hierboven:
+  # n_dataset items uit de dataset en n_not_included uit de andere kandidaten, zonder exclude_ids.
+  n_dataset: 22
+  n_not_included: 8
+  exclude_ids: annotatie/al_nagekeken_A.txt
+

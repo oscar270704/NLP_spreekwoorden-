@@ -1,0 +1,168 @@
+step: build_splits_claude
+created: '2026-11-18T14:36:58+00:00'
+seed: 20261118
+config:
+  model: claude-opus-5-5
+  seed: 20261118
+  pool: data/interim/teksten_claude/pool.jsonl
+  counts:
+    train: 1000
+    dev: 100
+    test: 200
+  sentences:
+  - 4
+  - 5
+  words:
+  - 30
+  - 130
+  method: 'Per tekst koos Claude een doelspreekwoord uit het lexicon (data/interim/lexicon_draft.jsonl)
+    en schreef een korte tekst in de ik-vorm van een persona, over een situatie waarop
+    dat spreekwoord past. De tekst noemt het spreekwoord niet en gebruikt letterlijke
+    taal, zonder andere uitdrukkingen. Meestal vier teksten per spreekwoord, elk met
+    een andere persona. Een spreekwoord kan in meer dan een split voorkomen (zo afgesproken);
+    elke tekst staat in precies een split. Het doelspreekwoord is een passend antwoord,
+    niet het enige: andere spreekwoorden kunnen ook passen.'
+git:
+  commit: 5c9d1139f77f9e18df99b0654324deaeef2e4876
+  dirty: true
+  branch: final-v7-test
+  error: null
+data_sources:
+  lexicon:
+    site: woorden.org
+    url: https://www.woorden.org/spreekwoord.php
+    citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+    licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+      toestemming van woorden.org
+    meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
+      wat met de hand is aangepast
+    selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+  input_texts:
+    generator: LLM
+    model: claude-opus-5-5
+    licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+    note: Synthetic texts, each written around one target proverb from the lexicon
+      (see <split>_doelen.jsonl).
+paths:
+  raw_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/raw
+  interim_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim
+  gold_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/gold
+  outputs_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/outputs
+  lexicon: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/lexicon_draft.jsonl
+  split_train: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/train.jsonl
+  split_dev: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/dev.jsonl
+  split_test: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/test.jsonl
+python: 3.10.12
+packages:
+  torch: null
+  transformers: null
+  trl: null
+  peft: null
+  accelerate: null
+  datasets: null
+  scikit-learn: 1.7.2
+split: dev
+n: 100
+pool: data/interim/teksten_claude/pool.jsonl
+pool_size: 1323
+pool_index:
+- 889
+- 768
+- 1171
+- 703
+- 367
+- 1208
+- 94
+- 156
+- 1238
+- 1268
+- 907
+- 22
+- 852
+- 303
+- 404
+- 940
+- 205
+- 879
+- 72
+- 245
+- 649
+- 1048
+- 498
+- 265
+- 405
+- 528
+- 719
+- 259
+- 178
+- 651
+- 579
+- 570
+- 1286
+- 936
+- 914
+- 1079
+- 629
+- 561
+- 1195
+- 978
+- 443
+- 1259
+- 187
+- 1193
+- 225
+- 277
+- 26
+- 337
+- 1066
+- 507
+- 262
+- 979
+- 415
+- 255
+- 42
+- 573
+- 1280
+- 1072
+- 361
+- 1029
+- 626
+- 3
+- 500
+- 583
+- 845
+- 133
+- 991
+- 663
+- 594
+- 1217
+- 1041
+- 1040
+- 487
+- 1243
+- 331
+- 616
+- 1289
+- 14
+- 253
+- 897
+- 154
+- 1199
+- 297
+- 843
+- 973
+- 1287
+- 379
+- 182
+- 1230
+- 800
+- 349
+- 1059
+- 950
+- 1121
+- 246
+- 571
+- 1140
+- 55
+- 562
+- 636
