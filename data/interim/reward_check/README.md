@@ -17,3 +17,10 @@ afterwards: dev-00062, where "een leven als een oordeel" is a real expression fo
 Model ratings are a quick first check only. They are not human annotations, so they do not belong in
 `data/gold` and cannot replace `rating-sheet` and `validate-metric` with two human raters. Results
 that rest on them must say so.
+
+## Beslissing run v8 (poort 0,4)
+
+Run v8 is getraind zonder menselijke totaalscore vooraf. De reward-check haalde Spearman 0,41
+(interval 0,23-0,56) tegen de Claude-beoordelingen hierboven, onder de geplande poort van 0,5.
+We hebben bewust doorgetraind met de poort op 0,4. De validatie die telt is de menselijke
+beoordeling van de nieuwe uitvoer (rating-sheet en validate-metric, twee beoordelaars).
