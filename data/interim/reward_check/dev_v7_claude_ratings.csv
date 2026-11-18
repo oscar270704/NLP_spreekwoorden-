@@ -1,101 +1,101 @@
-text_id;herschrijving;context;toepasselijkheid;opmerking
-dev-00000;2;2;3;Laatste zin (groenten planten) vervangen door spreekwoord, verbasterde vorm.
-dev-00001;2;2;2;Onbekend/verbasterd spreekwoord, 'niet altijd kermis' geeft sombere toon aan vrolijk feest, slotzin weg.
-dev-00002;1;3;1;Beide passen niet (zorgen / spaargeld), 'Met een plan in haar hoofd' verdwenen, typfout 'zeden'.
-dev-00003;1;2;1;Letterlijke '/stam/boom' uit woordenlijst, spreekwoorden als losse citaten, zin over vader weg.
-dev-00004;1;2;1;Neus-spreekwoord betekenisloos hier, brontekst daarna nog eens herhaald (neefje 2x).
-dev-00005;1;2;1;Brontekst is een AI-weigering (dataprobleem), toegevoegde zinnen onzinnig.
-dev-00006;1;1;1;Ernstige contextwijziging: 'ik weet dat ik nooit meer terugkom', 'niet lang meer voor ons'. Hallucinatie, donkere toon.
-dev-00007;1;2;1;Beide passen niet, slot (naar buiten sluipen) vervangen, tijdswissel 'heeft'.
-dev-00008;3;5;1;Tekst intact, maar 'oude grap' slaat nergens op bij het ongelukje.
-dev-00009;1;2;2;Zinnen samengevoegd tot tegenstrijdigheid ('vol goede moed ... met hart vol frustratie'), 'Met met horten en stoten', 'zelfs' i.p.v. 'zelf'.
-dev-00010;4;4;3;Vloeiend en passend van sfeer, maar 'de kleine ondernemer' geschrapt, vorm is geen echt spreekwoord.
-dev-00011;2;2;2;Structuur (1./2.) en zinnen weg, 'Heden ik morgen gij' (sterfelijkheid) past niet bij feest.
-dev-00012;1;1;1;De kernwens ('een uur per week lezen') vervangen door onbegrijpelijke uitdrukking.
-dev-00013;2;5;1;Inhoud intact, spreekwoord (niet kwaadspreken over eigen familie) past niet bij gezellig samenzijn.
-dev-00014;2;3;2;'Bij nacht en ontij' redelijk, maar zin betekent nu dat ik wek i.p.v. gewekt word, 'Zachtgekookt ei' onzin.
-dev-00015;1;2;1;Zin verminkt, geur van appeltaart wordt plots 'ongemakkelijk' (betekenis omgedraaid).
-dev-00016;3;4;4;'Katje van de baan' past goed bij opgeloste reparatie, typfout 'stoptte', lichte herformulering.
-dev-00017;3;5;2;Tekst intact, spreekwoord los achteraan en slechts zwak verband met fotografie.
-dev-00018;2;5;3;Eerste past bij 'stap voor stap leren' maar verbasterd, tweede past niet.
-dev-00019;2;2;2;Nieuw detail 'staat vast op de parkeerplaats' botst met snelweg, spreekwoord past niet bij sombere toon.
-dev-00020;4;3;5;Spreekwoord past perfect, maar zinnen (regen, 100 meter) geschrapt.
-dev-00021;2;4;2;'In rep en roer' (paniek) botst met warme, rustige sfeer, eerste is geen gangbaar spreekwoord.
-dev-00022;1;2;1;Verzonnen dialoog, 'loste de ketting' wordt 'miste de ketting'.
-dev-00023;2;5;1;Geen spreekwoord, zinloze uitroep.
-dev-00024;3;3;3;Redelijk als voorbode van onheil, maar 'vraag ik' wordt 'vraagt hij' (logica breekt).
-dev-00025;2;5;1;'Beer op sokken' (lomperik) past niet, tweede is geen gangbaar spreekwoord.
-dev-00026;3;4;2;'Niet altijd kermis' tegenstrijdig met feest, 'zonnetje in huis' slaat op een persoon.
-dev-00027;2;2;1;Verzonnen scènes (bloem plukken, gezichten met kaarten), typfout 'plukten'.
-dev-00028;1;1;1;Kattekrijtje-scène en dialoog verdwenen, vervangen door zinloze citaten.
-dev-00029;2;5;2;Achteraan geplakt, 'gezegeld' i.p.v. 'gezegd', tweede past niet.
-dev-00030;1;1;2;Bron is AI-weigering, model verzint een heel bericht.
-dev-00031;2;2;4;Jan Steen past perfect bij chaos, maar vervangt de zin over tante Ingrid -> zin klopt niet meer.
-dev-00032;2;5;1;Onduidelijke/onbekende uitdrukking, past niet.
-dev-00033;2;4;1;Geen spreekwoord ingevoegd, typfout ''eie', extra zin verzonnen.
-dev-00034;3;5;2;Los tussengevoegd, zwak verband met nieuw idee.
-dev-00035;1;3;2;Zin gedupliceerd, 'probeerde weer aan de praat te krijgen' weg, losse fragmenten.
-dev-00036;2;2;2;Dialoog van oma en papa vervangen door spreekwoorden zonder aanleiding, slash-variant.
-dev-00037;4;5;4;Mooi passend slot bij genieten van eenvoudige dingen.
-dev-00038;2;5;1;Gaat over verkwisting, past niet bij koffiepauze.
-dev-00039;4;5;4;Past bij ochtend en nieuw begin, tekst intact.
-dev-00040;1;3;1;Geen spreekwoorden, 'Ik merkte' weggevallen, extra zin verzonnen.
-dev-00041;2;3;1;Betekenis past niet, 'hopelijk vind ik' wordt stellig 'dan zal ik'.
-dev-00042;2;3;1;Past niet, slot verzonnen.
-dev-00043;3;5;3;'Volle buik' past bij feestmaal, eerste niet, typfout 'nietjes'.
-dev-00044;1;3;1;Onzin ingevoegd, zinnen over opnieuw proberen geschrapt.
-dev-00045;2;3;3;Eerste past, tweede verkeerd uitgelegd en vervangt startpogingen.
-dev-00046;1;4;1;Degeneratie: 'Nou ja, nou ja' 4x herhaald, spreekwoorden passen niet.
-dev-00047;2;4;2;Volle buik als reden om te bakken is onlogisch, slash-variant.
-dev-00048;2;4;1;Passen niet, verzonnen herinnering.
-dev-00049;2;4;2;Gretigheid botst met 'nooit de moed gevonden', tweede past niet.
-dev-00050;3;3;4;Passen redelijk, zin over moeders maaltijd geschrapt.
-dev-00051;1;2;1;Past niet, 2x herhaald, motorgeluid geschrapt, laatste zin mist onderwerp.
-dev-00052;2;4;2;Maakt neef 'gek' i.p.v. gesloten, typfout 'gekromp'.
-dev-00053;3;5;1;Past niet bij voorzichtig beginnen met breien.
-dev-00054;1;4;1;''smaal' onzin, kind is geen buitenbeentje.
-dev-00055;2;5;2;Zwak passend, typfout 'webebde'.
-dev-00056;1;3;1;Geen spreekwoorden, 'kon ik het niet laten' wordt 'kon ik het eruit te pakken'.
-dev-00057;3;5;3;Eerste twee passen redelijk, derde niet, los tussen de tijdstippen gezet.
-dev-00058;1;2;1;Passen niet ('koude mei' in de herfst), verzonnen spijt-slot, 'herfstacht'.
-dev-00059;2;5;1;Als losse kopjes ervoor geplakt, passen niet.
-dev-00060;1;2;1;Verzonnen 'binnenvallen', bron zelf al onsamenhangend.
-dev-00061;2;3;2;Vervangt de reden (te veel binnen gezeten), extra zin verzonnen.
-dev-00062;1;2;3;'Een leven als een oordeel' (= veel lawaai) is een echte uitdrukking en past redelijk bij 'vreemd geluid', 'zure geur' letterlijk vervangen door 'scheepje met zuren appelen' past niet.
-dev-00063;2;5;1;Past niet bij vreugde van tuinieren.
-dev-00064;2;5;1;Past niet bij parkeerincident.
-dev-00065;1;2;2;Volgorde verstoord, onzinzin 'stapelden onze eindeloze werkzaamheden achterna'.
-dev-00066;3;5;3;Eerste past, tweede achteraan zonder verband.
-dev-00067;1;1;1;Tegenstrijdig met motivatie, info weg (nooit planten gehad). Bron bevatte meta-zin (dataprobleem).
-dev-00068;1;1;1;Armbreuk geschrapt, door 'hielp hij' helpt nu de zoon zichzelf.
-dev-00069;2;2;2;Kernzinnen vervangen, 'en dat gaat mis' verzonnen, tweede past wel enigszins.
-dev-00070;1;4;1;Onzinnige tussenzin.
-dev-00071;3;5;1;Past niet.
-dev-00072;1;1;1;'Oldtimer heeft het begeven' -> 'heb mijn oude vriend gereduceerd', slot verzonnen.
-dev-00073;2;4;1;Passen niet, extra zin.
-dev-00074;2;3;4;Passen redelijk bij keten van ongelukken/winterweer, volgorde verstoord, 'slippelen'.
-dev-00075;1;2;1;Degeneratie: lange preek zonder spreekwoorden, afgebroken midden in een woord.
-dev-00076;2;4;3;'Horten en stoten' past bij haperende auto, tweede zin grammaticaal kapot.
-dev-00077;2;3;2;Vervangt 'Mijn hart zwol op' -> emotie weg.
-dev-00078;2;3;2;Vervangt 'Nu is het feest!', slash-variant, extra zinnen.
-dev-00079;1;3;1;'hoorde ik het zwarte schaap' is onzin, ruzie wordt vaag.
-dev-00080;2;2;1;Passen niet, receptioniste en slot geschrapt.
-dev-00081;2;3;2;Vergelijking grappig maar geen gangbare vorm, 'kantje boord' past niet, zin herschreven.
-dev-00082;1;4;1;Zin dubbel ('perfecte moment om te vieren').
-dev-00083;2;3;1;'Kapot' als troost is tegenstrijdig, vervangt besluit tot ontspanning.
-dev-00084;1;4;1;Zin gedupliceerd, 'Ouwieh!' onzin.
-dev-00085;2;4;2;Vervangt 'Pas op voor de schoenen', context dun.
-dev-00086;2;2;2;Angst-zweem vervangen, 'eerste meters wankel' weg.
-dev-00087;2;5;1;Past niet.
-dev-00088;2;5;2;Los achteraan, tweede past wat bij familie.
-dev-00089;2;5;1;Past niet.
-dev-00090;3;5;3;Redelijk (plan mislukt vanaf start, machteloos), wat los.
-dev-00091;2;2;3;'en dat ging mis' verzonnen, bok op haverkist past bij enthousiasme, geurzin weg.
-dev-00092;2;5;1;Passen niet, eerste is bovendien plat.
-dev-00093;4;5;5;Beste voorbeeld: vervangt citaat met passende variant, natuurlijk geïntegreerd.
-dev-00094;2;4;3;Passen bij keten van pech maar staan te vroeg, 'toverslag' bij besluit onlogisch.
-dev-00095;3;5;2;Botst met aanmoediging om te gaan schilderen.
-dev-00096;4;5;5;Perfect passend bij chaotisch familiefeest, goed geïntegreerd.
-dev-00097;1;4;2;Op verkeerde plekken, 'katje van de baan' hoort bij de oplossing.
-dev-00098;2;2;3;'Elke avond' -> 'Eén avond', 'geduld en zorg' vervangen, tweede past.
-dev-00099;1;2;1;Halve tekst gedupliceerd, onzin-slot.
+text_id;herschrijving;context;toepasselijkheid;opmerking;totaal
+dev-00000;2;2;3;Laatste zin (groenten planten) vervangen door spreekwoord, verbasterde vorm.;
+dev-00001;2;2;2;Onbekend/verbasterd spreekwoord, 'niet altijd kermis' geeft sombere toon aan vrolijk feest, slotzin weg.;
+dev-00002;1;3;1;Beide passen niet (zorgen / spaargeld), 'Met een plan in haar hoofd' verdwenen, typfout 'zeden'.;
+dev-00003;1;2;1;Letterlijke '/stam/boom' uit woordenlijst, spreekwoorden als losse citaten, zin over vader weg.;
+dev-00004;1;2;1;Neus-spreekwoord betekenisloos hier, brontekst daarna nog eens herhaald (neefje 2x).;
+dev-00005;1;2;1;Brontekst is een AI-weigering (dataprobleem), toegevoegde zinnen onzinnig.;
+dev-00006;1;1;1;Ernstige contextwijziging: 'ik weet dat ik nooit meer terugkom', 'niet lang meer voor ons'. Hallucinatie, donkere toon.;
+dev-00007;1;2;1;Beide passen niet, slot (naar buiten sluipen) vervangen, tijdswissel 'heeft'.;
+dev-00008;3;5;1;Tekst intact, maar 'oude grap' slaat nergens op bij het ongelukje.;
+dev-00009;1;2;2;Zinnen samengevoegd tot tegenstrijdigheid ('vol goede moed ... met hart vol frustratie'), 'Met met horten en stoten', 'zelfs' i.p.v. 'zelf'.;
+dev-00010;4;4;3;Vloeiend en passend van sfeer, maar 'de kleine ondernemer' geschrapt, vorm is geen echt spreekwoord.;
+dev-00011;2;2;2;Structuur (1./2.) en zinnen weg, 'Heden ik morgen gij' (sterfelijkheid) past niet bij feest.;
+dev-00012;1;1;1;De kernwens ('een uur per week lezen') vervangen door onbegrijpelijke uitdrukking.;
+dev-00013;2;5;1;Inhoud intact, spreekwoord (niet kwaadspreken over eigen familie) past niet bij gezellig samenzijn.;
+dev-00014;2;3;2;'Bij nacht en ontij' redelijk, maar zin betekent nu dat ik wek i.p.v. gewekt word, 'Zachtgekookt ei' onzin.;
+dev-00015;1;2;1;Zin verminkt, geur van appeltaart wordt plots 'ongemakkelijk' (betekenis omgedraaid).;
+dev-00016;3;4;4;'Katje van de baan' past goed bij opgeloste reparatie, typfout 'stoptte', lichte herformulering.;
+dev-00017;3;5;2;Tekst intact, spreekwoord los achteraan en slechts zwak verband met fotografie.;
+dev-00018;2;5;3;Eerste past bij 'stap voor stap leren' maar verbasterd, tweede past niet.;
+dev-00019;2;2;2;Nieuw detail 'staat vast op de parkeerplaats' botst met snelweg, spreekwoord past niet bij sombere toon.;
+dev-00020;4;3;5;Spreekwoord past perfect, maar zinnen (regen, 100 meter) geschrapt.;
+dev-00021;2;4;2;'In rep en roer' (paniek) botst met warme, rustige sfeer, eerste is geen gangbaar spreekwoord.;
+dev-00022;1;2;1;Verzonnen dialoog, 'loste de ketting' wordt 'miste de ketting'.;
+dev-00023;2;5;1;Geen spreekwoord, zinloze uitroep.;
+dev-00024;3;3;3;Redelijk als voorbode van onheil, maar 'vraag ik' wordt 'vraagt hij' (logica breekt).;
+dev-00025;2;5;1;'Beer op sokken' (lomperik) past niet, tweede is geen gangbaar spreekwoord.;
+dev-00026;3;4;2;'Niet altijd kermis' tegenstrijdig met feest, 'zonnetje in huis' slaat op een persoon.;
+dev-00027;2;2;1;Verzonnen scènes (bloem plukken, gezichten met kaarten), typfout 'plukten'.;
+dev-00028;1;1;1;Kattekrijtje-scène en dialoog verdwenen, vervangen door zinloze citaten.;
+dev-00029;2;5;2;Achteraan geplakt, 'gezegeld' i.p.v. 'gezegd', tweede past niet.;
+dev-00030;1;1;2;Bron is AI-weigering, model verzint een heel bericht.;
+dev-00031;2;2;4;Jan Steen past perfect bij chaos, maar vervangt de zin over tante Ingrid -> zin klopt niet meer.;
+dev-00032;2;5;1;Onduidelijke/onbekende uitdrukking, past niet.;
+dev-00033;2;4;1;Geen spreekwoord ingevoegd, typfout ''eie', extra zin verzonnen.;
+dev-00034;3;5;2;Los tussengevoegd, zwak verband met nieuw idee.;
+dev-00035;1;3;2;Zin gedupliceerd, 'probeerde weer aan de praat te krijgen' weg, losse fragmenten.;
+dev-00036;2;2;2;Dialoog van oma en papa vervangen door spreekwoorden zonder aanleiding, slash-variant.;
+dev-00037;4;5;4;Mooi passend slot bij genieten van eenvoudige dingen.;
+dev-00038;2;5;1;Gaat over verkwisting, past niet bij koffiepauze.;
+dev-00039;4;5;4;Past bij ochtend en nieuw begin, tekst intact.;
+dev-00040;1;3;1;Geen spreekwoorden, 'Ik merkte' weggevallen, extra zin verzonnen.;
+dev-00041;2;3;1;Betekenis past niet, 'hopelijk vind ik' wordt stellig 'dan zal ik'.;
+dev-00042;2;3;1;Past niet, slot verzonnen.;
+dev-00043;3;5;3;'Volle buik' past bij feestmaal, eerste niet, typfout 'nietjes'.;
+dev-00044;1;3;1;Onzin ingevoegd, zinnen over opnieuw proberen geschrapt.;
+dev-00045;2;3;3;Eerste past, tweede verkeerd uitgelegd en vervangt startpogingen.;
+dev-00046;1;4;1;Degeneratie: 'Nou ja, nou ja' 4x herhaald, spreekwoorden passen niet.;
+dev-00047;2;4;2;Volle buik als reden om te bakken is onlogisch, slash-variant.;
+dev-00048;2;4;1;Passen niet, verzonnen herinnering.;
+dev-00049;2;4;2;Gretigheid botst met 'nooit de moed gevonden', tweede past niet.;
+dev-00050;3;3;4;Passen redelijk, zin over moeders maaltijd geschrapt.;
+dev-00051;1;2;1;Past niet, 2x herhaald, motorgeluid geschrapt, laatste zin mist onderwerp.;
+dev-00052;2;4;2;Maakt neef 'gek' i.p.v. gesloten, typfout 'gekromp'.;
+dev-00053;3;5;1;Past niet bij voorzichtig beginnen met breien.;
+dev-00054;1;4;1;''smaal' onzin, kind is geen buitenbeentje.;
+dev-00055;2;5;2;Zwak passend, typfout 'webebde'.;
+dev-00056;1;3;1;Geen spreekwoorden, 'kon ik het niet laten' wordt 'kon ik het eruit te pakken'.;
+dev-00057;3;5;3;Eerste twee passen redelijk, derde niet, los tussen de tijdstippen gezet.;
+dev-00058;1;2;1;Passen niet ('koude mei' in de herfst), verzonnen spijt-slot, 'herfstacht'.;
+dev-00059;2;5;1;Als losse kopjes ervoor geplakt, passen niet.;
+dev-00060;1;2;1;Verzonnen 'binnenvallen', bron zelf al onsamenhangend.;
+dev-00061;2;3;2;Vervangt de reden (te veel binnen gezeten), extra zin verzonnen.;
+dev-00062;1;2;3;'Een leven als een oordeel' (= veel lawaai) is een echte uitdrukking en past redelijk bij 'vreemd geluid', 'zure geur' letterlijk vervangen door 'scheepje met zuren appelen' past niet.;
+dev-00063;2;5;1;Past niet bij vreugde van tuinieren.;
+dev-00064;2;5;1;Past niet bij parkeerincident.;
+dev-00065;1;2;2;Volgorde verstoord, onzinzin 'stapelden onze eindeloze werkzaamheden achterna'.;
+dev-00066;3;5;3;Eerste past, tweede achteraan zonder verband.;
+dev-00067;1;1;1;Tegenstrijdig met motivatie, info weg (nooit planten gehad). Bron bevatte meta-zin (dataprobleem).;
+dev-00068;1;1;1;Armbreuk geschrapt, door 'hielp hij' helpt nu de zoon zichzelf.;
+dev-00069;2;2;2;Kernzinnen vervangen, 'en dat gaat mis' verzonnen, tweede past wel enigszins.;
+dev-00070;1;4;1;Onzinnige tussenzin.;
+dev-00071;3;5;1;Past niet.;
+dev-00072;1;1;1;'Oldtimer heeft het begeven' -> 'heb mijn oude vriend gereduceerd', slot verzonnen.;
+dev-00073;2;4;1;Passen niet, extra zin.;
+dev-00074;2;3;4;Passen redelijk bij keten van ongelukken/winterweer, volgorde verstoord, 'slippelen'.;
+dev-00075;1;2;1;Degeneratie: lange preek zonder spreekwoorden, afgebroken midden in een woord.;
+dev-00076;2;4;3;'Horten en stoten' past bij haperende auto, tweede zin grammaticaal kapot.;
+dev-00077;2;3;2;Vervangt 'Mijn hart zwol op' -> emotie weg.;
+dev-00078;2;3;2;Vervangt 'Nu is het feest!', slash-variant, extra zinnen.;
+dev-00079;1;3;1;'hoorde ik het zwarte schaap' is onzin, ruzie wordt vaag.;
+dev-00080;2;2;1;Passen niet, receptioniste en slot geschrapt.;
+dev-00081;2;3;2;Vergelijking grappig maar geen gangbare vorm, 'kantje boord' past niet, zin herschreven.;
+dev-00082;1;4;1;Zin dubbel ('perfecte moment om te vieren').;
+dev-00083;2;3;1;'Kapot' als troost is tegenstrijdig, vervangt besluit tot ontspanning.;
+dev-00084;1;4;1;Zin gedupliceerd, 'Ouwieh!' onzin.;
+dev-00085;2;4;2;Vervangt 'Pas op voor de schoenen', context dun.;
+dev-00086;2;2;2;Angst-zweem vervangen, 'eerste meters wankel' weg.;
+dev-00087;2;5;1;Past niet.;
+dev-00088;2;5;2;Los achteraan, tweede past wat bij familie.;
+dev-00089;2;5;1;Past niet.;
+dev-00090;3;5;3;Redelijk (plan mislukt vanaf start, machteloos), wat los.;
+dev-00091;2;2;3;'en dat ging mis' verzonnen, bok op haverkist past bij enthousiasme, geurzin weg.;
+dev-00092;2;5;1;Passen niet, eerste is bovendien plat.;
+dev-00093;4;5;5;Beste voorbeeld: vervangt citaat met passende variant, natuurlijk geïntegreerd.;
+dev-00094;2;4;3;Passen bij keten van pech maar staan te vroeg, 'toverslag' bij besluit onlogisch.;
+dev-00095;3;5;2;Botst met aanmoediging om te gaan schilderen.;
+dev-00096;4;5;5;Perfect passend bij chaotisch familiefeest, goed geïntegreerd.;
+dev-00097;1;4;2;Op verkeerde plekken, 'katje van de baan' hoort bij de oplossing.;
+dev-00098;2;2;3;'Elke avond' -> 'Eén avond', 'geduld en zorg' vervangen, tweede past.;
+dev-00099;1;2;1;Halve tekst gedupliceerd, onzin-slot.;
