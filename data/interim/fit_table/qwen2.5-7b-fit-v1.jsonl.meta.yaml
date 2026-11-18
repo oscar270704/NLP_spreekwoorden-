@@ -1,5 +1,5 @@
 step: judge-fit
-created: '2026-11-18T11:29:52+00:00'
+created: '2026-11-18T12:40:52+00:00'
 seed: 13
 config:
   seed: 13
@@ -175,7 +175,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: f5243106ad8c23aba560bf7ba4b5f7952a269089
+  commit: 52f740dd73914c9dde4a9df44a41ae299d463a55
   dirty: true
   branch: final-v7
   error: null
@@ -221,8 +221,8 @@ judge:
   table: qwen2.5-7b-fit-v1
 prompt_version: fit-v1
 last_input:
-  split: null
-  generations: data/interim/reward_check/dev_v7_generations.jsonl
-  asked: 460
-  new: 281
-  already: 179
+  split: train
+  generations: null
+  asked: 20000
+  new: 20000
+  already: 0
