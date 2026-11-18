@@ -22,6 +22,7 @@ retrieval:
   fields:
   - paraphrase
   rerank:
+    method: table
     pool: 20
     min_fit: 0.5
   max_candidate_share: 0.05
@@ -77,9 +78,9 @@ reward:
     low: 0.6
     high: 0.9
   fit:
-    method: nli
-    low: 0.2
-    high: 0.7
+    method: table
+    low: 0.25
+    high: 0.75
   faithfulness:
     method: aligned
     recall:
@@ -157,6 +158,13 @@ nli:
   batch_size: 32
   max_length: 512
   device: auto
+fit_judge:
+  model: Qwen/Qwen2.5-7B-Instruct
+  revision: a09a35458c702b33eeacc393d103063234e8bc28
+  quantization: 4bit
+  batch_size: 8
+  max_length: 768
+  table: qwen2.5-7b-fit-v1
 lexicon_filter:
   min_form_words: 2
   exclude_ids: []
