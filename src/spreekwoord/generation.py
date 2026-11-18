@@ -97,6 +97,7 @@ def generate(
 
     if todo:
         retriever = build_retriever(config)
+        # No candidate cap here: it only spreads proverbs over the train split (training.build_dataset).
         examples = build_examples(todo, retriever, config["prompt"])
         model_cfg = config["model"]
         tokenizer = load_tokenizer(model_cfg["name_or_path"], model_cfg.get("revision"))

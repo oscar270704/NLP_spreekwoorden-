@@ -12,31 +12,41 @@ from spreekwoord.reward import COMPONENTS, RewardSettings, score_completion
 COMPARED_METRICS = (*COMPONENTS, "total", "new_proverbs")
 
 
+def score_rows(rows: list[dict[str, Any]], config: dict[str, Any], resources=None) -> list[dict[str, Any]]:
+    """Reward components for generation rows (text_id, source_text, candidate_ids,
+    source_proverb_ids, completion), with the reward settings of `config`."""
+    from spreekwoord.reward import build_resources
+
+    settings = RewardSettings.from_config(config["reward"])
+    resources = resources or build_resources(config)
+    return [
+        {
+            "text_id": row["text_id"],
+            **score_completion(
+                row["completion"],
+                source_text=row["source_text"],
+                candidate_ids=row["candidate_ids"],
+                source_proverb_ids=row.get("source_proverb_ids") or [],
+                settings=settings,
+                paraphrases=resources.paraphrases,
+                embedder=resources.embedder,
+                nli=resources.nli,
+                ignored_ids=resources.ignored_ids,
+            ),
+        }
+        for row in rows
+    ]
+
+
 def evaluate(generations: Path, config: dict[str, Any]) -> Path:
-    from spreekwoord.data import read_lexicon
     from spreekwoord.runmeta import read_sidecar, run_metadata, write_meta
-    from spreekwoord.semantic import build_embedder
+    from spreekwoord.textgen import meta_reason
 
     generations = Path(generations)
-    settings = RewardSettings.from_config(config["reward"])
     rows = [json.loads(line) for line in generations.read_text(encoding="utf-8").splitlines() if line]
     if not rows:
         raise ValueError(f"{generations} has no rows")
-    paraphrases = {entry["proverb_id"]: entry["paraphrase"] for entry in read_lexicon()}
-    embedder = build_embedder(config["embedder"])
-
-    scored = []
-    for row in rows:
-        result = score_completion(
-            row["completion"],
-            source_text=row["source_text"],
-            candidate_ids=row["candidate_ids"],
-            source_proverb_ids=row["source_proverb_ids"],
-            settings=settings,
-            paraphrases=paraphrases,
-            embedder=embedder,
-        )
-        scored.append({"text_id": row["text_id"], **result})
+    scored = score_rows(rows, config)
 
     stem = generations.name.removesuffix(".jsonl")
     scores_path = generations.with_name(f"{stem}.scores.jsonl")
@@ -59,6 +69,11 @@ def evaluate(generations: Path, config: dict[str, Any]) -> Path:
         "share_with_repeats": mean(s["detail"]["repeats"] > 0 for s in scored),
         "share_empty": mean(not r["completion"].strip() for r in rows),
         "share_unchanged": mean(r["completion"].strip() == r["source_text"].strip() for r in rows),
+        "share_source_meta": mean(meta_reason(r["source_text"]) is not None for r in rows),
+        "share_form_flag": {
+            flag: mean(bool(s["detail"].get("form_flags", {}).get(flag)) for s in scored)
+            for flag in ("duplicate", "repetition", "slash", "unfinished")
+        },
         "distinct_proverbs_used": len(used),
         "most_used_proverbs": used.most_common(20),
         "caveat": "These numbers come from the training reward and the find_proverbs in use; "
@@ -77,7 +92,8 @@ def _read_scores(path: Path) -> dict[str, dict[str, float]]:
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line:
             row = json.loads(line)
-            values = {k: float(row[k]) for k in (*COMPONENTS, "total")}
+            # Score files from before faithfulness and form were added lack those two keys.
+            values = {k: float(row[k]) for k in (*COMPONENTS, "total") if k in row}
             values["new_proverbs"] = float(len(row["detail"]["new_ids"]))
             scores[row["text_id"]] = values
     return scores
@@ -135,6 +151,7 @@ def compare(baseline_scores: Path, model_scores: Path, config: dict[str, Any]) -
                 confidence=confidence,
             )
             for metric in COMPARED_METRICS
+            if all(metric in baseline[i] and metric in model[i] for i in ids)
         },
     }
     output = model_scores.with_name(model_scores.name.removesuffix(".scores.jsonl") + ".comparison.json")

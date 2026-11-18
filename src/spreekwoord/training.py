@@ -41,19 +41,51 @@ def _features():
     )
 
 
-def build_dataset(config: dict[str, Any], split: str, limit: int | None = None):
+TRAIN_DATA_KEYS = frozenset({"drop_meta", "drop_without_candidates"})
+
+
+def train_data_settings(config: dict[str, Any]) -> dict[str, bool]:
+    """`train_data` in configs/train.yaml; both filters are off when the section is absent."""
+    section = dict(config.get("train_data") or {})
+    unknown = sorted(set(section) - TRAIN_DATA_KEYS)
+    if unknown:
+        raise ValueError(f"train_data has unknown keys {unknown}")
+    return {key: bool(section.get(key, False)) for key in sorted(TRAIN_DATA_KEYS)}
+
+
+def build_dataset(config: dict[str, Any], split: str, limit: int | None = None, stats: dict | None = None):
+    """The prompt dataset. For the train split only, `train_data` can drop texts that are model
+    commentary ("Ik ben een AI ...") or that have no candidate left after reranking, so the policy
+    never learns to force an unfitting proverb into a text. Counts go into `stats`."""
     from datasets import Dataset
 
     from spreekwoord.data import read_split
     from spreekwoord.examples import build_examples
     from spreekwoord.retrieval import build_retriever
+    from spreekwoord.textgen import meta_reason
 
     rows = read_split(split)
     if limit is not None:
         rows = rows[:limit]
     if not rows:
         raise ValueError(f"the {split} split is empty")
-    examples = build_examples(rows, build_retriever(config), config["prompt"])
+    filters = train_data_settings(config) if split == "train" else {k: False for k in TRAIN_DATA_KEYS}
+    counts = {"rows": len(rows), "dropped_meta": 0, "dropped_without_candidates": 0}
+    if filters["drop_meta"]:
+        kept = [r for r in rows if meta_reason(r["text"]) is None]
+        counts["dropped_meta"] = len(rows) - len(kept)
+        rows = kept
+    share = config["retrieval"].get("max_candidate_share") if split == "train" else None
+    examples = build_examples(rows, build_retriever(config), config["prompt"], max_share=share)
+    if filters["drop_without_candidates"]:
+        kept_examples = [e for e in examples if e["candidate_ids"]]
+        counts["dropped_without_candidates"] = len(examples) - len(kept_examples)
+        examples = kept_examples
+    counts["kept"] = len(examples)
+    if stats is not None:
+        stats.update(counts)
+    if not examples:
+        raise ValueError(f"no {split} texts left after the train_data filters: {counts}")
     return Dataset.from_list(examples, features=_features())
 
 
@@ -106,10 +138,8 @@ def train(
     from trl import GRPOConfig, GRPOTrainer
 
     from spreekwoord.device import detect_device, precision_settings
-    from spreekwoord.reward import make_reward_funcs
-    from spreekwoord.data import read_lexicon
+    from spreekwoord.reward import build_resources, make_reward_funcs
     from spreekwoord.runmeta import git_state, run_metadata
-    from spreekwoord.semantic import build_embedder
 
     run_dir = run_dir_for(config)
     meta_path = run_dir / "run_meta.yaml"
@@ -140,13 +170,18 @@ def train(
     device = detect_device()
     precision = precision_settings(device)
 
-    dataset = build_dataset(config, "train", limit=train_limit)
+    data_stats: dict[str, int] = {}
+    dataset = build_dataset(config, "train", limit=train_limit, stats=data_stats)
     model_cfg = config["model"]
     tokenizer = load_tokenizer(model_cfg["name_or_path"], model_cfg.get("revision"))
     model = load_model(model_cfg["name_or_path"], model_cfg.get("revision"), precision["model_dtype"])
-    paraphrases = {entry["proverb_id"]: entry["paraphrase"] for entry in read_lexicon()}
+    resources = build_resources(config)
     reward_funcs, reward_weights = make_reward_funcs(
-        config["reward"], paraphrases=paraphrases, embedder=build_embedder(config["embedder"])
+        config["reward"],
+        paraphrases=resources.paraphrases,
+        embedder=resources.embedder,
+        nli=resources.nli,
+        ignored_ids=resources.ignored_ids,
     )
 
     args = GRPOConfig(
@@ -176,6 +211,7 @@ def train(
         "precision": precision,
         "resumed_from": last,
         "train_rows": len(dataset),
+        "train_data": data_stats,
         "status": "running",
     }
     meta["sessions"].append(session)

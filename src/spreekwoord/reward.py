@@ -1,35 +1,60 @@
 """Reward for rewriting Dutch text with fitting proverbs while keeping its meaning.
 
-    total = meaning * coverage * (base + proverbs_weight * integration * max(gain, 0))
-            + proverbs_weight * min(gain, 0) + length_weight * length
+    total = meaning * faithfulness * coverage * (base + proverbs_weight * integration * max(gain, 0))
+            + proverbs_weight * min(gain, 0) + length_weight * length + form_weight * form
 
-- meaning (0..1): similarity between the source and the completion, with each added proverb
+- meaning (0..1): embedding similarity between the source and the completion, with each added proverb
   replaced by its paraphrase. It multiplies the rest, so proverbs cannot buy back lost meaning.
-- gain: credit per added proverb, scaled by how well its paraphrase fits the source, with
-  diminishing returns, a density allowance, and penalties for excess and repeats.
-- coverage (0..1): how much of the source is still there. Each added proverb may replace a few
-  words; dropping more (run v6 cut off the last sentences) lowers the whole reward.
-- integration (floor..1): how much source wording the proverbs replaced. Pasting a proverb next to an
-  unchanged source earns only the floor, so replacing wording always pays more.
+- faithfulness (0..1, optional): sentence-level check with an NLI model. Recall: is every source
+  sentence still entailed by the completion? Precision: is every new sentence entailed by the source?
+  Run v7 dropped and invented sentences while the whole-text embedding stayed at 1.0 (89 of 100 dev
+  texts); this catches both. 1.0 when `faithfulness` is not configured.
+- gain: credit per added proverb, scaled by its fit, with diminishing returns, a density allowance and
+  penalties for excess, repeats and proverbs copied as a list.
+- fit (0..1): how well a proverb's paraphrase fits the source. `method: embedding` measures topic
+  similarity, which run v7 showed rewards "Wie zijn neus schendt..." in any family text (Spearman 0.09
+  with human fit). `method: nli` asks whether the source entails the paraphrase.
+- coverage (0..1): how much of the source wording is still there, beyond a few words per proverb.
+- integration (floor..1): `mode: removed_words` (runs up to v7) pays for source words a proverb
+  replaced, which taught the model to delete sentences. `mode: placement` pays fully for a proverb in
+  its own sentence or worked into a sentence, and `glued_credit` for one stuck with a comma or dash
+  onto an otherwise unchanged source sentence.
 - length (-1..0): penalty outside a length-ratio band; -1 for an empty completion.
+- form (-1..0, optional): repeated sentences, repetition loops, "a/b" variants copied from the lexicon
+  and a completion cut off mid-sentence.
 
-Known limits: embeddings can miss negation ("wel" against "niet"), and a completion can still drop
-a few unrelated words to raise integration. Human validation has to check both.
+Matches are cleaned before scoring: ids left out by `lexicon_filter` earn nothing, and where different
+proverbs overlap (two lexicon rows with the same form, "Honger" inside "Honger is de beste kok") only
+the longest counts.
+
+Known limits: NLI and embeddings can miss negation and small word swaps, and the NLI model was not
+trained on proverbs. Human validation (`run.py reward-check`, `validate-metric`) has to confirm that
+the reward ranks rewrites the way people do.
 """
 from __future__ import annotations
 
 import math
 import re
 from collections import Counter
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass, field
 from statistics import mean
 from typing import Any
 
 from spreekwoord import matching
 from spreekwoord.semantic import cosine
 
-COMPONENTS = ("proverbs", "meaning", "fit", "integration", "coverage", "length", "dumped")
+COMPONENTS = (
+    "proverbs",
+    "meaning",
+    "fit",
+    "integration",
+    "coverage",
+    "length",
+    "dumped",
+    "faithfulness",
+    "form",
+)
 
 
 @dataclass(frozen=True)
@@ -51,20 +76,65 @@ class ScaleSettings:
     low: float
     high: float
 
+    def __post_init__(self) -> None:
+        if not self.high > self.low:
+            raise ValueError(f"scale needs high > low, got low={self.low}, high={self.high}")
+
     def apply(self, value: float) -> float:
         return min(1.0, max(0.0, (value - self.low) / (self.high - self.low)))
 
 
 @dataclass(frozen=True)
+class FitSettings(ScaleSettings):
+    method: str = "embedding"
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        if self.method not in {"embedding", "nli"}:
+            raise ValueError(f"fit.method must be 'embedding' or 'nli', got {self.method!r}")
+
+
+@dataclass(frozen=True)
 class IntegrationSettings:
-    min_removed_words_per_proverb: int
+    min_removed_words_per_proverb: int = 0
     floor: float = 0.0
+    mode: str = "removed_words"
+    glued_credit: float = 0.5
+    unchanged_overlap: float = 0.8  # word overlap with a source sentence that counts as "unchanged"
+
+    def __post_init__(self) -> None:
+        if self.mode not in {"removed_words", "placement"}:
+            raise ValueError(f"integration.mode must be 'removed_words' or 'placement', got {self.mode!r}")
 
 
 @dataclass(frozen=True)
 class LengthSettings:
     min_ratio: float
     max_ratio: float
+
+
+@dataclass(frozen=True)
+class FaithfulnessSettings:
+    recall: ScaleSettings
+    precision: ScaleSettings
+    min_words: int = 3  # shorter leftovers of a sentence are not checked for precision
+
+    @classmethod
+    def from_config(cls, config: Mapping[str, Any]) -> "FaithfulnessSettings":
+        return cls(
+            recall=ScaleSettings(**config["recall"]),
+            precision=ScaleSettings(**config["precision"]),
+            min_words=int(config.get("min_words", 3)),
+        )
+
+
+@dataclass(frozen=True)
+class FormSettings:
+    duplicate: float = 0.5  # a sentence repeated more often than in the source
+    repetition: float = 0.5  # a word pair added three or more times ("nou ja, nou ja, ...")
+    slash: float = 0.25  # "stam/boom": a lexicon alternative copied as written
+    unfinished: float = 0.5  # the source ends a sentence, the completion stops halfway
+    min_repeats: int = 3
 
 
 def completion_text(completion: Any) -> str:
@@ -78,6 +148,10 @@ def completion_text(completion: Any) -> str:
 
 _SENTENCE_END = re.compile(r"[.!?…]+(?=\s|$)")
 _WORD = re.compile(r"\w+")
+_QUOTES = "'\"“”‘’„«»"
+_GLUE = ",;:-–—"
+_DASH_AFTER = re.compile(rf"^[{re.escape(_QUOTES)}\s]*[-–—]")
+_LINKS = {"en", "of", "maar", "ook", "zo", "zoals", "het", "is", "een", "de", "dat"}
 
 
 def count_sentences(text: str) -> int:
@@ -89,9 +163,48 @@ def _sentences(text: str) -> list[str]:
     return [part.strip() for part in _SENTENCE_END.split(text) if part.strip()]
 
 
+def _sentence_ranges(text: str) -> list[tuple[int, int]]:
+    """[start, end) of each sentence, end marks included."""
+    ranges, start = [], 0
+    for match in _SENTENCE_END.finditer(text):
+        ranges.append((start, match.end()))
+        start = match.end()
+    if text[start:].strip():
+        ranges.append((start, len(text)))
+    return ranges
+
+
+def _words(text: str) -> list[str]:
+    return _WORD.findall(text.lower())
+
+
 def _matches(text: str) -> list[dict]:
     # Looked up on the module at call time, so the real matcher replaces the stub without changes here.
     return matching.find_proverbs(text)
+
+
+def resolve_overlaps(matches: Sequence[Mapping[str, Any]], candidate_ids: Collection[str] = ()) -> list[dict]:
+    """Where different proverbs overlap, keep the longest; on a tie, a candidate, then the lower id.
+
+    The matcher reports overlaps between different proverbs (docs/interface.md), and run v7 earned
+    credit twice for one "Beer op sokken" that two lexicon rows share.
+    """
+    candidates = set(candidate_ids)
+    order = sorted(
+        matches,
+        key=lambda m: (
+            -(m["span"][1] - m["span"][0]),
+            m["proverb_id"] not in candidates,
+            m["span"][0],
+            m["proverb_id"],
+        ),
+    )
+    kept: list[Mapping[str, Any]] = []
+    for match in order:
+        start, end = match["span"]
+        if all(end <= k["span"][0] or start >= k["span"][1] for k in kept):
+            kept.append(match)
+    return [dict(m) for m in sorted(kept, key=lambda m: (m["span"], m["proverb_id"]))]
 
 
 def proverb_score(
@@ -155,11 +268,26 @@ def _plain(text: str) -> str:
 
 def is_dumped(match: Mapping[str, Any], completion: str, paraphrase: str) -> bool:
     """A proverb copied from the candidate list instead of used in a sentence: it is followed by a
-    colon, or its paraphrase also appears in the completion."""
-    if completion[match["span"][1] :].lstrip().startswith(":"):
+    colon or by a dash (the "'Spreekwoord' - zin" header of run v7), or its paraphrase also appears."""
+    after = completion[match["span"][1] :]
+    if after.lstrip(_QUOTES + " ").startswith(":") or _DASH_AFTER.match(after):
         return True
     words = _plain(paraphrase).split()
     return len(words) >= 3 and " ".join(words[:4]) in _plain(completion)
+
+
+def listed_proverbs(completion: str, added: Sequence[Mapping[str, Any]]) -> set[str]:
+    """Proverbs in a sentence that holds two or more of them and almost nothing else, such as
+    "'Wie zijn neus schendt...' en 'Het muist al wat van katten komt'."."""
+    found: set[str] = set()
+    for start, end in _sentence_ranges(completion):
+        inside = [m for m in added if start <= m["span"][0] and m["span"][1] <= end]
+        if len({m["proverb_id"] for m in inside}) < 2:
+            continue
+        rest = replace_spans(completion[start:end], [((m["span"][0] - start, m["span"][1] - start), " ") for m in inside])
+        if len([w for w in _words(rest) if w not in _LINKS]) < 2:
+            found.update(m["proverb_id"] for m in inside)
+    return found
 
 
 def meaning_score(
@@ -178,10 +306,74 @@ def meaning_score(
     return settings.apply(cosine(embedder, source, expanded))
 
 
-def fit_score(paraphrase: str, source: str, embedder: Any, settings: ScaleSettings) -> float:
+def faithfulness_score(
+    completion: str,
+    source: str,
+    added_matches: Sequence[Mapping[str, Any]],
+    paraphrases: Mapping[str, str],
+    nli: Any,
+    settings: FaithfulnessSettings,
+) -> dict[str, float]:
+    """Recall: mean P(source sentence | completion with paraphrases). Precision: lowest P(new sentence
+    | source), over the completion's sentences without their proverbs."""
+    if not completion.strip():
+        return {"score": 0.0, "recall": 0.0, "precision": 0.0}
+    if nli is None:
+        raise ValueError("reward.faithfulness needs an `nli` section in the config")
+    expanded = replace_spans(completion, [(m["span"], paraphrases[m["proverb_id"]]) for m in added_matches])
+    source_sentences = _sentences(source) or [source]
+    recall = float(mean(nli.entail([(expanded, sentence) for sentence in source_sentences])))
+    stripped = replace_spans(completion, [(m["span"], " ") for m in added_matches])
+    checked = [s for s in _sentences(stripped) if len(_words(s)) >= settings.min_words]
+    precision = float(min(nli.entail([(source, s) for s in checked]))) if checked else 1.0
+    score = settings.recall.apply(recall) * settings.precision.apply(precision)
+    return {"score": float(score), "recall": recall, "precision": precision}
+
+
+def fit_score(
+    paraphrase: str,
+    source: str,
+    embedder: Any,
+    settings: ScaleSettings,
+    nli: Any = None,
+) -> float:
     """Best match of the paraphrase with the whole source or one sentence, so long texts are fair."""
     parts = [source, *_sentences(source)]
+    if getattr(settings, "method", "embedding") == "nli":
+        if nli is None:
+            raise ValueError("reward.fit.method 'nli' needs an `nli` section in the config")
+        return settings.apply(float(max(nli.entail([(part, paraphrase) for part in parts]))))
     return settings.apply(max(cosine(embedder, paraphrase, part) for part in parts))
+
+
+def _removed_words_integration(completion, source, added_matches, settings) -> float:
+    n_new = len({m["proverb_id"] for m in added_matches})
+    if n_new == 0:
+        return 1.0
+    if settings.min_removed_words_per_proverb <= 0:
+        return 1.0
+    remainder = replace_spans(completion, [(m["span"], " ") for m in added_matches])
+    source_words = Counter(_WORD.findall(source.lower()))
+    kept_words = Counter(_WORD.findall(remainder.lower()))
+    removed = sum((source_words - kept_words).values())
+    share = min(1.0, removed / (settings.min_removed_words_per_proverb * n_new))
+    return settings.floor + (1.0 - settings.floor) * share
+
+
+def is_glued(match: Mapping[str, Any], completion: str, source: str, settings: IntegrationSettings) -> bool:
+    """A proverb stuck with a comma, colon or dash onto a source sentence that is otherwise unchanged:
+    "Beer op sokken, de motor draait, maar ..."."""
+    start, end = match["span"]
+    sentence = next(((s, e) for s, e in _sentence_ranges(completion) if s <= start < e), (0, len(completion)))
+    before = completion[sentence[0] : start].rstrip(_QUOTES + " ")
+    after = completion[end : sentence[1]].lstrip(_QUOTES + " ")
+    if not (after[:1] in set(_GLUE) or before[-1:] in set(_GLUE)):
+        return False
+    rest = set(_words(before + " " + after))
+    if len(rest) < 3:
+        return False  # the proverb is the sentence
+    best = max((len(rest & set(_words(s))) / len(rest | set(_words(s))) for s in _sentences(source)), default=0.0)
+    return best >= settings.unchanged_overlap
 
 
 def integration_score(
@@ -190,16 +382,15 @@ def integration_score(
     added_matches: Sequence[Mapping[str, Any]],
     settings: IntegrationSettings,
 ) -> float:
-    """Share of the expected source words that no longer appear next to the added proverbs."""
-    n_new = len({m["proverb_id"] for m in added_matches})
-    if n_new == 0:
+    if settings.mode == "removed_words":
+        return _removed_words_integration(completion, source, added_matches, settings)
+    if not added_matches:
         return 1.0
-    remainder = replace_spans(completion, [(m["span"], " ") for m in added_matches])
-    source_words = Counter(_WORD.findall(source.lower()))
-    kept_words = Counter(_WORD.findall(remainder.lower()))
-    removed = sum((source_words - kept_words).values())
-    share = min(1.0, removed / (settings.min_removed_words_per_proverb * n_new))
-    return settings.floor + (1.0 - settings.floor) * share
+    per_id: dict[str, float] = {}
+    for match in added_matches:
+        credit = settings.glued_credit if is_glued(match, completion, source, settings) else 1.0
+        per_id[match["proverb_id"]] = min(credit, per_id.get(match["proverb_id"], 1.0))
+    return float(mean(per_id.values()))
 
 
 @dataclass(frozen=True)
@@ -242,6 +433,35 @@ def length_score(completion: str, source: str, settings: LengthSettings) -> floa
     return -min(1.0, penalty)
 
 
+def form_flags(completion: str, source: str, settings: FormSettings) -> dict[str, bool]:
+    def sentence_counts(text: str) -> Counter:
+        return Counter(p for p in (_plain(s) for s in _sentences(text)) if len(p.split()) >= 4)
+
+    def pair_counts(text: str) -> Counter:
+        words = _words(text)
+        return Counter(zip(words, words[1:]))
+
+    in_completion, in_source = sentence_counts(completion), sentence_counts(source)
+    pairs, source_pairs = pair_counts(completion), pair_counts(source)
+    ends = tuple(".!?…" + _QUOTES + ")")
+    return {
+        "duplicate": any(n > in_source.get(s, 0) and n > 1 for s, n in in_completion.items()),
+        "repetition": any(n - source_pairs.get(p, 0) >= settings.min_repeats for p, n in pairs.items()),
+        "slash": bool(re.search(r"\w/\w", completion)) and not re.search(r"\w/\w", source),
+        "unfinished": bool(completion.strip())
+        and source.strip().endswith(ends)
+        and not completion.strip().endswith(ends),
+    }
+
+
+def form_score(completion: str, source: str, settings: FormSettings | None) -> tuple[float, dict[str, bool]]:
+    if settings is None:
+        return 0.0, {}
+    flags = form_flags(completion, source, settings)
+    penalty = sum(getattr(settings, name) for name, on in flags.items() if on)
+    return -min(1.0, penalty), flags
+
+
 @dataclass(frozen=True)
 class RewardSettings:
     base: float
@@ -253,23 +473,38 @@ class RewardSettings:
     integration: IntegrationSettings
     length: LengthSettings
     coverage: CoverageSettings | None = None
+    faithfulness: FaithfulnessSettings | None = None
+    form: FormSettings | None = None
+    form_weight: float = 0.0
+
+    @property
+    def needs_nli(self) -> bool:
+        return self.faithfulness is not None or getattr(self.fit, "method", "embedding") == "nli"
 
     @classmethod
     def from_config(cls, config: Mapping[str, Any]) -> "RewardSettings":
         weights = dict(config.get("weights") or {})
-        expected = {"base", "proverbs", "length"}
-        if set(weights) != expected:
-            raise ValueError(f"reward.weights must name exactly {sorted(expected)}, got {sorted(weights)}")
+        required, optional = {"base", "proverbs", "length"}, {"form"}
+        if not required <= set(weights) <= required | optional:
+            raise ValueError(
+                f"reward.weights must name {sorted(required)} and may add {sorted(optional)}, got {sorted(weights)}"
+            )
+        form_weight = float(weights.get("form", 0.0))
+        if form_weight and not config.get("form"):
+            raise ValueError("reward.weights.form is set, so reward.form must be configured too")
         return cls(
             base=float(weights["base"]),
             proverbs_weight=float(weights["proverbs"]),
             length_weight=float(weights["length"]),
             proverb=ProverbSettings(**config["proverb"]),
             meaning=ScaleSettings(**config["meaning"]),
-            fit=ScaleSettings(**config["fit"]),
+            fit=FitSettings(**config["fit"]),
             integration=IntegrationSettings(**config["integration"]),
             length=LengthSettings(**config["length"]),
             coverage=CoverageSettings(**config["coverage"]) if config.get("coverage") else None,
+            faithfulness=FaithfulnessSettings.from_config(config["faithfulness"]) if config.get("faithfulness") else None,
+            form=FormSettings(**config["form"]) if config.get("form") else None,
+            form_weight=form_weight,
         )
 
 
@@ -282,17 +517,21 @@ def score_completion(
     settings: RewardSettings,
     paraphrases: Mapping[str, str],
     embedder: Any,
+    nli: Any = None,
+    ignored_ids: Collection[str] = frozenset(),
 ) -> dict[str, Any]:
     """All components for one completion, with one find_proverbs call."""
     text = completion_text(completion)
-    matches = _matches(text)
+    ignored = set(ignored_ids)
+    matches = resolve_overlaps([m for m in _matches(text) if m["proverb_id"] not in ignored], candidate_ids)
     already = set(source_proverb_ids)
     added = [m for m in matches if m["proverb_id"] not in already]
     dumped = {m["proverb_id"] for m in added if is_dumped(m, text, paraphrases[m["proverb_id"]])}
-    # A dumped proverb earns no credit and counts as excess; the meaning check still sees it.
+    dumped |= listed_proverbs(text, added)
+    # A dumped proverb earns no credit and counts as excess; the meaning checks still see it.
     matches = [m for m in matches if m["proverb_id"] not in dumped]
     fit_by_id = {
-        pid: fit_score(paraphrases[pid], source_text, embedder, settings.fit)
+        pid: fit_score(paraphrases[pid], source_text, embedder, settings.fit, nli=nli)
         for pid in {m["proverb_id"] for m in added}
     }
     proverbs = proverb_score(
@@ -306,14 +545,31 @@ def score_completion(
     )
     gain = proverbs["score"] - settings.proverb.dump_penalty * len(dumped)
     meaning = meaning_score(text, source_text, added, paraphrases, embedder, settings.meaning)
+    if settings.faithfulness is not None:
+        faith = faithfulness_score(text, source_text, added, paraphrases, nli, settings.faithfulness)
+    else:
+        faith = {"score": 1.0, "recall": None, "precision": None}
     added = [m for m in added if m["proverb_id"] not in dumped]
     integration = integration_score(text, source_text, added, settings.integration)
     length = length_score(text, source_text, settings.length)
     coverage = coverage_score(text, source_text, added, settings.coverage)
+    form, flags = form_score(text, source_text, settings.form)
     total = (
-        meaning * coverage * (settings.base + settings.proverbs_weight * integration * max(gain, 0.0))
+        meaning
+        * faith["score"]
+        * coverage
+        * (settings.base + settings.proverbs_weight * integration * max(gain, 0.0))
         + settings.proverbs_weight * min(gain, 0.0)
         + settings.length_weight * length
+        + settings.form_weight * form
+    )
+    detail = {k: v for k, v in proverbs.items() if k != "score"}
+    detail.update(
+        fit_by_id=fit_by_id,
+        recall=faith["recall"],
+        precision=faith["precision"],
+        form_flags=flags,
+        dumped_ids=sorted(dumped),
     )
     return {
         "proverbs": gain,
@@ -323,14 +579,49 @@ def score_completion(
         "length": length,
         "coverage": coverage,
         "dumped": float(len(dumped)),
+        "faithfulness": float(faith["score"]),
+        "form": float(form),
         "total": float(total),
-        "detail": {k: v for k, v in proverbs.items() if k != "score"},
+        "detail": detail,
         "matches": matches,
     }
 
 
+@dataclass
+class RewardResources:
+    """What the reward needs besides its settings, built once per process."""
+
+    paraphrases: dict[str, str]
+    embedder: Any
+    nli: Any = None
+    ignored_ids: frozenset[str] = field(default_factory=frozenset)
+
+
+def build_resources(config: Mapping[str, Any]) -> RewardResources:
+    from spreekwoord.data import read_lexicon
+    from spreekwoord.lexicon_filter import ignored_ids
+    from spreekwoord.semantic import build_embedder, build_nli
+
+    lexicon = read_lexicon()
+    settings = RewardSettings.from_config(config["reward"])
+    nli = build_nli(config.get("nli"))
+    if settings.needs_nli and nli is None:
+        raise ValueError("the reward uses NLI (fit.method 'nli' or faithfulness); add an `nli` section")
+    return RewardResources(
+        paraphrases={entry["proverb_id"]: entry["paraphrase"] for entry in lexicon},
+        embedder=build_embedder(config["embedder"]),
+        nli=nli,
+        ignored_ids=ignored_ids(lexicon, config),
+    )
+
+
 def make_reward_funcs(
-    config: Mapping[str, Any], *, paraphrases: Mapping[str, str], embedder: Any
+    config: Mapping[str, Any],
+    *,
+    paraphrases: Mapping[str, str],
+    embedder: Any,
+    nli: Any = None,
+    ignored_ids: Collection[str] = frozenset(),
 ):
     """One reward function for trl.GRPOTrainer, and its weight.
 
@@ -338,6 +629,9 @@ def make_reward_funcs(
     reward functions cannot express. The parts are logged through trl's log_metric kwarg.
     """
     settings = RewardSettings.from_config(config)
+    if settings.needs_nli and nli is None:
+        raise ValueError("the reward uses NLI (fit.method 'nli' or faithfulness); pass an nli scorer")
+    ignored = frozenset(ignored_ids)
 
     def reward_total(completions, source_text, candidate_ids, source_proverb_ids, log_metric=None, **_):
         results = [
@@ -349,6 +643,8 @@ def make_reward_funcs(
                 settings=settings,
                 paraphrases=paraphrases,
                 embedder=embedder,
+                nli=nli,
+                ignored_ids=ignored,
             )
             for completion, source, candidates, in_source in zip(
                 completions, source_text, candidate_ids, source_proverb_ids, strict=True

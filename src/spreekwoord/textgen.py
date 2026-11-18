@@ -29,6 +29,14 @@ _SENTENCE_END = re.compile(r"[.!?…]+(?=\s|$)")
 _META_START = re.compile(
     r"^(hier is|hieronder|natuurlijk|zeker|tekst:|titel:|onderwerp:|beste lezer)", re.IGNORECASE
 )
+# Commentary by the generator anywhere in the text. dev-00005, dev-00030 ("Ik ben een AI en kan geen ...")
+# and dev-00067 ("De eerste zin beschrijft de setting") passed the start-only check above.
+_META_ANYWHERE = re.compile(
+    r"\b((ik ben|ben ik) een (ai|taalmodel|chatbot|ai-assistent|virtuele assistent)\b|"
+    r"als (een )?(ai|taalmodel)\b|ik kan geen persoonlijke (ervaringen|gevoelens)|"
+    r"de (eerste|tweede|laatste) zin (beschrijft|is)\b|dit (dagboek)?fragment (beschrijft|gaat over))",
+    re.IGNORECASE,
+)
 _DUTCH = {"de", "het", "een", "en", "ik", "is", "dat", "niet", "van", "op", "te", "maar", "met", "ook", "voor"}
 _ENGLISH = {"the", "a", "and", "i", "is", "that", "not", "of", "on", "to", "but", "with", "also", "for"}
 
@@ -69,6 +77,13 @@ def _words(text: str) -> list[str]:
     return _WORD.findall(text.lower())
 
 
+def meta_reason(text: str) -> str | None:
+    """'meta_text' when the text is commentary by the generator rather than a text to rewrite."""
+    if _META_START.match(text) or _META_ANYWHERE.search(text):
+        return "meta_text"
+    return None
+
+
 def rejection_reason(text: str, filters: Mapping[str, Any]) -> str | None:
     """Why a generated text cannot be used, or None. Near-duplicates are checked separately."""
     words = _words(text)
@@ -76,7 +91,7 @@ def rejection_reason(text: str, filters: Mapping[str, Any]) -> str | None:
         return "length"
     if text[-1] not in ".!?…":
         return "cut_off"
-    if _META_START.match(text):
+    if meta_reason(text):
         return "meta_text"
     if _PLACEHOLDER.search(text):
         return "placeholder"

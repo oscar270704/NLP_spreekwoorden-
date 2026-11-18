@@ -54,6 +54,29 @@ uv run python run.py compare --baseline outputs/runs/<run_name>/generations-base
 
 Outputs go under `outputs_dir`, in `runs/<run_name>/`: `checkpoints/`, `adapter/`, `run_meta.yaml` (one entry per training session, with its device), `log_history.json` and `generations-<adapter>/`.
 
+### Run v8: reward and retrieval changes
+
+Run v7 scored dev rewrites in the opposite order from the ratings (Spearman −0.29 with the ratings in
+`data/interim/reward_check/`). v8 changes, all switched on through `configs/train.v8.patch.yaml` and
+`scripts/make_v8_config.py`, so `configs/train.yaml` and older runs stay as they were:
+
+- `fit.method: nli` and a `faithfulness` term (per-sentence NLI) instead of whole-text embeddings alone;
+- `integration.mode: placement`: a proverb no longer has to replace source words, which taught v7 to delete sentences;
+- overlapping matches count once, `lexicon_filter` leaves out one-word forms and listed ids, and `form` penalises repeats, loops, "a/b" forms and cut-off text;
+- retrieval reranks candidates by NLI fit, caps how often one proverb is a candidate, and the prompt shows one readable form;
+- `train_data` drops generator commentary and texts without a fitting candidate from the train split;
+- `run.py reward-check` (reward against ratings, as a gate before training) and `run.py audit-lexicon`.
+
+`STAPPENPLAN.md` lists what to check, in order; `scripts/run_all.sh <stage>` runs each stage.
+
+```bash
+uv run python scripts/make_v8_config.py            # -> configs/train.v8.yaml
+uv run python run.py reward-check --config configs/train.v8.yaml \
+  --generations data/interim/reward_check/dev_v7_generations.jsonl \
+  --ratings data/interim/reward_check/dev_v7_claude_ratings.csv --min-spearman 0.5
+uv run python run.py audit-lexicon --config configs/train.v8.yaml
+```
+
 ### Lexicon
 
 ```bash

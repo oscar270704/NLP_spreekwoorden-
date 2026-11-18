@@ -1,0 +1,104 @@
+# Changes for run v8, applied on top of configs/train.yaml by:
+#   uv run python scripts/make_v8_config.py            -> configs/train.v8.yaml
+# Sections below replace the section of the same name; `retrieval` and `grpo` are merged key by key,
+# so model, embedder, prompt, lora, generation and smoke keep the values of configs/train.yaml.
+# Why each value changed is in STAPPENPLAN.md. Every threshold here is a starting point, to be checked
+# with `run.py reward-check` on dev before training.
+
+run_name_suffix: "-v8"
+
+reward:
+  # total = meaning * faithfulness * coverage * (base + proverbs * integration * max(gain, 0))
+  #         + proverbs * min(gain, 0) + length * length_penalty + form * form_penalty
+  weights:
+    base: 0.0        # as in v7: run v1 converged to copying with 0.5
+    proverbs: 1.0
+    length: 0.5
+    form: 0.5
+  proverb:
+    candidate_credit: 1.0
+    other_credit: 0.25
+    decay: 0.5              # v7: 1.0 made the second proverb worth as much as the first
+    max_per_sentence: 0.34  # v7: 1.0, so every text of 2+ sentences allowed 2 proverbs
+    max_per_text: 2
+    excess_penalty: 1.0     # v7: 0.5
+    repeat_penalty: 1.0     # v7: 0.5
+    dump_penalty: 0.5       # v7: 0.0, so lists and "'X' - zin" headers cost nothing
+  meaning:
+    low: 0.6
+    high: 0.9
+  fit:
+    method: nli             # v7: embedding similarity, Spearman 0.09 with judged fit
+    low: 0.2
+    high: 0.7
+  faithfulness:             # new: per-sentence NLI, catches dropped and invented sentences
+    recall:
+      low: 0.5
+      high: 0.9
+    precision:
+      low: 0.3
+      high: 0.8
+    min_words: 3
+  integration:
+    mode: placement         # v7: removed_words, which paid for deleting source sentences
+    glued_credit: 0.5
+    unchanged_overlap: 0.8
+  coverage:
+    max_removed_words_per_proverb: 5   # v7: 8
+    low: 0.8                            # v7: 0.7
+    high: 0.95
+  length:
+    min_ratio: 0.8          # v7: 0.6
+    max_ratio: 1.4          # v7: 1.8; only 2 of 100 dev texts were penalised
+  form:                     # new
+    duplicate: 0.5
+    repetition: 0.5
+    slash: 0.25
+    unfinished: 0.5
+    min_repeats: 3
+
+nli:
+  backend: transformer
+  model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+  revision: null            # PIN to a commit hash before a real run (guards refuses null)
+  batch_size: 32
+  max_length: 512
+  device: auto
+
+lexicon_filter:
+  min_form_words: 2         # drops one-word forms such as "Honger"
+  exclude_ids: []           # fill after reviewing outputs/diagnostics/lexicon_audit.csv
+
+train_data:
+  drop_meta: true                 # "Ik ben een AI ..." texts
+  drop_without_candidates: true   # no proverb fits: nothing to learn from that text
+
+retrieval:                  # merged into the existing section
+  rerank:
+    pool: 20
+    min_fit: 0.5
+  max_candidate_share: 0.05 # one proverb is a candidate for at most 5% of the texts
+
+grpo:                       # merged into the existing section
+  max_completion_length: 384      # v7: 256 cut dev-00075 off mid-word
+  mask_truncated_completions: true
+
+# Applied only with --with-prompt. Placeholders are filled by spreekwoord.prompts.build_messages.
+prompt_suggestion:
+  system: >-
+    Je herschrijft Nederlandse teksten. Je voegt alleen een spreekwoord of gezegde toe als het
+    qua betekenis echt past bij wat er in de tekst gebeurt, en je behoudt alle informatie.
+  user: |-
+    Herschrijf de tekst hieronder met hoogstens één of twee spreekwoorden uit de lijst, en alleen als ze
+    echt passen. Regels:
+    - Laat alle informatie uit de tekst staan; verzin niets nieuws.
+    - Verwerk een spreekwoord in een bestaande zin of als een korte, natuurlijke zin erbij, niet als
+      los citaat tussen aanhalingstekens.
+    - Past geen enkel spreekwoord, geef dan de tekst ongewijzigd terug.
+    - Geef alleen de herschreven tekst, zonder uitleg.
+
+    Spreekwoorden:
+    {candidates}
+
+    Tekst:
+    {text}

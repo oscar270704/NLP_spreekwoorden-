@@ -102,6 +102,29 @@ def cmd_seeds_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_reward_check(args: argparse.Namespace) -> int:
+    from spreekwoord.diagnostics import reward_check
+
+    config = _load_config(args)
+    if "test" in Path(args.generations).name and not args.final:
+        raise SystemExit("reward-check is for tuning, so on dev only; this looks like a test file")
+    path, report = reward_check(args.generations, args.ratings, config, out=args.out)
+    print(path)
+    spearman = report["spearman_total"]
+    print(f"Spearman total vs totaal: {spearman:.3f} (n={report['n']}), pairwise agreement {report['pairwise_agreement_total']:.3f}")
+    if args.min_spearman is not None and not (spearman is not None and spearman >= args.min_spearman):
+        print(f"BELOW the gate of {args.min_spearman}: do not train with this reward.", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_audit_lexicon(args: argparse.Namespace) -> int:
+    from spreekwoord.diagnostics import audit_lexicon
+
+    print(audit_lexicon(_load_config(args), scores=args.scores, out=args.out))
+    return 0
+
+
 def cmd_retrieve(args: argparse.Namespace) -> int:
     from spreekwoord.retrieval import retrieve_split
 
@@ -220,6 +243,19 @@ def build_parser() -> argparse.ArgumentParser:
     validate = add("validate-metric", cmd_validate_metric, "Compare the reward with the filled rating sheets.")
     validate.add_argument("--sheets", required=True, help="the folder made by rating-sheet")
     validate.add_argument("--ratings", nargs="+", required=True, help="rater=path to a filled sheet, for each rater")
+
+    check = add(
+        "reward-check", cmd_reward_check, "Score dev generations with the current reward and compare with ratings."
+    )
+    check.add_argument("--generations", required=True, help="generations .jsonl (dev)")
+    check.add_argument("--ratings", required=True, help="CSV with text_id and score columns")
+    check.add_argument("--min-spearman", type=float, default=None, help="exit 1 below this Spearman (total)")
+    check.add_argument("--out", default=None)
+    check.add_argument("--final", action="store_true", help=argparse.SUPPRESS)
+
+    audit = add("audit-lexicon", cmd_audit_lexicon, "List lexicon entries to review; changes nothing.")
+    audit.add_argument("--scores", nargs="*", default=[], help=".scores.jsonl files, to count how often each is used")
+    audit.add_argument("--out", default=None)
 
     seeds = add("seeds-summary", cmd_seeds_summary, "Summarise model-minus-baseline differences over training seeds.")
     seeds.add_argument("--comparisons", nargs="+", required=True, help="one .comparison.json per training seed")

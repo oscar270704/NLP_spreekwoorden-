@@ -177,3 +177,34 @@ def test_retrieve_writes_candidates(workspace):
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 3 and rows[0]["candidate_ids"][0] == "p1"
     assert (path.parent / (path.name + ".meta.yaml")).exists()
+
+
+def test_v8_config_trains_generates_and_evaluates(workspace):
+    """The v8 patch (NLI fit and faithfulness, rerank, cap, train-data filters) through the whole
+    pipeline, with the stand-in NLI so no model is downloaded."""
+    import importlib.util
+
+    from spreekwoord.evaluation import evaluate
+    from spreekwoord.generation import generate
+    from spreekwoord.paths import REPO_ROOT
+    from spreekwoord.training import train
+
+    spec = importlib.util.spec_from_file_location("make_v8_config", REPO_ROOT / "scripts" / "make_v8_config.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    patch = yaml.safe_load((REPO_ROOT / "configs" / "train.v8.patch.yaml").read_text(encoding="utf-8"))
+    config = module.apply_patch(workspace, patch, with_prompt=True)
+    config["nli"] = {"backend": "overlap"}
+    config["grpo"].update({"max_completion_length": 8, "mask_truncated_completions": False})
+    # 4 train texts and a 5% cap leave p1 as a candidate for one text; the other three are dropped.
+
+    run_dir = train(config)
+    meta = yaml.safe_load((run_dir / "run_meta.yaml").read_text(encoding="utf-8"))
+    assert meta["sessions"][0]["train_data"] == {
+        "rows": 4, "dropped_meta": 0, "dropped_without_candidates": 3, "kept": 1
+    }
+    generations = generate(config, "dev", adapter=run_dir / "adapter")
+    rows = [json.loads(line) for line in generations.read_text(encoding="utf-8").splitlines()]
+    assert all(r["candidate_ids"] == ["p1"] for r in rows)  # p2 and p3 fall below min_fit
+    report = json.loads(evaluate(generations, config).read_text(encoding="utf-8"))
+    assert {"faithfulness", "form"} <= set(report["mean"])

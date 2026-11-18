@@ -8,6 +8,7 @@ import pytest
 
 from spreekwoord import matching
 from spreekwoord.reward import (
+    COMPONENTS,
     IntegrationSettings,
     LengthSettings,
     ProverbSettings,
@@ -310,7 +311,7 @@ def total(*completions, source=SOURCE, candidates=("p1", "p2")):
         log_metric=logged.__setitem__,
     )
     assert all(isinstance(r, float) and math.isfinite(r) for r in rewards)
-    assert set(logged) == {f"reward_parts/{k}" for k in ("proverbs", "meaning", "fit", "integration", "coverage", "length", "dumped")}
+    assert set(logged) == {f"reward_parts/{k}" for k in COMPONENTS}
     return rewards
 
 

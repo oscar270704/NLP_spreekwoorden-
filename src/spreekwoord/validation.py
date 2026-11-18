@@ -111,7 +111,11 @@ def make_sheets(
                     "text_id": row["text_id"],
                     "source_text": row["source_text"],
                     "completion": row["completion"],
-                    "reward": {k: score[k] for k in ("total", "meaning", "fit", "integration", "coverage", "proverbs") if k in score},
+                    "reward": {
+                        k: score[k]
+                        for k in ("total", "meaning", "faithfulness", "fit", "integration", "coverage", "proverbs", "form")
+                        if k in score
+                    },
                     "new_proverbs": len(score["detail"]["new_ids"]),
                 }
             )
@@ -224,7 +228,11 @@ def analyse(sheet_dir: str | Path, ratings: dict[str, str | Path], *, resamples:
         return mean(values) if values else None
 
     correlations = {}
-    for scale, component in PAIRS.items():
+    pairs_to_check = dict(PAIRS)
+    if any("faithfulness" in item["reward"] for item in items.values()):
+        pairs_to_check["betekenis (faithfulness)"] = "faithfulness"
+    for scale, component in pairs_to_check.items():
+        scale = scale.split(" ")[0]
         pairs = [
             (items[i]["reward"][component], human(i, scale))
             for i in items
