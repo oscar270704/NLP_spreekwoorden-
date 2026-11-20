@@ -35,7 +35,7 @@ if "sm_120" not in torch.cuda.get_arch_list():
 EOF
 uv run python -c "from spreekwoord.device import detect_device; print(detect_device().as_dict())"
 
-step "2. Nieuw lexicon bouwen uit data/interim/spreekwoorden_gezegden.jsonl"
+step "2. Lexicon bouwen volgens configs/lexicon.yaml"
 uv run python run.py build-lexicon
 uv run python - <<'EOF'
 import json, collections

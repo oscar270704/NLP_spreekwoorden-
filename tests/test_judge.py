@@ -106,7 +106,7 @@ def test_patch_uses_the_table_and_pins_both_models(tmp_path, monkeypatch):
     import re
 
     # Start from unpinned revisions, whatever the repo's patch file holds by now.
-    raw = re.sub(rb"(?m)^(  revision: )\S+", rb"\1null", (REPO / "configs" / "train.v8.patch.yaml").read_bytes())
+    raw = re.sub(rb"(?m)^(\s+revision: )\S+", rb"\1null", (REPO / "configs" / "train.v8.patch.yaml").read_bytes())
     copy.write_bytes(raw)
     pinned = module.pin_revisions(copy)
     pinned_yaml = yaml.safe_load(copy.read_text(encoding="utf-8"))
