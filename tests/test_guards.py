@@ -40,6 +40,9 @@ def test_stub_matcher_is_refused(monkeypatch):
         ({"model": {"revision": None}}, "model.revision"),
         ({"embedder": {"backend": "transformer", "revision": None}}, "embedder.revision"),
         ({"embedder": {"backend": "hashing"}}, "hashing"),
+        ({"retrieval": {"embedder": {"backend": "transformer", "revision": None}}}, "retrieval.embedder.revision"),
+        ({"fit_judge": {"model": "judge", "revision": None}}, "fit_judge.revision"),
+        ({"nli": {"backend": "transformer", "revision": None}}, "nli.revision"),
     ],
 )
 def test_unsuitable_config_is_refused(clean, change, expected):

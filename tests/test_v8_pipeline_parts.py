@@ -190,3 +190,32 @@ def test_add_proverb_names_to_an_old_scores_file(use_lexicon, tmp_path):
     assert row["proverbs_used"] == [
         {"proverb_id": "p2", "form": "zwiep na vrol", "paraphrase": LEXICON[1]["paraphrase"], "matched_text": "zwiep na vrol", "fit": 0.7}
     ]
+
+
+def test_retrieval_adds_search_prefixes_and_can_use_its_own_embedder(use_lexicon):
+    from spreekwoord.retrieval import build_retriever
+
+    class Recorder:
+        def __init__(self):
+            self.seen = []
+
+        def encode(self, texts):
+            import numpy as np
+
+            self.seen.extend(texts)
+            return np.ones((len(texts), 2)) / np.sqrt(2)
+
+    recorder = Recorder()
+    settings = {"method": "embedding", "fields": ["paraphrase"], "top_k": 1,
+                "query_prefix": "query: ", "passage_prefix": "passage: "}
+    retriever = ProverbRetriever(LEXICON, settings, embedder=recorder)
+    retriever.retrieve("Een tekst.")
+    assert recorder.seen[0] == "passage: " + LEXICON[0]["paraphrase"]
+    assert recorder.seen[-1] == "query: Een tekst."
+
+    use_lexicon(LEXICON)
+    config = {"embedder": {"backend": "hashing"}, "retrieval": {**settings, "embedder": {"backend": "hashing"}}}
+    assert build_retriever(config).query_prefix == "query: "
+    with pytest.raises(ValueError):
+        build_retriever({**config, "retrieval": {**settings, "embedder": {"backend": "nope"}}})
+

@@ -18,6 +18,12 @@ def real_run_problems(config: dict[str, Any]) -> list[str]:
     for name, path in load_paths().items():
         if path.is_relative_to(fixtures):
             problems.append(f"{name} points into tests/fixtures: {path}")
+    search = (config.get("retrieval") or {}).get("embedder")
+    if search:
+        if search.get("backend") != "transformer":
+            problems.append("retrieval.embedder.backend must be 'transformer'")
+        elif not search.get("revision"):
+            problems.append("retrieval.embedder.revision must be pinned to a Hugging Face commit hash")
     embedder = config["embedder"]
     if embedder.get("backend") != "transformer":
         problems.append("embedder.backend must be 'transformer'; 'hashing' does not measure meaning")

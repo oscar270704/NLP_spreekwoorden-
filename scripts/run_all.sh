@@ -42,7 +42,7 @@ stage_setup() {
 
 stage_config() {
   $PY scripts/make_v8_config.py --pin-revisions ${WITH_PROMPT:+--with-prompt}
-  if [ "$(value 'all((config.get(s) or {"revision": 1}).get("revision") for s in ("nli", "fit_judge"))')" != "True" ]; then
+  if [ "$(value 'all((x or {"revision": 1}).get("revision") for x in (config.get("nli"), config.get("fit_judge"), config["retrieval"].get("embedder")))')" != "True" ]; then
     echo "A revision in configs/train.v8.patch.yaml is not pinned; see the NOTE above." >&2
     exit 1
   fi

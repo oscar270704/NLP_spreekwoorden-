@@ -54,6 +54,10 @@ class ProverbRetriever:
             raise ValueError(f"retrieval.method must be 'tfidf' or 'embedding', got {self.method!r}")
         self.top_k = int(settings["top_k"])
         self.min_score = settings.get("min_score")
+        # Search models such as multilingual-e5 expect "query: " before the text and "passage: " before
+        # what is searched; other embedders get no prefix.
+        self.query_prefix = str(settings.get("query_prefix") or "")
+        self.passage_prefix = str(settings.get("passage_prefix") or "")
         self.entries = list(lexicon)
         self.ids = [e["proverb_id"] for e in self.entries]
         self._by_id = dict(zip(self.ids, self.entries, strict=True))
@@ -62,7 +66,7 @@ class ProverbRetriever:
             if embedder is None:
                 raise ValueError("retrieval.method 'embedding' needs an embedder")
             self.embedder = embedder
-            self.matrix = embedder.encode(documents)
+            self.matrix = embedder.encode([self.passage_prefix + d for d in documents])
             return
         from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -84,7 +88,7 @@ class ProverbRetriever:
 
     def scores(self, text: str):
         if self.method == "embedding":
-            return self.matrix @ self.embedder.encode([text])[0]
+            return self.matrix @ self.embedder.encode([self.query_prefix + text])[0]
         return (self.matrix @ self.vectorizer.transform([text]).T).toarray().ravel()
 
     def ranked(self, text: str, exclude: Collection[str] = ()) -> list[str]:
@@ -134,7 +138,10 @@ def build_retriever(config: Mapping[str, Any]) -> ProverbRetriever:
     from spreekwoord.semantic import build_embedder, build_nli
 
     settings = config["retrieval"]
-    embedder = build_embedder(config["embedder"]) if settings.get("method") == "embedding" else None
+    # retrieval.embedder: a search model for the first stage only; the reward keeps config["embedder"].
+    embedder = (
+        build_embedder(settings.get("embedder") or config["embedder"]) if settings.get("method") == "embedding" else None
+    )
     rerank = settings.get("rerank") or {}
     nli = build_nli(config.get("nli")) if rerank and rerank.get("method", "nli") == "nli" else None
     fit_table = None

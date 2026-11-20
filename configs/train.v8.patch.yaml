@@ -83,9 +83,20 @@ train_data:
   drop_without_candidates: true   # no proverb fits: nothing to learn from that text
 
 retrieval:                  # merged into the existing section
+  embedder:                 # search model for the first stage; the reward keeps `embedder`
+    backend: transformer
+    model: intfloat/multilingual-e5-large
+    revision: null          # PIN to a commit hash before a real run (--pin-revisions)
+    max_length: 512
+    batch_size: 32
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  fields: [paraphrase]
+  min_score: null           # 0.2 cut targets out of the pool
+  # dev targets in the first-stage top 20 / 50 / 100: MiniLM 30 / 40 / 54%, e5-large 52 / 64 / 71%
   rerank:
     method: table           # the judged fit; `nli` was the first v8 version
-    pool: 20
+    pool: 50
     min_fit: 0.5            # judge score 3 of 5
   max_candidate_share: 0.05 # one proverb is a candidate for at most 5% of the texts
 

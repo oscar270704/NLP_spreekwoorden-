@@ -112,6 +112,7 @@ def test_patch_uses_the_table_and_pins_both_models(tmp_path, monkeypatch):
     pinned_yaml = yaml.safe_load(copy.read_text(encoding="utf-8"))
     assert pinned_yaml["nli"]["revision"] == f"sha-of-{patch['nli']['model']}"
     assert pinned_yaml["fit_judge"]["revision"] == f"sha-of-{patch['fit_judge']['model']}"
-    assert len(pinned) == 2
+    assert pinned_yaml["retrieval"]["embedder"]["revision"] == f"sha-of-{patch['retrieval']['embedder']['model']}"
+    assert len(pinned) == 3
     assert (b"\r\n" in copy.read_bytes()) == (b"\r\n" in raw)  # line endings kept
     assert module.pin_revisions(copy) == []  # pinned revisions are never changed
