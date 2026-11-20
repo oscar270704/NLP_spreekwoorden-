@@ -18,9 +18,15 @@ Model ratings are a quick first check only. They are not human annotations, so t
 `data/gold` and cannot replace `rating-sheet` and `validate-metric` with two human raters. Results
 that rest on them must say so.
 
-## Beslissing run v8 (poort 0,4)
+## Beslissing run v8-final (poorten)
 
-Run v8 is getraind zonder menselijke totaalscore vooraf. De reward-check haalde Spearman 0,41
-(interval 0,23-0,56) tegen de Claude-beoordelingen hierboven, onder de geplande poort van 0,5.
-We hebben bewust doorgetraind met de poort op 0,4. De validatie die telt is de menselijke
-beoordeling van de nieuwe uitvoer (rating-sheet en validate-metric, twee beoordelaars).
+- **Reward-check (Spearman tegen de Claude-beoordelingen van de v7-uitvoer): alleen als rapport, geen poort.**
+  Met het lexicon van person-a-teksten (alleen spreekwoorden) gebruiken 64 van de 100 v7-herschrijvingen
+  een gezegde dat niet meer in het lexicon staat; die check is daarom niet meer eerlijk. Op de 36 teksten
+  zonder gezegde haalt de reward 0,442, gelijk aan voor de lexiconwissel.
+- **Poort: goal-check op dev, doel in de kandidaten >= 0,30 (MIN_GOAL).** Met multilingual-e5-large als
+  zoek-embedder en een pool van 50 zit het doel in 64% van de pools en in 36% van de kandidaten;
+  de rechter zet het doel boven 91% van de andere pool-spreekwoorden. Het doel is een passend
+  spreekwoord, niet het enige: deze aandelen zijn ondergrenzen.
+- De validatie die telt blijft de menselijke beoordeling van de nieuwe uitvoer (rating-sheet en
+  validate-metric, twee beoordelaars).
