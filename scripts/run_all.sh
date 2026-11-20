@@ -35,6 +35,11 @@ require_clean_git() {
   fi
 }
 
+commit_table() {  # judge-fit adds rows to a tracked file; real runs need a clean tree
+  git add data/interim/fit_table/
+  git diff --cached --quiet || git commit -q -m "Fit-tabel: oordelen voor $1"
+}
+
 stage_setup() {
   uv sync --frozen
   uv run pytest -q
@@ -51,6 +56,7 @@ stage_config() {
 stage_judge() {
   # Fit of every (text, candidate) pair, judged once by fit_judge; resumes where it stopped.
   $PY run.py judge-fit --config "$CONFIG" --generations "$CHECK_DIR/dev_v7_generations.jsonl"
+  commit_table "$CHECK_DIR/dev_v7_generations.jsonl"
   $PY run.py judge-fit --config "$CONFIG" --split dev
   $PY run.py judge-fit --config "$CONFIG" --split train
 }
@@ -99,12 +105,14 @@ stage_eval() {
   require_clean_git
   for seed in $SEEDS; do
     $PY run.py generate --config "$CONFIG" --seed "$seed" --split dev
-    $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/dev.jsonl"
+    $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "
+    commit_table "$(run_dir "$seed")/generations-adapter/dev.jsonl"
     $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/dev.jsonl"
   done
   first="$(echo $SEEDS | cut -d' ' -f1)"
   $PY run.py generate --config "$CONFIG" --seed "$first" --split dev --adapter none
-  $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/dev.jsonl"
+  $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "
+  commit_table "$(run_dir "$first")/generations-base/dev.jsonl"
   $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/dev.jsonl"
   for seed in $SEEDS; do
     $PY run.py compare --config "$CONFIG" \
@@ -133,12 +141,14 @@ stage_final() {
   first="$(echo $SEEDS | cut -d' ' -f1)"
   $PY run.py judge-fit --config "$CONFIG" --split test --final
   $PY run.py generate --config "$CONFIG" --seed "$first" --split test --final --adapter none
-  $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/test.jsonl"
+  $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "
+  commit_table "$(run_dir "$first")/generations-base/test.jsonl"
   $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$first")/generations-base/test.jsonl"
   comparisons=()
   for seed in $SEEDS; do
     $PY run.py generate --config "$CONFIG" --seed "$seed" --split test --final
-    $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/test.jsonl"
+    $PY run.py judge-fit --config "$CONFIG" --generations "$(run_dir "
+    commit_table "$(run_dir "$seed")/generations-adapter/test.jsonl"
     $PY run.py evaluate --config "$CONFIG" --generations "$(run_dir "$seed")/generations-adapter/test.jsonl"
     $PY run.py compare --config "$CONFIG" \
       --baseline "$(run_dir "$first")/generations-base/test.scores.jsonl" \
