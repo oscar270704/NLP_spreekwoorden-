@@ -1,5 +1,5 @@
 step: judge-fit
-created: '2026-11-20T12:52:20+00:00'
+created: '2026-11-20T14:17:23+00:00'
 seed: 13
 config:
   seed: 13
@@ -17,16 +17,24 @@ config:
   retrieval:
     method: embedding
     top_k: 3
-    min_score: 0.2
+    min_score: null
     analyzer: char_wb
     ngram_range:
     - 3
     - 5
     fields:
     - paraphrase
+    embedder:
+      backend: transformer
+      model: intfloat/multilingual-e5-large
+      revision: 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3
+      max_length: 512
+      batch_size: 32
+    query_prefix: 'query: '
+    passage_prefix: 'passage: '
     rerank:
       method: table
-      pool: 20
+      pool: 50
       min_fit: 0.5
     max_candidate_share: 0.05
   prompt:
@@ -175,7 +183,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: b31d09fe1ca67bc643c1c40777ac73019bdae13d
+  commit: 9c8683faa2a78ca638c779fb1578b6b2b9b19627
   dirty: true
   branch: final-v7
   error: null
@@ -224,6 +232,6 @@ prompt_version: fit-v1
 last_input:
   split: train
   generations: null
-  asked: 19981
-  new: 19981
-  already: 0
+  asked: 50000
+  new: 42116
+  already: 7884
