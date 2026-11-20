@@ -1,5 +1,5 @@
 step: judge-fit
-created: '2026-11-20T14:17:23+00:00'
+created: '2026-11-20T14:25:37+00:00'
 seed: 13
 config:
   seed: 13
@@ -183,7 +183,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: 9c8683faa2a78ca638c779fb1578b6b2b9b19627
+  commit: 9f71df9accfc02e833a417fa780f9c5b9f60c928
   dirty: true
   branch: final-v7
   error: null
@@ -233,5 +233,5 @@ last_input:
   split: train
   generations: null
   asked: 50000
-  new: 42116
-  already: 7884
+  new: 0
+  already: 50000
