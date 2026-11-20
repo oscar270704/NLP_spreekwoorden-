@@ -233,3 +233,124 @@ def audit_lexicon(
                 [item["proverb_id"], item["canonical_form"], item["paraphrase"], item["times_used"], " | ".join(item["reasons"]), ""]
             )
     return out
+
+
+def goal_path(split: str) -> Path:
+    """<split>_doelen.jsonl next to the split file: text_id -> the proverb the text was written for."""
+    from spreekwoord.data import split_path
+
+    path = split_path(split)
+    return path.with_name(f"{split}_doelen.jsonl")
+
+
+def read_goals(split: str) -> dict[str, str]:
+    path = goal_path(split)
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing: this split has no target proverbs")
+    goals = {}
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        if line.strip():
+            row = json.loads(line)
+            if row["text_id"] in goals:
+                raise ValueError(f"{path}:{number}: duplicate text_id {row['text_id']!r}")
+            goals[row["text_id"]] = row["proverb_id"]
+    return goals
+
+
+def goal_check(config: dict[str, Any], split: str = "dev", *, out: str | Path | None = None) -> tuple[Path, dict[str, Any]]:
+    """How well retrieval and the fit judge find each text's target proverb (<split>_doelen.jsonl).
+
+    The target is one fitting answer, not the only one (configs/texts_claude.yaml), so every share
+    here is a lower bound. Reported, for the first-stage pool, the reranked list and the final
+    candidates: whether the target is in it and at which rank; and for the judge: the target's fit
+    and the share of other pool proverbs it scores above (0.5 = no better than chance).
+    """
+    from spreekwoord import matching
+    from spreekwoord.data import read_split
+    from spreekwoord.examples import select_candidates
+    from spreekwoord.judge import FitTable, table_path
+    from spreekwoord.lexicon_filter import describe
+    from spreekwoord.paths import load_paths
+    from spreekwoord.retrieval import build_retriever
+    from spreekwoord.runmeta import run_metadata, write_meta
+
+    rows = read_split(split)
+    goals = read_goals(split)
+    missing_goal = [r["text_id"] for r in rows if r["text_id"] not in goals]
+    if missing_goal:
+        raise ValueError(f"{len(missing_goal)} {split} texts have no target, e.g. {missing_goal[:3]}")
+    rerank = dict(config["retrieval"].get("rerank") or {})
+    pool_size = int(rerank.get("pool", 20))
+    first_settings = {k: v for k, v in config["retrieval"].items() if k != "rerank"}
+    first = build_retriever({**config, "retrieval": first_settings})
+    final = build_retriever(config)
+    table = FitTable.load(table_path(config)) if (config.get("fit_judge")) else None
+    share = config["retrieval"].get("max_candidate_share") if split == "train" else None
+    selected = {r["text_id"]: c for r, (_, c) in zip(rows, select_candidates(rows, final, share), strict=True)}
+
+    per_text, unknown_goal, unjudged = [], 0, 0
+    for row in rows:
+        goal = goals[row["text_id"]]
+        if goal not in final._by_id:
+            unknown_goal += 1  # not in the lexicon of this run, or left out by lexicon_filter
+        in_source = {m["proverb_id"] for m in matching.find_proverbs(row["text"])}
+        pool = first.ranked(row["text"], exclude=in_source)[:pool_size]
+        reranked = final.ranked(row["text"], exclude=in_source) if rerank else pool
+        candidates = selected[row["text_id"]]
+        item = {
+            "text_id": row["text_id"],
+            "goal": describe(goal, final._by_id),
+            "goal_in_pool": goal in pool,
+            "goal_pool_rank": pool.index(goal) + 1 if goal in pool else None,
+            "goal_in_candidates": goal in candidates,
+            "goal_first_stage_top_k": goal in pool[: final.top_k],
+            "goal_reranked_rank": reranked.index(goal) + 1 if goal in reranked else None,
+            "candidates": [describe(p, final._by_id) for p in candidates],
+        }
+        if table is not None and goal in pool:
+            fits = {p: table.get(row["text"], p) for p in pool}
+            unjudged += sum(v is None for v in fits.values())
+            goal_fit = fits[goal]
+            others = [v for p, v in fits.items() if p != goal and v is not None]
+            if goal_fit is not None:
+                item["goal_fit"] = goal_fit
+                item["goal_beats_others"] = (
+                    (sum(goal_fit > v for v in others) + 0.5 * sum(goal_fit == v for v in others)) / len(others)
+                    if others else None
+                )
+                item["goal_fit_rank"] = 1 + sum(v > goal_fit for v in others)
+        per_text.append(item)
+
+    def share_of(key):
+        return mean(bool(t[key]) for t in per_text)
+
+    in_pool = [t for t in per_text if t["goal_in_pool"]]
+    judged = [t for t in in_pool if "goal_fit" in t]
+    min_fit = float(rerank.get("min_fit", 0.0))
+    report = {
+        "split": split,
+        "texts": len(per_text),
+        "distinct_goals": len(set(goals[t["text_id"]] for t in per_text)),
+        "goals_not_in_lexicon": unknown_goal,
+        "pool_size": pool_size,
+        "top_k": final.top_k,
+        "goal_in_pool": share_of("goal_in_pool"),
+        "goal_in_first_stage_top_k": share_of("goal_first_stage_top_k"),
+        "goal_in_candidates": share_of("goal_in_candidates"),
+        "judge": {
+            "texts_with_goal_judged": len(judged),
+            "pairs_missing_from_table": unjudged,
+            "mean_goal_fit": mean(t["goal_fit"] for t in judged) if judged else None,
+            "share_goal_fit_at_least_min_fit": mean(t["goal_fit"] >= min_fit for t in judged) if judged else None,
+            "goal_beats_other_pool_proverbs": mean(t["goal_beats_others"] for t in judged if t["goal_beats_others"] is not None)
+            if judged else None,
+            "goal_ranked_first_by_judge": mean(t["goal_fit_rank"] == 1 for t in judged) if judged else None,
+        },
+        "note": "The target is one fitting proverb, not the only one, so these shares are lower bounds.",
+    }
+    out = Path(out) if out else load_paths()["outputs_dir"] / "diagnostics" / f"goal_check_{split}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({**report, "per_text": per_text}, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_meta(out, run_metadata(config, step="goal-check", split=split))
+    return out, report
+

@@ -5,7 +5,8 @@
 #   bash scripts/run_all.sh all-dev      setup .. eval, stops before the human rating
 #
 # On Colab: export SPREEKWOORD_PATHS=configs/paths.colab.yaml first, in the same %%bash cell.
-# Settings: CONFIG (default configs/train.v8.yaml), MIN_SPEARMAN (default 0.5), SEEDS (default "13 14 15"),
+# Settings: CONFIG (default configs/train.v8.yaml), MIN_SPEARMAN (default 0.5; "none" = report only), SEEDS (default "13 14 15"),
+# MIN_GOAL (share of dev targets that must be among the candidates, e.g. 0.3; default: report only),
 # PER_SOURCE (default 24: 4 sources x 24 = 96 of the 100 dev texts, each rated once), WITH_PROMPT=1.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -62,7 +63,11 @@ stage_check() {
     --generations "$CHECK_DIR/dev_v7_generations.jsonl" \
     --ratings "$CHECK_DIR/dev_v7_claude_ratings.csv" \
     --out "$(value 'paths["outputs_dir"]')/diagnostics/reward_check_v8.json" \
-    --min-spearman "$MIN_SPEARMAN"
+    ${MIN_SPEARMAN:+$( [ "$MIN_SPEARMAN" = none ] || echo --min-spearman "$MIN_SPEARMAN" )}
+  # 2b. With target proverbs (<split>_doelen.jsonl): are they found? MIN_GOAL gates on the share in the candidates.
+  if [ -f "$(value 'str(paths["split_dev"].with_name("dev_doelen.jsonl"))')" ]; then
+    $PY run.py goal-check --config "$CONFIG" --split dev ${MIN_GOAL:+--min-candidates "$MIN_GOAL"}
+  fi
   # 3. Candidates after reranking, for inspection.
   $PY run.py retrieve --config "$CONFIG" --split dev
   $PY run.py retrieve --config "$CONFIG" --split train

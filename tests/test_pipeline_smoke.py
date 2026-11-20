@@ -225,3 +225,43 @@ def test_v8_config_trains_generates_and_evaluates(workspace):
     scores = [json.loads(line) for line in report_path.with_name("dev.scores.jsonl").read_text(encoding="utf-8").splitlines()]
     assert scores[0]["candidates"][0] == {"proverb_id": "p1", "form": "blorp de kwarg", "paraphrase": "grompel met zorg"}
     assert all(isinstance(s["proverbs_used"], list) for s in scores)
+
+
+def test_goal_check_counts_targets_in_pool_candidates_and_judge(workspace):
+    """goal-check on dev with <split>_doelen.jsonl and a fake judge that finds only p1 fitting."""
+    import importlib.util
+
+    from spreekwoord.data import read_lexicon, split_path
+    from spreekwoord.diagnostics import goal_check
+    from spreekwoord.judge import judge_pairs, pool_pairs
+    from spreekwoord.paths import REPO_ROOT
+
+    spec = importlib.util.spec_from_file_location("make_v8_config", REPO_ROOT / "scripts" / "make_v8_config.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    patch = yaml.safe_load((REPO_ROOT / "configs" / "train.v8.patch.yaml").read_text(encoding="utf-8"))
+    config = module.apply_patch(workspace, patch, with_prompt=False)
+
+    class FakeJudge:
+        def score(self, items):
+            return [{"score": 5.0 if "grompel" in m else 1.0, "probs": [], "mass": 1.0} for _, _, m in items]
+
+    lexicon = {e["proverb_id"]: e for e in read_lexicon()}
+    judge_pairs(pool_pairs(config, "dev"), lexicon, config, judge=FakeJudge(), progress=False)
+    goals = {"dev0": "p1", "dev1": "p2", "dev2": "p1"}
+    split_path("dev").with_name("dev_doelen.jsonl").write_text(
+        "".join(json.dumps({"text_id": t, "proverb_id": p}) + "\n" for t, p in goals.items()), encoding="utf-8"
+    )
+    path, report = goal_check(config, "dev")
+    assert path.exists() and report["texts"] == 3 and report["goals_not_in_lexicon"] == 0
+    assert report["goal_in_pool"] == 1.0  # three proverbs, pool of 20
+    assert report["goal_in_candidates"] == pytest.approx(2 / 3)  # p2 is judged below min_fit
+    assert report["judge"]["goal_ranked_first_by_judge"] == pytest.approx(2 / 3)
+    assert report["judge"]["pairs_missing_from_table"] == 0
+
+
+def test_goal_check_needs_the_goal_file(workspace):
+    from spreekwoord.diagnostics import read_goals
+
+    with pytest.raises(FileNotFoundError, match="doelen"):
+        read_goals("dev")

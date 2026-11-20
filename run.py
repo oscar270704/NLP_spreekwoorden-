@@ -127,6 +127,31 @@ def cmd_judge_fit(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_goal_check(args: argparse.Namespace) -> int:
+    from spreekwoord.diagnostics import goal_check
+
+    if args.split == "test" and not args.final:
+        raise SystemExit("the test targets are for the final report only; pass --final")
+    path, report = goal_check(_load_config(args), args.split, out=args.out)
+    judge = report["judge"]
+    print(path)
+    print(f"{report['texts']} {args.split}-teksten, {report['distinct_goals']} verschillende doelen"
+          f" ({report['goals_not_in_lexicon']} niet in het lexicon van deze run)")
+    print(f"doel in de pool van {report['pool_size']}:              {report['goal_in_pool']:.0%}")
+    print(f"doel in de top {report['top_k']} zonder rechter:           {report['goal_in_first_stage_top_k']:.0%}")
+    print(f"doel in de {report['top_k']} kandidaten (met rechter):     {report['goal_in_candidates']:.0%}")
+    if judge["mean_goal_fit"] is not None:
+        print(f"rechter: gemiddelde fit van het doel {judge['mean_goal_fit']:.2f};"
+              f" doel boven de andere pool-spreekwoorden {judge['goal_beats_other_pool_proverbs']:.0%}"
+              f" (50% = toeval); doel als beste beoordeeld {judge['goal_ranked_first_by_judge']:.0%}")
+    if judge["pairs_missing_from_table"]:
+        print(f"LET OP: {judge['pairs_missing_from_table']} pool-paren staan niet in de fit-tabel; draai judge-fit --split {args.split}")
+    if args.min_candidates is not None and report["goal_in_candidates"] < args.min_candidates:
+        print(f"BELOW the gate: target in candidates {report['goal_in_candidates']:.0%} < {args.min_candidates:.0%}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def cmd_audit_lexicon(args: argparse.Namespace) -> int:
     from spreekwoord.diagnostics import audit_lexicon
 
@@ -267,6 +292,12 @@ def build_parser() -> argparse.ArgumentParser:
     judge_input.add_argument("--split", choices=["train", "dev", "test"], help="the retrieval pool of every text")
     judge_input.add_argument("--generations", help="the proverbs found in a generations file")
     judge.add_argument("--final", action="store_true", help="allow the test split (final report only)")
+
+    goal = add("goal-check", cmd_goal_check, "How often retrieval and the judge find each text's target proverb.")
+    goal.add_argument("--split", choices=["train", "dev", "test"], default="dev")
+    goal.add_argument("--out", default=None)
+    goal.add_argument("--min-candidates", type=float, default=None, help="exit 1 below this share of targets in the candidates")
+    goal.add_argument("--final", action="store_true", help="allow the test split (final report only)")
 
     audit = add("audit-lexicon", cmd_audit_lexicon, "List lexicon entries to review; changes nothing.")
     audit.add_argument("--scores", nargs="*", default=[], help=".scores.jsonl files, to count how often each is used")
