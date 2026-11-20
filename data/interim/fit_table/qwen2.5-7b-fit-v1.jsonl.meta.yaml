@@ -1,9 +1,9 @@
 step: judge-fit
-created: '2026-11-20T16:08:55+00:00'
+created: '2026-11-20T18:04:53+00:00'
 seed: 13
 config:
   seed: 13
-  run_name: qwen2.5-1.5b-grpo-v8-final
+  run_name: qwen2.5-1.5b-grpo-v8.6
   model:
     name_or_path: Qwen/Qwen2.5-1.5B-Instruct
     revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
@@ -105,6 +105,9 @@ config:
       mode: placement
       glued_credit: 0.5
       unchanged_overlap: 0.8
+      appended_credit: 0.3
+      min_shared_words: 2
+      allow_replaced_sentence: true
     coverage:
       max_removed_words_per_proverb: 5
       low: 0.8
@@ -183,7 +186,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: a736d5ebdbeb0887118e5fa05a489cfd4cb58efa
+  commit: 9ac1eda0aa5c645ce944bfd1520c6c18c4d1d15f
   dirty: false
   branch: final-v7
   error: null
@@ -231,7 +234,7 @@ judge:
 prompt_version: fit-v1
 last_input:
   split: null
-  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-1.5b-grpo-v8-final/generations-base/dev.jsonl
-  asked: 306
+  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-1.5b-grpo-v8.6/generations-adapter/dev.jsonl
+  asked: 387
   new: 0
-  already: 306
+  already: 387
