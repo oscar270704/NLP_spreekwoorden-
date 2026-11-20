@@ -5,7 +5,7 @@
 # Why each value changed is in STAPPENPLAN.md. Every threshold here is a starting point, to be checked
 # with `run.py reward-check` on dev before training.
 
-run_name_suffix: "-v8"
+run_name_suffix: "-v8-final"
 
 reward:
   # total = meaning * faithfulness * coverage * (base + proverbs * integration * max(gain, 0))
