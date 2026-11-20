@@ -1,5 +1,5 @@
 step: judge-fit
-created: '2026-11-20T16:07:21+00:00'
+created: '2026-11-20T16:08:55+00:00'
 seed: 13
 config:
   seed: 13
@@ -183,7 +183,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: 7a7fb87007d9805d05466149061856c5188db602
+  commit: a736d5ebdbeb0887118e5fa05a489cfd4cb58efa
   dirty: false
   branch: final-v7
   error: null
@@ -231,7 +231,7 @@ judge:
 prompt_version: fit-v1
 last_input:
   split: null
-  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-1.5b-grpo-v8-final/generations-adapter/dev.jsonl
-  asked: 420
+  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-1.5b-grpo-v8-final/generations-base/dev.jsonl
+  asked: 306
   new: 0
-  already: 420
+  already: 306
