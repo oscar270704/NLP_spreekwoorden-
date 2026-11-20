@@ -3,7 +3,7 @@
 
 # Which of Person A's files to use: true = included.
 files:
-  data/interim/spreekwoorden_gezegden.jsonl: true            # spreekwoorden en gezegden
+  data/interim/spreekwoorden.jsonl: true                     # spreekwoorden
   data/interim/spreekwoorden_gezegden_onzeker.jsonl: false   # onzekere indeling of gegokte betekenis
 
 # Which meanings to keep, by their level in paraphrase_suggestions.jsonl: zeker, onzeker, gok.

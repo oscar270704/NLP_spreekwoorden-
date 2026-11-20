@@ -10,6 +10,8 @@ source: >-
   Op 2026-11-18 opgeschoond (dubbels, ouderwetse en anderstalige vormen weg) en
   aangevuld met de items uit het onzeker-bestand die het team nakeek: daarvan zijn type
   en paraphrase door een mens ingevuld.
+  Op 2026-11-18 alle gezegden verwijderd en hernoemd van spreekwoorden_gezegden.jsonl naar
+  spreekwoorden.jsonl: alleen items met type spreekwoord blijven over.
 licence: >-
   woorden.org heeft geen open licentie (alle rechten voorbehouden). Enkel de
   spreekwoordvormen zijn overgenomen, geen uitleg. Niet publiceren zonder

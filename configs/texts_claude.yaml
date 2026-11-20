@@ -1,0 +1,19 @@
+# Invoerteksten geschreven door Claude (claude-opus-5-5), op vraag van Person A (2026-11-18).
+# Vervangt de teksten van fietje (configs/generate_texts.yaml); de oude splits staan als back-up in outputs/.
+# Gebruikt door scripts/build_splits_claude.py.
+model: claude-opus-5-5
+seed: 20261118
+pool: data/interim/teksten_claude/pool.jsonl
+counts:
+  train: 1000
+  dev: 100
+  test: 200
+sentences: [4, 5]
+words: [30, 130]
+method: >-
+  Per tekst koos Claude een doelspreekwoord uit het lexicon (data/interim/lexicon_draft.jsonl) en schreef
+  een korte tekst in de ik-vorm van een persona, over een situatie waarop dat spreekwoord past. De tekst
+  noemt het spreekwoord niet en gebruikt letterlijke taal, zonder andere uitdrukkingen. Meestal vier
+  teksten per spreekwoord, elk met een andere persona. Een spreekwoord kan in meer dan een split
+  voorkomen (zo afgesproken); elke tekst staat in precies een split. Het doelspreekwoord is een
+  passend antwoord, niet het enige: andere spreekwoorden kunnen ook passen.
