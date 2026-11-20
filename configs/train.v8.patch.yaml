@@ -44,6 +44,10 @@ reward:
     mode: placement         # v7: removed_words, which paid for deleting source sentences
     glued_credit: 0.5
     unchanged_overlap: 0.8
+    # v8-final copied 86/100 dev texts and added the proverb as an extra sentence (integration 1.0):
+    appended_credit: 0.3    # a proverb in a sentence of its own that replaces nothing
+    min_shared_words: 2     # "worked in": the sentence keeps 2+ content words of the source
+    allow_replaced_sentence: true  # replacing the sentence closest in meaning (the moral) is no loss
   coverage:
     max_removed_words_per_proverb: 5   # v7: 8
     low: 0.8                            # v7: 0.7

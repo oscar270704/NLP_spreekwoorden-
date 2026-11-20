@@ -102,6 +102,9 @@ reward:
     mode: placement
     glued_credit: 0.5
     unchanged_overlap: 0.8
+    appended_credit: 0.3
+    min_shared_words: 2
+    allow_replaced_sentence: true
   coverage:
     max_removed_words_per_proverb: 5
     low: 0.8

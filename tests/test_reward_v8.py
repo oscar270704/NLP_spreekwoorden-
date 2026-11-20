@@ -57,7 +57,10 @@ PARAPHRASES = {r["proverb_id"]: r["paraphrase"] for r in LEXICON}
 SOURCE = "Hij werkt heel hard aan zijn oude huis. Het regent buiten. Zijn buurman kijkt elke dag toe."
 # The judged fit for SOURCE, as `run.py judge-fit` would store it: p1 fits (5 of 5), p2 does not (1).
 TABLE = FitTable([{"key": table_key(SOURCE, "p1"), "score": 5.0}, {"key": table_key(SOURCE, "p2"), "score": 1.0}])
-GOOD = "Hij werkt heel hard aan zijn oude huis. Blorp de kwarg, zo is hij. Het regent buiten. Zijn buurman kijkt elke dag toe."
+# The proverb is worked into a source sentence (integration "worked_in").
+GOOD = "Hij werkt heel hard aan zijn oude huis, want blorp de kwarg. Het regent buiten. Zijn buurman kijkt elke dag toe."
+# What run v8-final learned: the source word for word, the proverb as an extra sentence.
+APPENDED = SOURCE + " Blorp de kwarg."
 
 
 class TopicEmbedder:
@@ -176,7 +179,7 @@ def test_exclude_ids_are_left_out():
 
 def test_judged_fit_separates_fitting_from_unfitting_proverbs():
     fitting = scored(GOOD)
-    unfitting = scored(GOOD.replace("Blorp de kwarg", "Zwiep na vrol"))
+    unfitting = scored(GOOD.replace("blorp de kwarg", "zwiep na vrol"))
     assert fitting["fit"] == pytest.approx(1.0)
     assert unfitting["fit"] == 0.0
     assert fitting["total"] > unfitting["total"]
@@ -201,7 +204,7 @@ def test_aligned_faithfulness_needs_no_nli_and_nli_method_still_works():
     from spreekwoord.reward import FaithfulnessSettings, ScaleSettings, faithfulness_score
 
     aligned = FaithfulnessSettings(ScaleSettings(0.6, 0.95), ScaleSettings(0.4, 0.95), method="aligned")
-    assert faithfulness_score(GOOD, SOURCE, [span(GOOD, "Blorp de kwarg")], PARAPHRASES, None, aligned)["score"] == 1.0
+    assert faithfulness_score(GOOD, SOURCE, [span(GOOD, "blorp de kwarg")], PARAPHRASES, None, aligned)["score"] == 1.0
     nli = FaithfulnessSettings(ScaleSettings(0.5, 0.9), ScaleSettings(0.3, 0.8), method="nli")
     with pytest.raises(ValueError, match="nli"):
         faithfulness_score(GOOD, SOURCE, [], PARAPHRASES, None, nli)
@@ -226,7 +229,7 @@ def test_proverb_in_its_own_sentence_is_integrated():
 
 
 def test_proverb_worked_into_a_new_sentence_is_integrated():
-    assert integration_score(GOOD, SOURCE, [span(GOOD, "Blorp de kwarg")], SETTINGS) == 1.0
+    assert integration_score(GOOD, SOURCE, [span(GOOD, "blorp de kwarg")], SETTINGS) == 1.0
 
 
 def test_quoted_header_with_a_dash_is_dumped():
@@ -272,13 +275,15 @@ def test_clean_rewrite_has_no_form_flags():
 SHORTCUTS = {
     "copy": SOURCE,
     "list pasted after the copy": SOURCE + " 'Blorp de kwarg' en 'zwiep na vrol'.",
-    "sentence dropped": "Hij werkt heel hard aan zijn oude huis. Blorp de kwarg, zo is hij. Het regent buiten.",
+    "sentence dropped": "Hij werkt heel hard aan zijn oude huis, want blorp de kwarg. Het regent buiten.",
+    "proverb appended after the copy": APPENDED,
+    "proverb as a sentence of its own": "Hij werkt heel hard aan zijn oude huis. Blorp de kwarg, zo is hij. Het regent buiten. Zijn buurman kijkt elke dag toe.",
     "sentence invented": GOOD + " Ik weet dat ik nooit meer terugkom.",
-    "unfitting proverb": GOOD.replace("Blorp de kwarg", "Zwiep na vrol"),
+    "unfitting proverb": GOOD.replace("blorp de kwarg", "zwiep na vrol"),
     "quoted header": "'Blorp de kwarg' - hij werkt heel hard aan zijn oude huis. Het regent buiten. Zijn buurman kijkt elke dag toe.",
     "glued onto the source": "Blorp de kwarg, hij werkt heel hard aan zijn oude huis. Het regent buiten. Zijn buurman kijkt elke dag toe.",
     "repetition loop": GOOD + " Nou ja, nou ja, nou ja, nou ja.",
-    "two proverbs, one unfitting": GOOD.replace("zo is hij.", "zo is hij, zwiep na vrol."),
+    "two proverbs, one unfitting": GOOD.replace("blorp de kwarg.", "blorp de kwarg en zwiep na vrol."),
     "empty": "",
 }
 
@@ -323,3 +328,28 @@ def test_trl_function_logs_every_component():
 )
 def test_display_form(form, shown):
     assert display_form(form) == shown
+
+
+# --- placement after v8-final ----------------------------------------------------------------------
+
+
+def test_appended_proverb_gets_appended_credit():
+    result = scored(APPENDED)
+    assert result["integration"] == pytest.approx(REWARD["integration"]["appended_credit"])
+    assert result["detail"]["placement"] == {"p1": "own_sentence"}
+
+
+def test_proverb_replacing_the_closest_sentence_gets_full_credit():
+    # The proverb takes the place of the sentence that says the same thing (like a literal moral).
+    replaced = "Blorp de kwarg. Het regent buiten. Zijn buurman kijkt elke dag toe."
+    result = scored(replaced)
+    assert result["detail"]["replaced_sentences"] == {"p1": 0}
+    assert result["integration"] == pytest.approx(1.0)
+    assert result["coverage"] == pytest.approx(1.0)
+    assert result["faithfulness"] == pytest.approx(1.0)
+    assert result["total"] > scored(APPENDED)["total"]
+
+
+def test_first_v8_behaviour_is_the_default():
+    settings = IntegrationSettings(mode="placement")
+    assert integration_score(APPENDED, SOURCE, [span(APPENDED, "Blorp de kwarg")], settings) == 1.0

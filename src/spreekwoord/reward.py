@@ -100,11 +100,22 @@ class FitSettings(ScaleSettings):
 
 @dataclass(frozen=True)
 class IntegrationSettings:
+    """`placement` credits per proverb:
+    - glued with a comma or dash onto an otherwise unchanged source sentence: `glued_credit`;
+    - worked into a sentence that keeps at least `min_shared_words` content words of the source: 1;
+    - a sentence of its own: 1 if it replaces the source sentence closest to its meaning (with
+      `allow_replaced_sentence`), else `appended_credit`.
+    Run v8-final (appended_credit 1) copied 86 of 100 dev texts word for word and added the proverb
+    as an extra sentence, next to the source sentence that already said the same thing."""
+
     min_removed_words_per_proverb: int = 0
     floor: float = 0.0
     mode: str = "removed_words"
     glued_credit: float = 0.5
     unchanged_overlap: float = 0.8  # word overlap with a source sentence that counts as "unchanged"
+    appended_credit: float = 1.0  # 1.0 keeps the first v8 behaviour
+    min_shared_words: int = 0  # 0: any 3 words around the proverb count as "worked into a sentence"
+    allow_replaced_sentence: bool = False  # a replaced sentence is no loss for faithfulness and coverage
 
     def __post_init__(self) -> None:
         if self.mode not in {"removed_words", "placement"}:
@@ -329,7 +340,8 @@ def meaning_score(
 # Function words that say nothing about content, for the aligned faithfulness check.
 _FUNCTION_WORDS = frozenset(
     "aan als bij dan dat die door een het hij hun had heeft hebben haar ik je maar met mijn naar niet nog "
-    "ons ook over tot uit van voor was wat we wel werd ze zij zijn er om op te in is de en".split()
+    "ons ook over tot uit van voor was wat we wel werd ze zij zijn er om op te in is de en "
+    "want dus zoals omdat toch immers".split()  # connectors that work a proverb into a sentence
 )
 
 
@@ -337,19 +349,47 @@ def _content_words(text: str) -> set[str]:
     return {w for w in _words(text) if len(w) > 2 and w not in _FUNCTION_WORDS}
 
 
+def replaced_sentences(
+    completion: str,
+    source: str,
+    added_matches: Sequence[Mapping[str, Any]],
+    paraphrases: Mapping[str, str],
+    embedder: Any,
+) -> dict[str, int]:
+    """proverb_id -> index of the source sentence it replaced: the sentence closest in meaning to the
+    proverb (embedding of its paraphrase) when that sentence has mostly gone from the completion.
+    The texts of person-a-teksten end with a literal moral; a proverb that takes its place replaces it."""
+    sentences = _sentences(source)
+    if not sentences or not added_matches:
+        return {}
+    kept = _content_words(replace_spans(completion, [(m["span"], " ") for m in added_matches]))
+    replaced = {}
+    for pid in dict.fromkeys(m["proverb_id"] for m in added_matches):
+        best = max(range(len(sentences)), key=lambda i: cosine(embedder, paraphrases[pid], sentences[i]))
+        words = _content_words(sentences[best])
+        if words and len(words & kept) / len(words) < 0.5 and best not in replaced.values():
+            replaced[pid] = best
+    return replaced
+
+
 def aligned_faithfulness(
     completion: str,
     source: str,
     added_matches: Sequence[Mapping[str, Any]],
     settings: FaithfulnessSettings,
+    skip_sentences: Collection[int] = (),
 ) -> dict[str, float]:
-    """Recall: mean share of each source sentence's content words still in the completion.
-    Precision: 1 - mean share of new content words per completion sentence (proverbs left out), so
-    an invented sentence lowers it in proportion to how much of the text it is."""
+    """Recall: mean share of each source sentence's content words still in the completion, leaving
+    out sentences a proverb replaced. Precision: 1 - mean share of new content words per completion
+    sentence (proverbs left out), so an invented sentence lowers it in proportion to its size."""
     stripped = replace_spans(completion, [(m["span"], " ") for m in added_matches])
     kept = _content_words(stripped)
     source_words = _content_words(source)
-    recalls = [len(words & kept) / len(words) for words in map(_content_words, _sentences(source)) if words]
+    recalls = [
+        len(words & kept) / len(words)
+        for i, words in enumerate(map(_content_words, _sentences(source)))
+        if words and i not in skip_sentences
+    ]
     novelties = [
         1.0 - len(words & source_words) / len(words)
         for words in map(_content_words, _sentences(stripped))
@@ -368,13 +408,14 @@ def faithfulness_score(
     paraphrases: Mapping[str, str],
     nli: Any,
     settings: FaithfulnessSettings,
+    skip_sentences: Collection[int] = (),
 ) -> dict[str, float]:
     """`aligned`: see aligned_faithfulness. `nli`: recall is the mean P(source sentence | completion
     with paraphrases), precision the lowest P(new sentence | source)."""
     if not completion.strip():
         return {"score": 0.0, "recall": 0.0, "precision": 0.0}
     if settings.method == "aligned":
-        return aligned_faithfulness(completion, source, added_matches, settings)
+        return aligned_faithfulness(completion, source, added_matches, settings, skip_sentences)
     if nli is None:
         raise ValueError("reward.faithfulness needs an `nli` section in the config")
     expanded = replace_spans(completion, [(m["span"], paraphrases[m["proverb_id"]]) for m in added_matches])
@@ -443,19 +484,41 @@ def is_glued(match: Mapping[str, Any], completion: str, source: str, settings: I
     return best >= settings.unchanged_overlap
 
 
+def placement(match: Mapping[str, Any], completion: str, source: str, settings: IntegrationSettings) -> str:
+    """'glued', 'worked_in' or 'own_sentence' (see IntegrationSettings)."""
+    if is_glued(match, completion, source, settings):
+        return "glued"
+    start, end = match["span"]
+    s, e = next(((a, b) for a, b in _sentence_ranges(completion) if a <= start < b), (0, len(completion)))
+    rest = completion[s:start] + " " + completion[end:e]
+    if settings.min_shared_words > 0:
+        worked_in = len(_content_words(rest) & _content_words(source)) >= settings.min_shared_words
+    else:
+        worked_in = len(_words(rest)) >= 3
+    return "worked_in" if worked_in else "own_sentence"
+
+
 def integration_score(
     completion: str,
     source: str,
     added_matches: Sequence[Mapping[str, Any]],
     settings: IntegrationSettings,
+    replaced_ids: Collection[str] = (),
 ) -> float:
     if settings.mode == "removed_words":
         return _removed_words_integration(completion, source, added_matches, settings)
     if not added_matches:
         return 1.0
+    replaced = set(replaced_ids)
     per_id: dict[str, float] = {}
     for match in added_matches:
-        credit = settings.glued_credit if is_glued(match, completion, source, settings) else 1.0
+        kind = placement(match, completion, source, settings)
+        if kind == "glued":
+            credit = settings.glued_credit
+        elif kind == "own_sentence" and match["proverb_id"] not in replaced:
+            credit = settings.appended_credit
+        else:
+            credit = 1.0
         per_id[match["proverb_id"]] = min(credit, per_id.get(match["proverb_id"], 1.0))
     return float(mean(per_id.values()))
 
@@ -472,8 +535,10 @@ def coverage_score(
     source: str,
     added_matches: Sequence[Mapping[str, Any]],
     settings: CoverageSettings | None,
+    extra_allowance: int = 0,
 ) -> float:
-    """Share of source words still present, beyond the words each added proverb may replace."""
+    """Share of source words still present, beyond the words each added proverb may replace
+    (plus `extra_allowance`: the words of sentences a proverb replaced)."""
     if settings is None:
         return 1.0
     source_words = Counter(_WORD.findall(source.lower()))
@@ -482,7 +547,7 @@ def coverage_score(
         return 1.0
     remainder = replace_spans(completion, [(m["span"], " ") for m in added_matches])
     removed = sum((source_words - Counter(_WORD.findall(remainder.lower()))).values())
-    allowance = settings.max_removed_words_per_proverb * len({m["proverb_id"] for m in added_matches})
+    allowance = settings.max_removed_words_per_proverb * len({m["proverb_id"] for m in added_matches}) + extra_allowance
     kept = 1.0 - max(0, removed - allowance) / total
     return ScaleSettings(settings.low, settings.high).apply(kept)
 
@@ -614,14 +679,24 @@ def score_completion(
     )
     gain = proverbs["score"] - settings.proverb.dump_penalty * len(dumped)
     meaning = meaning_score(text, source_text, added, paraphrases, embedder, settings.meaning)
+    kept_added = [m for m in added if m["proverb_id"] not in dumped]
+    replaced = (
+        replaced_sentences(text, source_text, kept_added, paraphrases, embedder)
+        if settings.integration.allow_replaced_sentence
+        else {}
+    )
     if settings.faithfulness is not None:
-        faith = faithfulness_score(text, source_text, added, paraphrases, nli, settings.faithfulness)
+        faith = faithfulness_score(
+            text, source_text, added, paraphrases, nli, settings.faithfulness, skip_sentences=set(replaced.values())
+        )
     else:
         faith = {"score": 1.0, "recall": None, "precision": None}
-    added = [m for m in added if m["proverb_id"] not in dumped]
-    integration = integration_score(text, source_text, added, settings.integration)
+    added = kept_added
+    integration = integration_score(text, source_text, added, settings.integration, replaced_ids=replaced)
     length = length_score(text, source_text, settings.length)
-    coverage = coverage_score(text, source_text, added, settings.coverage)
+    sentences = _sentences(source_text)
+    extra = sum(len(_WORD.findall(sentences[i])) for i in replaced.values())
+    coverage = coverage_score(text, source_text, added, settings.coverage, extra_allowance=extra)
     form, flags = form_score(text, source_text, settings.form)
     total = (
         meaning
@@ -637,6 +712,10 @@ def score_completion(
         fit_by_id=fit_by_id,
         recall=faith["recall"],
         precision=faith["precision"],
+        replaced_sentences=replaced,
+        placement={m["proverb_id"]: placement(m, text, source_text, settings.integration) for m in added}
+        if settings.integration.mode == "placement"
+        else {},
         form_flags=flags,
         dumped_ids=sorted(dumped),
     )
