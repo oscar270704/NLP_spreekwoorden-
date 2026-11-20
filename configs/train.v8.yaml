@@ -14,16 +14,24 @@ embedder:
 retrieval:
   method: embedding
   top_k: 3
-  min_score: 0.2
+  min_score: null
   analyzer: char_wb
   ngram_range:
   - 3
   - 5
   fields:
   - paraphrase
+  embedder:
+    backend: transformer
+    model: intfloat/multilingual-e5-large
+    revision: 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3
+    max_length: 512
+    batch_size: 32
+  query_prefix: 'query: '
+  passage_prefix: 'passage: '
   rerank:
     method: table
-    pool: 20
+    pool: 50
     min_fit: 0.5
   max_candidate_share: 0.05
 prompt:

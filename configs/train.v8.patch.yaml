@@ -86,7 +86,7 @@ retrieval:                  # merged into the existing section
   embedder:                 # search model for the first stage; the reward keeps `embedder`
     backend: transformer
     model: intfloat/multilingual-e5-large
-    revision: null          # PIN to a commit hash before a real run (--pin-revisions)
+    revision: 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3          # PIN to a commit hash before a real run (--pin-revisions)
     max_length: 512
     batch_size: 32
   query_prefix: "query: "
