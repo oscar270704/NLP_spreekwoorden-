@@ -1,9 +1,9 @@
 step: judge-fit
-created: '2026-11-18T12:40:52+00:00'
+created: '2026-11-20T12:52:20+00:00'
 seed: 13
 config:
   seed: 13
-  run_name: qwen2.5-1.5b-grpo-v7-v8
+  run_name: qwen2.5-1.5b-grpo-v8-final
   model:
     name_or_path: Qwen/Qwen2.5-1.5B-Instruct
     revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
@@ -175,7 +175,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: 52f740dd73914c9dde4a9df44a41ae299d463a55
+  commit: b31d09fe1ca67bc643c1c40777ac73019bdae13d
   dirty: true
   branch: final-v7
   error: null
@@ -188,12 +188,13 @@ data_sources:
       toestemming van woorden.org
     meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
       wat met de hand is aangepast
-    selection: spreekwoorden en gezegden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+    selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
   input_texts:
     generator: LLM
-    model: BramVanroy/fietje-2-chat
-    licence: cc-by-nc-4.0
-    note: Synthetic texts; the model licence does not allow commercial use.
+    model: claude-opus-5-5
+    licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+    note: Synthetic texts, each written around one target proverb from the lexicon
+      (see <split>_doelen.jsonl).
 paths:
   raw_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\raw
   interim_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim
@@ -223,6 +224,6 @@ prompt_version: fit-v1
 last_input:
   split: train
   generations: null
-  asked: 20000
-  new: 20000
+  asked: 19981
+  new: 19981
   already: 0
