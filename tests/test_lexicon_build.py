@@ -96,4 +96,4 @@ def test_never_writes_to_gold(run):
 def test_repo_settings():
     config = yaml.safe_load(DEFAULT_LEXICON_CONFIG.read_text(encoding="utf-8"))
     assert config["meanings"] == ["zeker"]
-    assert config["files"]["data/interim/spreekwoorden_gezegden.jsonl"] is True
+    assert config["files"]["data/interim/spreekwoorden.jsonl"] is True

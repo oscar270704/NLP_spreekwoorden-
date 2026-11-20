@@ -1,8 +1,10 @@
 """Rule 5: configs/data_sources.yaml records the source and licence of all data."""
 from __future__ import annotations
 
+import yaml
+
+from spreekwoord.paths import REPO_ROOT
 from spreekwoord.provenance import data_source_problems, load_data_sources
-from spreekwoord.textgen import load_textgen_config
 
 
 def test_every_section_and_field_exists():
@@ -12,7 +14,9 @@ def test_every_section_and_field_exists():
 
 
 def test_recorded_text_generator_is_the_configured_model():
-    assert load_data_sources()["input_texts"]["model"] == load_textgen_config()["model"]["name_or_path"]
+    # The split texts come from configs/texts_claude.yaml (written by Claude), no longer from fietje.
+    config = yaml.safe_load((REPO_ROOT / "configs" / "texts_claude.yaml").read_text(encoding="utf-8"))
+    assert load_data_sources()["input_texts"]["model"] == config["model"]
 
 
 def test_empty_values_are_reported():

@@ -105,12 +105,12 @@ def test_make_v8_config_merges_and_keeps_other_sections():
     }
     patch = yaml.safe_load((REPO / "configs" / "train.v8.patch.yaml").read_text(encoding="utf-8"))
     merged = module.apply_patch(base, patch, with_prompt=False)
-    assert merged["run_name"] == "qwen-grpo-v8"
+    assert merged["run_name"] == "qwen-grpo" + patch["run_name_suffix"]
     assert merged["retrieval"]["method"] == "embedding" and "rerank" in merged["retrieval"]
     assert merged["grpo"]["learning_rate"] == 5e-6 and merged["grpo"]["max_completion_length"] == 384
     assert merged["prompt"] == base["prompt"]
     assert merged["reward"] == patch["reward"]
-    assert module.apply_patch(merged, patch, with_prompt=True)["run_name"] == "qwen-grpo-v8"
+    assert module.apply_patch(merged, patch, with_prompt=True)["run_name"] == "qwen-grpo" + patch["run_name_suffix"]
     prompted = module.apply_patch(base, patch, with_prompt=True)["prompt"]
     assert "{candidates}" in prompted["user"] and "{text}" in prompted["user"]
 
