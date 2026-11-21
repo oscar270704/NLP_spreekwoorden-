@@ -1,5 +1,5 @@
 step: judge-place
-created: '2026-11-21T22:05:12+00:00'
+created: '2026-11-21T22:27:50+00:00'
 seed: 13
 config:
   seed: 13
@@ -132,7 +132,7 @@ config:
     drop_meta: true
     drop_without_candidates: true
 git:
-  commit: 1fa50075f50f837e0bb3c5010a1db7c007076239
+  commit: f1dc481049e9d632feba5ef13e8f875b8623a274
   dirty: true
   branch: final-v7
   error: null
@@ -179,8 +179,8 @@ judge:
   table: qwen2.5-7b-fit-v1
 prompt_version: place-rank-v3
 last_input:
-  split: dev
+  split: train
   generations: null
-  asked: 300
-  new: 300
+  asked: 3000
+  new: 3000
   already: 0
