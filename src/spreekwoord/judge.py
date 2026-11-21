@@ -61,7 +61,9 @@ def settings_from(config: Mapping[str, Any]) -> dict[str, Any]:
     section = dict(config.get("fit_judge") or {})
     if not section:
         raise ValueError("this needs a `fit_judge` section in the config")
-    unknown = sorted(set(section) - {"model", "revision", "quantization", "batch_size", "max_length", "table", "device"})
+    unknown = sorted(
+        set(section) - {"model", "revision", "quantization", "batch_size", "max_length", "table", "place_table", "device"}
+    )
     if unknown:
         raise ValueError(f"fit_judge has unknown keys {unknown}")
     if section.get("quantization", "4bit") not in {"4bit", "8bit", "none"}:
@@ -157,13 +159,16 @@ class Judge:
         self.max_length = int(settings.get("max_length", 768))
 
     def score(self, items: Sequence[tuple[str, str, str]]) -> list[dict[str, Any]]:
+        return self.score_messages([build_messages(*item) for item in items])
+
+    def score_messages(self, conversations: Sequence[list[dict[str, str]]]) -> list[dict[str, Any]]:
         torch = self.torch
         results = []
-        for start in range(0, len(items), self.batch_size):
-            batch = items[start : start + self.batch_size]
+        for start in range(0, len(conversations), self.batch_size):
+            batch = conversations[start : start + self.batch_size]
             prompts = [
-                self.tokenizer.apply_chat_template(build_messages(*item), add_generation_prompt=True, tokenize=False)
-                for item in batch
+                self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+                for messages in batch
             ]
             # No truncation: it would cut off the end of the prompt, where the answer starts.
             encoded = self.tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False)
@@ -281,4 +286,168 @@ def run_judge_fit(config: Mapping[str, Any], *, split: str | None = None, genera
         ),
     )
     print(f"{counts['new']} nieuwe oordelen, {counts['already']} stonden er al")
+    return path
+
+
+# --- place of a proverb in the text (reward v9, mode insert) --------------------------------------
+
+PLACE_PROMPT_VERSION = "place-v1"
+PLACE_SYSTEM = (
+    "Je bent een ervaren redacteur Nederlands. Je beoordeelt waar een spreekwoord of gezegde als losse "
+    "zin het best in een tekst staat."
+)
+PLACE_USER = """Oorspronkelijke tekst:
+{source}
+
+Dezelfde tekst met het spreekwoord "{form}" (betekenis: {meaning}) als aparte zin, {where}:
+{rendered}
+
+Staat het spreekwoord hier op een goede plek? Let op:
+- sluit het aan bij de zin ervoor en de zin erna, en onderbreekt het de gedachtegang niet;
+- staat het vlak bij het deel van de tekst waar het over gaat;
+- als het een zin vervangt: gaat er geen belangrijke informatie verloren en leest de tekst vlot?
+Beoordeel alleen de plek, niet of het spreekwoord bij de tekst past.
+1 = slechte plek, 2 = matige plek, 3 = kan, 4 = goede plek, 5 = de beste plek.
+Antwoord met alleen één cijfer."""
+
+
+def place_table_path(config: Mapping[str, Any]) -> Path:
+    from spreekwoord.paths import load_paths
+
+    section = settings_from(config)
+    name = section.get("place_table") or f"{section.get('table') or 'fit_table'}-place"
+    if "/" in name or "\\" in name:
+        raise ValueError("fit_judge.place_table is a name, not a path")
+    return load_paths()["interim_dir"] / "place_table" / f"{name}.jsonl"
+
+
+def build_place_messages(source: str, form: str, meaning: str, slot: str) -> list[dict[str, str]]:
+    from spreekwoord.insertion import describe_slot, render
+
+    user = PLACE_USER.format(
+        source=source.strip(),
+        form=form,
+        meaning=meaning.strip(),
+        where=describe_slot(source, slot),
+        rendered=render(source, form, slot),
+    )
+    return [{"role": "system", "content": PLACE_SYSTEM}, {"role": "user", "content": user}]
+
+
+def _insert_settings(config: Mapping[str, Any]):
+    from spreekwoord.insertion import InsertSettings
+
+    reward = config.get("reward") or {}
+    if reward.get("mode") != "insert":
+        raise ValueError("judge-place belongs to reward.mode 'insert' (configs/train.v9.yaml)")
+    return InsertSettings.from_config(reward)
+
+
+def _read_done(path: Path) -> set[str]:
+    """Keys already judged; a line cut off by a disconnect, and anything after it, is dropped."""
+    done, complete = set(), 0
+    if path.exists():
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        for line in lines:
+            try:
+                done.add(json.loads(line)["key"])
+            except (json.JSONDecodeError, KeyError):
+                break
+            complete += 1
+        path.write_text("".join(lines[:complete]), encoding="utf-8")
+    return done
+
+
+def judge_places(
+    items: Sequence[tuple[str, str, str]],
+    lexicon: Mapping[str, Mapping[str, Any]],
+    config: Mapping[str, Any],
+    *,
+    judge: Any = None,
+    progress: bool = True,
+) -> tuple[Path, dict[str, int]]:
+    """Add (source, proverb_id, slot) items that are not in the place table yet; resumable."""
+    from spreekwoord.insertion import place_key
+    from spreekwoord.lexicon_filter import display_form
+
+    path = place_table_path(config)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    seen = _read_done(path)
+    todo = []
+    for source, pid, slot in items:
+        key = place_key(source, pid, slot)
+        if key not in seen and pid in lexicon:
+            seen.add(key)
+            todo.append((source, pid, slot))
+    if todo and judge is None:
+        judge = Judge(settings_from(config))
+    step = 64
+    with path.open("a", encoding="utf-8") as handle:
+        for start in range(0, len(todo), step):
+            chunk = todo[start : start + step]
+            conversations = [
+                build_place_messages(s, display_form(lexicon[p]["canonical_form"]), lexicon[p]["paraphrase"], slot)
+                for s, p, slot in chunk
+            ]
+            for (source, pid, slot), result in zip(chunk, judge.score_messages(conversations), strict=True):
+                row = {"key": place_key(source, pid, slot), "text_hash": text_hash(source), "proverb_id": pid,
+                       "slot": slot, **result}
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+            handle.flush()
+            if progress:
+                print(f"  {min(start + step, len(todo))}/{len(todo)} plaatsen beoordeeld", flush=True)
+    return path, {"asked": len(items), "new": len(todo), "already": len(items) - len(todo)}
+
+
+def split_place_items(config: Mapping[str, Any], split: str) -> list[tuple[str, str, str]]:
+    """Every slot for every candidate of every text, with the candidates exactly as training (train)
+    or generation (dev, test) will offer them."""
+    from spreekwoord.insertion import slots
+    from spreekwoord.training import build_dataset
+
+    settings = _insert_settings(config)
+    items = []
+    for row in build_dataset(dict(config), split):
+        for pid in row["candidate_ids"]:
+            items.extend((row["source_text"], pid, slot) for slot in slots(row["source_text"], settings.allow_replace))
+    return items
+
+
+def generation_place_items(config: Mapping[str, Any], generations: Path) -> list[tuple[str, str, str]]:
+    """Every slot for the candidates and for every proverb found in the completions of a file."""
+    from spreekwoord import matching
+    from spreekwoord.insertion import slots
+
+    settings = _insert_settings(config)
+    items = []
+    for line in Path(generations).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            pids = dict.fromkeys([*(row.get("candidate_ids") or []),
+                                  *(m["proverb_id"] for m in matching.find_proverbs(row["completion"]))])
+            for pid in pids:
+                items.extend((row["source_text"], pid, slot) for slot in slots(row["source_text"], settings.allow_replace))
+    return items
+
+
+def run_judge_place(config: Mapping[str, Any], *, split: str | None = None, generations: str | None = None) -> Path:
+    from spreekwoord.data import read_lexicon
+    from spreekwoord.runmeta import run_metadata, write_meta
+
+    if not (split or generations) or (split and generations):
+        raise ValueError("give either a split or a generations file")
+    lexicon = {e["proverb_id"]: e for e in read_lexicon()}
+    items = split_place_items(config, split) if split else generation_place_items(config, Path(generations))
+    path, counts = judge_places(items, lexicon, config)
+    write_meta(
+        path,
+        run_metadata(
+            dict(config),
+            step="judge-place",
+            judge=settings_from(config),
+            prompt_version=PLACE_PROMPT_VERSION,
+            last_input={"split": split, "generations": generations, **counts},
+        ),
+    )
+    print(f"{counts['new']} nieuwe plaatsoordelen, {counts['already']} stonden er al")
     return path

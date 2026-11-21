@@ -127,6 +127,22 @@ def cmd_judge_fit(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_judge_place(args: argparse.Namespace) -> int:
+    from spreekwoord.judge import run_judge_place
+
+    if args.split == "test" and not args.final:
+        raise SystemExit("judging the test places is for the final report only; pass --final")
+    print(run_judge_place(_load_config(args), split=args.split, generations=args.generations))
+    return 0
+
+
+def cmd_table_baseline(args: argparse.Namespace) -> int:
+    from spreekwoord.insertion import table_baseline
+
+    print(table_baseline(_load_config(args), args.split, final=args.final))
+    return 0
+
+
 def cmd_goal_check(args: argparse.Namespace) -> int:
     from spreekwoord.diagnostics import goal_check
 
@@ -206,7 +222,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 def cmd_compare(args: argparse.Namespace) -> int:
     from spreekwoord.evaluation import compare
 
-    print(compare(Path(args.baseline), Path(args.model), _load_config(args)))
+    print(compare(Path(args.baseline), Path(args.model), _load_config(args), out=args.out))
     return 0
 
 
@@ -259,6 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     compare = add("compare", cmd_compare, "Compare two scored models on the same texts with a paired bootstrap.")
     compare.add_argument("--baseline", required=True, help="the baseline's .scores.jsonl file")
     compare.add_argument("--model", required=True, help="the trained model's .scores.jsonl file")
+    compare.add_argument("--out", default=None, help="output file (default: <model>.comparison.json)")
 
     for sub_parser in (train, generate):
         sub_parser.add_argument(
@@ -292,6 +309,16 @@ def build_parser() -> argparse.ArgumentParser:
     judge_input.add_argument("--split", choices=["train", "dev", "test"], help="the retrieval pool of every text")
     judge_input.add_argument("--generations", help="the proverbs found in a generations file")
     judge.add_argument("--final", action="store_true", help="allow the test split (final report only)")
+
+    place = add("judge-place", cmd_judge_place, "Judge every place of every candidate proverb (reward mode insert).")
+    place_input = place.add_mutually_exclusive_group(required=True)
+    place_input.add_argument("--split", choices=["train", "dev", "test"], help="the candidates of every text")
+    place_input.add_argument("--generations", help="the candidates and proverbs of a generations file")
+    place.add_argument("--final", action="store_true", help="allow the test split (final report only)")
+
+    baseline = add("table-baseline", cmd_table_baseline, "Insert the best (proverb, place) from the tables; no model.")
+    baseline.add_argument("--split", choices=["train", "dev", "test"], default="dev")
+    baseline.add_argument("--final", action="store_true", help="allow the test split (final report only)")
 
     goal = add("goal-check", cmd_goal_check, "How often retrieval and the judge find each text's target proverb.")
     goal.add_argument("--split", choices=["train", "dev", "test"], default="dev")

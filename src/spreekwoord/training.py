@@ -183,6 +183,7 @@ def train(
         nli=resources.nli,
         ignored_ids=resources.ignored_ids,
         fit_table=resources.fit_table,
+        place_table=resources.place_table,
     )
 
     args = GRPOConfig(

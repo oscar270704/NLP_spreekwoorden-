@@ -616,6 +616,12 @@ class RewardSettings:
 
     @classmethod
     def from_config(cls, config: Mapping[str, Any]) -> "RewardSettings":
+        if config.get("mode") == "insert":  # reward v9: spreekwoord.insertion
+            from spreekwoord.insertion import InsertSettings
+
+            return InsertSettings.from_config(config)  # type: ignore[return-value]
+        if config.get("mode") not in (None, "rewrite"):
+            raise ValueError(f"reward.mode must be 'rewrite' or 'insert', got {config.get('mode')!r}")
         weights = dict(config.get("weights") or {})
         required, optional = {"base", "proverbs", "length"}, {"form"}
         if not required <= set(weights) <= required | optional:
@@ -653,9 +659,23 @@ def score_completion(
     nli: Any = None,
     ignored_ids: Collection[str] = frozenset(),
     fit_table: Any = None,
+    place_table: Any = None,
 ) -> dict[str, Any]:
     """All components for one completion, with one find_proverbs call."""
     text = completion_text(completion)
+    if getattr(settings, "mode", None) == "insert":
+        from spreekwoord.insertion import score_insert
+
+        return score_insert(
+            text,
+            source_text=source_text,
+            candidate_ids=candidate_ids,
+            source_proverb_ids=source_proverb_ids,
+            settings=settings,
+            ignored_ids=ignored_ids,
+            fit_table=fit_table,
+            place_table=place_table,
+        )
     ignored = set(ignored_ids)
     matches = resolve_overlaps([m for m in _matches(text) if m["proverb_id"] not in ignored], candidate_ids)
     already = set(source_proverb_ids)
@@ -745,6 +765,7 @@ class RewardResources:
     ignored_ids: frozenset[str] = field(default_factory=frozenset)
     fit_table: Any = None
     entries: dict[str, Any] = field(default_factory=dict)  # proverb_id -> lexicon row, for readable output
+    place_table: Any = None  # reward.mode insert
 
 
 def build_resources(config: Mapping[str, Any]) -> RewardResources:
@@ -763,6 +784,12 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
         from spreekwoord.judge import FitTable, table_path
 
         fit_table = FitTable.load(table_path(config))
+    place_table = None
+    if getattr(settings, "mode", None) == "insert":
+        from spreekwoord.insertion import PlaceTable
+        from spreekwoord.judge import place_table_path
+
+        place_table = PlaceTable.load(place_table_path(config))
     return RewardResources(
         paraphrases={entry["proverb_id"]: entry["paraphrase"] for entry in lexicon},
         embedder=build_embedder(config["embedder"]),
@@ -770,6 +797,7 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
         ignored_ids=ignored_ids(lexicon, config),
         fit_table=fit_table,
         entries={entry["proverb_id"]: entry for entry in lexicon},
+        place_table=place_table,
     )
 
 
@@ -781,6 +809,7 @@ def make_reward_funcs(
     nli: Any = None,
     ignored_ids: Collection[str] = frozenset(),
     fit_table: Any = None,
+    place_table: Any = None,
 ):
     """One reward function for trl.GRPOTrainer, and its weight.
 
@@ -792,6 +821,8 @@ def make_reward_funcs(
         raise ValueError("the reward uses NLI (fit.method 'nli' or faithfulness); pass an nli scorer")
     if getattr(settings.fit, "method", "") == "table" and fit_table is None:
         raise ValueError("reward.fit.method 'table' needs a fit table; pass fit_table")
+    if getattr(settings, "mode", None) == "insert" and place_table is None:
+        raise ValueError("reward.mode 'insert' needs a place table (run.py judge-place); pass place_table")
     ignored = frozenset(ignored_ids)
 
     def reward_total(completions, source_text, candidate_ids, source_proverb_ids, log_metric=None, **_):
@@ -807,6 +838,7 @@ def make_reward_funcs(
                 nli=nli,
                 ignored_ids=ignored,
                 fit_table=fit_table,
+                place_table=place_table,
             )
             for completion, source, candidates, in_source in zip(
                 completions, source_text, candidate_ids, source_proverb_ids, strict=True

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from collections.abc import Mapping
@@ -35,6 +36,7 @@ def score_rows(rows: list[dict[str, Any]], config: dict[str, Any], resources=Non
             nli=resources.nli,
             ignored_ids=resources.ignored_ids,
             fit_table=resources.fit_table,
+            place_table=resources.place_table,
         )
         scored.append(_with_names({"text_id": row["text_id"], **result}, row, resources.entries, describe))
     return scored
@@ -57,6 +59,34 @@ def _with_names(scored: dict[str, Any], row: Mapping[str, Any], entries, describ
         for pid in [*detail["new_ids"], *sorted(dumped - set(detail["new_ids"]))]
     ]
     return scored
+
+
+def _insert_report(scored: list[dict[str, Any]], rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Reward mode insert: how often the gate held, and where the proverbs went."""
+    if not scored or "valid" not in scored[0]["detail"]:
+        return None
+
+    def where(source: str, slot: str) -> str:
+        from spreekwoord.insertion import sentences
+
+        n, index = len(sentences(source)), int(slot[3:])
+        if slot.startswith("rep"):
+            return "vervangt de laatste zin" if index == n - 1 else "vervangt een andere zin"
+        return {0: "vooraan", n: "achteraan"}.get(index, "tussen twee zinnen")
+
+    valid = [s["detail"]["valid"] for s in scored]
+    places = Counter(
+        where(r["source_text"], slot) for s, r in zip(scored, rows) for slot in s["detail"]["slots"].values()
+    )
+    problems = Counter(re.sub(r"\d+(-\d+)?", "N", p.split(":")[0]) for s in scored for p in s["detail"]["problems"])
+    return {
+        "share_valid": mean(valid),
+        "share_valid_with_proverb": mean(v and bool(s["detail"]["new_ids"]) for v, s in zip(valid, scored)),
+        "mean_place": mean(s["integration"] for s in scored if s["detail"]["new_ids"]) if any(s["detail"]["new_ids"] for s in scored) else None,
+        "places": dict(places.most_common()),
+        "problems": dict(problems.most_common(10)),
+        "missing_place": sum(len(s["detail"]["missing_place"]) for s in scored),
+    }
 
 
 def evaluate(generations: Path, config: dict[str, Any]) -> Path:
@@ -100,6 +130,7 @@ def evaluate(generations: Path, config: dict[str, Any]) -> Path:
             {"proverb_id": pid, "form": next((p["form"] for s in scored for p in s["proverbs_used"] if p["proverb_id"] == pid), None), "count": n}
             for pid, n in used.most_common(20)
         ],
+        "insert": _insert_report(scored, rows),
         "caveat": "These numbers come from the training reward and the find_proverbs in use; "
         "they do not replace human judgement of fit and meaning.",
     }
@@ -145,7 +176,7 @@ def paired_bootstrap(
     }
 
 
-def compare(baseline_scores: Path, model_scores: Path, config: dict[str, Any]) -> Path:
+def compare(baseline_scores: Path, model_scores: Path, config: dict[str, Any], out: Path | None = None) -> Path:
     """Compare two .scores.jsonl files on exactly the same texts."""
     from spreekwoord.runmeta import run_metadata, write_meta
 
@@ -178,7 +209,7 @@ def compare(baseline_scores: Path, model_scores: Path, config: dict[str, Any]) -
             if all(metric in baseline[i] and metric in model[i] for i in ids)
         },
     }
-    output = model_scores.with_name(model_scores.name.removesuffix(".scores.jsonl") + ".comparison.json")
+    output = Path(out) if out else model_scores.with_name(model_scores.name.removesuffix(".scores.jsonl") + ".comparison.json")
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     write_meta(output, run_metadata(config, step="compare"))
     return output
