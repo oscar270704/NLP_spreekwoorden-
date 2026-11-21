@@ -63,8 +63,9 @@ def apply_smoke(config: dict[str, Any]) -> dict[str, Any]:
     smoke = config.get("smoke") or {}
     result = copy.deepcopy(config)
     result["run_name"] = f"{config['run_name']}-smoke"
-    for section in ("grpo", "generation"):
-        result[section].update(smoke.get(section, {}))
+    for section in ("grpo", "generation", "sft"):
+        if section in result and smoke.get(section):
+            result[section].update(smoke[section])
     validate_train_config(result)
     return result
 

@@ -54,7 +54,7 @@ def generate(
 
     from spreekwoord.data import read_split
     from spreekwoord.device import detect_device, precision_settings
-    from spreekwoord.examples import build_examples
+    from spreekwoord.examples import build_examples, candidate_options
     from spreekwoord.lexicon_filter import display_form
     from spreekwoord.retrieval import build_retriever
     from spreekwoord.runmeta import read_sidecar, run_metadata, write_meta
@@ -99,7 +99,12 @@ def generate(
     if todo:
         retriever = build_retriever(config)
         # No candidate cap here: it only spreads proverbs over the train split (training.build_dataset).
-        examples = build_examples(todo, retriever, config["prompt"])
+        examples = build_examples(todo, retriever, config["prompt"], **candidate_options(config, split))
+        choice_settings = None
+        if (config.get("reward") or {}).get("mode") == "choice":
+            from spreekwoord.choice import ChoiceSettings
+
+            choice_settings = ChoiceSettings.from_config(config["reward"])
         model_cfg = config["model"]
         tokenizer = load_tokenizer(model_cfg["name_or_path"], model_cfg.get("revision"))
         # Generation uses bf16 where supported, float16 on other CUDA GPUs, float32 elsewhere.
@@ -139,7 +144,18 @@ def generate(
                         {"proverb_id": pid, "form": display_form(retriever.entry(pid)["canonical_form"])}
                         for pid in example["candidate_ids"]
                     ]
-                    record["completion"] = completion.strip()
+                    if choice_settings is None:
+                        record["completion"] = completion.strip()
+                    else:
+                        # The model's short answer, and the text it stands for (the source with the
+                        # proverb at its place; the source itself for "geen" or an unreadable answer).
+                        from spreekwoord.choice import render_answer
+
+                        forms = {c["proverb_id"]: c["form"] for c in record["candidates"]}
+                        record["answer"] = completion.strip()
+                        record["completion"] = render_answer(
+                            record["answer"], example["source_text"], example["candidate_ids"], forms, choice_settings
+                        )
                     handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 handle.flush()
 

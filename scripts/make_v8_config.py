@@ -8,8 +8,8 @@
 Patches are applied in order, so v9 keeps the pinned models, retrieval and fit table of v8. A patch
 may set `run_name` (replaces it) or `run_name_suffix`, and a `prompt` section (replaces it).
 
-`reward`, `nli`, `lexicon_filter` and `train_data` are replaced; `retrieval` and `grpo` are merged key
-by key; `run_name` gets the suffix. With --with-prompt the suggested prompt replaces `prompt`.
+`reward`, `nli`, `lexicon_filter`, `train_data`, `prompt` and `sft` are replaced; `retrieval`, `grpo`,
+`lora` and `generation` are merged key by key, `smoke` one level deeper; `run_name` gets the suffix. With --with-prompt the suggested prompt replaces `prompt`.
 Nothing else changes, so model, embedder, lora, generation and smoke keep your values. Comments in
 train.yaml are not copied (PyYAML drops them); the patch file documents the changes.
 """
@@ -25,8 +25,19 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-REPLACED = ("reward", "nli", "fit_judge", "lexicon_filter", "train_data", "prompt")
-MERGED = ("retrieval", "grpo")
+REPLACED = ("reward", "nli", "fit_judge", "lexicon_filter", "train_data", "prompt", "sft")
+MERGED = ("retrieval", "grpo", "lora", "generation")
+
+
+def _merge(target: dict, patch: dict) -> None:
+    """Key by key; a nested mapping (smoke.grpo) is merged too, a value set to null is removed."""
+    for key, value in patch.items():
+        if value is None:
+            target.pop(key, None)
+        elif isinstance(value, dict) and isinstance(target.get(key), dict):
+            _merge(target[key], value)
+        else:
+            target[key] = copy.deepcopy(value)
 
 
 def apply_patch(base: dict, patch: dict, *, with_prompt: bool) -> dict:
@@ -42,6 +53,8 @@ def apply_patch(base: dict, patch: dict, *, with_prompt: bool) -> dict:
     for section in MERGED:
         if section in patch:
             result.setdefault(section, {}).update(copy.deepcopy(patch[section]))
+    if "smoke" in patch:  # merged one level deeper: smoke.grpo, smoke.generation
+        _merge(result.setdefault("smoke", {}), patch["smoke"])
     if with_prompt:
         result["prompt"] = copy.deepcopy(patch["prompt_suggestion"])
     return result

@@ -6,19 +6,28 @@ from collections.abc import Mapping, Sequence
 from spreekwoord.lexicon_filter import display_form
 
 NO_CANDIDATES = "(geen)"
+CANDIDATE_STYLES = ("list", "numbered")
 
 
-def format_candidates(entries: Sequence[Mapping]) -> str:
+def format_candidates(entries: Sequence[Mapping], style: str = "list") -> str:
+    """`list`: one "- form (betekenis: ...)" per line. `numbered`: "1. form (betekenis: ...)", for the
+    choice task (reward mode choice), where the answer names a candidate by its number."""
+    if style not in CANDIDATE_STYLES:
+        raise ValueError(f"prompt.candidate_style must be one of {CANDIDATE_STYLES}, got {style!r}")
     if not entries:
         return NO_CANDIDATES
     # Quotes and "betekenis" instead of "form: meaning", which run v3 copied as a list.
     # display_form: one readable version, as run v7 copied "stam/boom" from the raw form.
-    return "\n".join(f"- \"{display_form(e['canonical_form'])}\" (betekenis: {e['paraphrase']})" for e in entries)
+    lines = [f"\"{display_form(e['canonical_form'])}\" (betekenis: {e['paraphrase']})" for e in entries]
+    if style == "numbered":
+        return "\n".join(f"{i}. {line}" for i, line in enumerate(lines, start=1))
+    return "\n".join(f"- {line}" for line in lines)
 
 
 def build_messages(text: str, candidates: Sequence[Mapping], settings: Mapping) -> list[dict]:
     """Conversational prompt in the format trl expects: a list of role/content messages."""
-    user = settings["user"].format(candidates=format_candidates(candidates), text=text)
+    listed = format_candidates(candidates, settings.get("candidate_style", "list"))
+    user = settings["user"].format(candidates=listed, text=text)
     messages = []
     if settings.get("system"):
         messages.append({"role": "system", "content": settings["system"]})

@@ -91,21 +91,29 @@ class ProverbRetriever:
             return self.matrix @ self.embedder.encode([self.query_prefix + text])[0]
         return (self.matrix @ self.vectorizer.transform([text]).T).toarray().ravel()
 
-    def ranked(self, text: str, exclude: Collection[str] = ()) -> list[str]:
-        """Every proverb that passes the thresholds, best first (before the top_k cut)."""
+    def first_stage(self, text: str, exclude: Collection[str] = ()) -> list[str]:
+        """Every proverb that passes the first-stage threshold, best first."""
         import numpy as np
 
         scores = self.scores(text)
         # Stable sort on the negated score keeps lexicon order among ties.
         order = np.argsort(-scores, kind="stable")
-        kept = [
+        return [
             self.ids[i]
             for i in order
             if self.ids[i] not in exclude and (self.min_score is None or scores[i] >= self.min_score)
         ]
+
+    def pool(self, text: str, exclude: Collection[str] = ()) -> list[str]:
+        """The proverbs the second stage looks at (the whole first stage without `rerank`)."""
+        kept = self.first_stage(text, exclude)
+        return kept[: int(self.rerank.get("pool", 20))] if self.rerank else kept
+
+    def ranked(self, text: str, exclude: Collection[str] = ()) -> list[str]:
+        """Every proverb that passes the thresholds, best first (before the top_k cut)."""
         if not self.rerank:
-            return kept
-        pool = kept[: int(self.rerank.get("pool", 20))]
+            return self.first_stage(text, exclude)
+        pool = self.pool(text, exclude)
         fits = self.fits(text, pool)
         minimum = float(self.rerank.get("min_fit", 0.0))
         # sorted() is stable, so first-stage order breaks ties.

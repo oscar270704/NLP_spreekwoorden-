@@ -620,8 +620,12 @@ class RewardSettings:
             from spreekwoord.insertion import InsertSettings
 
             return InsertSettings.from_config(config)  # type: ignore[return-value]
+        if config.get("mode") == "choice":  # reward v10: spreekwoord.choice
+            from spreekwoord.choice import ChoiceSettings
+
+            return ChoiceSettings.from_config(config)  # type: ignore[return-value]
         if config.get("mode") not in (None, "rewrite"):
-            raise ValueError(f"reward.mode must be 'rewrite' or 'insert', got {config.get('mode')!r}")
+            raise ValueError(f"reward.mode must be 'rewrite', 'insert' or 'choice', got {config.get('mode')!r}")
         weights = dict(config.get("weights") or {})
         required, optional = {"base", "proverbs", "length"}, {"form"}
         if not required <= set(weights) <= required | optional:
@@ -660,9 +664,27 @@ def score_completion(
     ignored_ids: Collection[str] = frozenset(),
     fit_table: Any = None,
     place_table: Any = None,
+    allow_text: bool = False,
 ) -> dict[str, Any]:
-    """All components for one completion, with one find_proverbs call."""
+    """All components for one completion, with one find_proverbs call. allow_text: reward mode
+    choice only, read full text when there is no short answer (old generations)."""
     text = completion_text(completion)
+    if getattr(settings, "mode", None) == "choice":
+        from spreekwoord.choice import score_choice
+
+        return score_choice(
+            text,
+            source_text=source_text,
+            candidate_ids=candidate_ids,
+            source_proverb_ids=source_proverb_ids,
+            settings=settings,
+            paraphrases=paraphrases,
+            embedder=embedder,
+            ignored_ids=ignored_ids,
+            fit_table=fit_table,
+            place_table=place_table,
+            allow_text=allow_text,
+        )
     if getattr(settings, "mode", None) == "insert":
         from spreekwoord.insertion import score_insert
 
@@ -785,7 +807,7 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
 
         fit_table = FitTable.load(table_path(config))
     place_table = None
-    if getattr(settings, "mode", None) == "insert":
+    if getattr(settings, "mode", None) == "insert" or getattr(settings, "place_method", None) == "table":
         from spreekwoord.insertion import PlaceTable
         from spreekwoord.judge import place_table_path
 
@@ -823,6 +845,8 @@ def make_reward_funcs(
         raise ValueError("reward.fit.method 'table' needs a fit table; pass fit_table")
     if getattr(settings, "mode", None) == "insert" and place_table is None:
         raise ValueError("reward.mode 'insert' needs a place table (run.py judge-place); pass place_table")
+    if getattr(settings, "place_method", None) == "table" and place_table is None:
+        raise ValueError("reward.place.method 'table' needs a place table (run.py judge-place); pass place_table")
     ignored = frozenset(ignored_ids)
 
     def reward_total(completions, source_text, candidate_ids, source_proverb_ids, log_metric=None, **_):
@@ -847,6 +871,11 @@ def make_reward_funcs(
         if log_metric is not None and results:
             for name in COMPONENTS:
                 log_metric(f"reward_parts/{name}", mean(r[name] for r in results))
+            if getattr(settings, "mode", None) == "choice":
+                from spreekwoord.choice import choice_metrics
+
+                for name, value in choice_metrics(results).items():
+                    log_metric(name, value)
         return [r["total"] for r in results]
 
     return [reward_total], [1.0]

@@ -137,9 +137,27 @@ def cmd_judge_place(args: argparse.Namespace) -> int:
 
 
 def cmd_table_baseline(args: argparse.Namespace) -> int:
+    config = _load_config(args)
+    if (config.get("reward") or {}).get("mode") == "choice":
+        from spreekwoord.choice import choice_baseline
+
+        print(choice_baseline(config, args.split, policy=args.policy, final=args.final))
+        return 0
+    if args.policy != "best":
+        raise SystemExit("--policy first is for reward mode choice")
     from spreekwoord.insertion import table_baseline
 
-    print(table_baseline(_load_config(args), args.split, final=args.final))
+    print(table_baseline(config, args.split, final=args.final))
+    return 0
+
+
+def cmd_sft(args: argparse.Namespace) -> int:
+    from spreekwoord.sft import run_sft
+
+    config = _load_config(args)
+    _check_real_run(args, config)
+    limit = (config.get("smoke") or {}).get("train_limit") if args.smoke else args.limit
+    print(run_sft(config, train_limit=limit))
     return 0
 
 
@@ -319,6 +337,13 @@ def build_parser() -> argparse.ArgumentParser:
     baseline = add("table-baseline", cmd_table_baseline, "Insert the best (proverb, place) from the tables; no model.")
     baseline.add_argument("--split", choices=["train", "dev", "test"], default="dev")
     baseline.add_argument("--final", action="store_true", help="allow the test split (final report only)")
+    baseline.add_argument("--policy", choices=["best", "first"], default="best",
+                          help="reward mode choice: best choice from the tables, or always candidate 1 (position check)")
+
+    sft = add("sft", cmd_sft, "SFT warm-up with LoRA on the best choices from the tables (reward mode choice).")
+    sft.add_argument("--smoke", action="store_true", help="apply the config's smoke overrides")
+    sft.add_argument("--limit", type=int, default=None, help="use only the first N train rows")
+    sft.add_argument("--seed", type=int, default=None, help="training seed; another seed is its own run, <run_name>-seed<N>")
 
     goal = add("goal-check", cmd_goal_check, "How often retrieval and the judge find each text's target proverb.")
     goal.add_argument("--split", choices=["train", "dev", "test"], default="dev")

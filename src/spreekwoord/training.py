@@ -60,7 +60,7 @@ def build_dataset(config: dict[str, Any], split: str, limit: int | None = None, 
     from datasets import Dataset
 
     from spreekwoord.data import read_split
-    from spreekwoord.examples import build_examples
+    from spreekwoord.examples import build_examples, candidate_options
     from spreekwoord.retrieval import build_retriever
     from spreekwoord.textgen import meta_reason
 
@@ -76,7 +76,9 @@ def build_dataset(config: dict[str, Any], split: str, limit: int | None = None, 
         counts["dropped_meta"] = len(rows) - len(kept)
         rows = kept
     share = config["retrieval"].get("max_candidate_share") if split == "train" else None
-    examples = build_examples(rows, build_retriever(config), config["prompt"], max_share=share)
+    examples = build_examples(
+        rows, build_retriever(config), config["prompt"], max_share=share, stats=counts, **candidate_options(config, split)
+    )
     if filters["drop_without_candidates"]:
         kept_examples = [e for e in examples if e["candidate_ids"]]
         counts["dropped_without_candidates"] = len(examples) - len(kept_examples)
@@ -175,6 +177,19 @@ def train(
     model_cfg = config["model"]
     tokenizer = load_tokenizer(model_cfg["name_or_path"], model_cfg.get("revision"))
     model = load_model(model_cfg["name_or_path"], model_cfg.get("revision"), precision["model_dtype"])
+    peft_config = LoraConfig(task_type="CAUSAL_LM", **config["lora"])
+    sft_adapter = None
+    if config.get("sft"):
+        # GRPO goes on with the adapter of the SFT warm-up (run.py sft) instead of a new one.
+        from peft import PeftModel
+
+        from spreekwoord.sft import sft_adapter_dir
+
+        sft_adapter = sft_adapter_dir(config)
+        if not (sft_adapter / "adapter_config.json").exists():
+            raise SystemExit(f"no SFT adapter at {sft_adapter}; run `run.py sft` first (config has an sft section)")
+        model = PeftModel.from_pretrained(model, str(sft_adapter), is_trainable=True)
+        peft_config = None
     resources = build_resources(config)
     reward_funcs, reward_weights = make_reward_funcs(
         config["reward"],
@@ -202,7 +217,7 @@ def train(
         args=args,
         train_dataset=dataset,
         processing_class=tokenizer,
-        peft_config=LoraConfig(task_type="CAUSAL_LM", **config["lora"]),
+        peft_config=peft_config,
     )
 
     last = last_complete_checkpoint(checkpoints)
@@ -212,6 +227,7 @@ def train(
         "device": device.as_dict(),
         "precision": precision,
         "resumed_from": last,
+        "sft_adapter": None if sft_adapter is None else str(sft_adapter),
         "train_rows": len(dataset),
         "train_data": data_stats,
         "status": "running",

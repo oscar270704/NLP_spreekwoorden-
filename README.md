@@ -77,6 +77,28 @@ uv run python run.py reward-check --config configs/train.v8.yaml \
 uv run python run.py audit-lexicon --config configs/train.v8.yaml
 ```
 
+### Run v10: short answer, shuffled candidates, SFT then GRPO
+
+`configs/train.v10.patch.yaml` on top of the v8 and v9 patches (`reward.mode: choice`,
+`spreekwoord/choice.py`, `spreekwoord/sft.py`). The policy answers in two lines
+(`Spreekwoord: 2` / `Plek: achteraan`, or `Spreekwoord: geen`) and code inserts the proverb, so every
+readable answer is a valid text. Candidates are shuffled per text, fit counts relative to the best
+candidate of the text, a quarter of the train texts get a decoy the judge rated as not fitting, and
+the place comes from a rule on four places (not calibrated against people). An SFT warm-up with
+LoRA on the best choices from the tables comes before GRPO, which continues on that adapter.
+
+```bash
+bash scripts/run_v10.sh config     # configs/train.v10.yaml, committed
+bash scripts/run_v10.sh baseline   # table baseline and "always candidate 1" on dev, no model
+bash scripts/run_v10.sh smoke
+bash scripts/run_v10.sh train      # SFT (skipped when done) and GRPO, per seed in SEEDS (default 13)
+bash scripts/run_v10.sh eval       # adapter, base model, compared with both baselines
+```
+
+In the training log, `choice/unparsed` should drop to about 0, `choice/first_candidate` should stay
+near 1/3 (no position bias), and `choice/best_fit` and `choice/matches_best` should rise.
+`dev.report.json` has the same shares under `choice`.
+
 ### Lexicon
 
 ```bash

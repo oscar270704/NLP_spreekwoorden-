@@ -25,8 +25,10 @@ def score_rows(rows: list[dict[str, Any]], config: dict[str, Any], resources=Non
     resources = resources or build_resources(config)
     scored = []
     for row in rows:
+        # Reward mode choice: the short answer when the file has one, else the text (old generations).
+        has_answer = row.get("answer") is not None
         result = score_completion(
-            row["completion"],
+            row["answer"] if has_answer else row["completion"],
             source_text=row["source_text"],
             candidate_ids=row["candidate_ids"],
             source_proverb_ids=row.get("source_proverb_ids") or [],
@@ -37,6 +39,7 @@ def score_rows(rows: list[dict[str, Any]], config: dict[str, Any], resources=Non
             ignored_ids=resources.ignored_ids,
             fit_table=resources.fit_table,
             place_table=resources.place_table,
+            allow_text=not has_answer,
         )
         scored.append(_with_names({"text_id": row["text_id"], **result}, row, resources.entries, describe))
     return scored
@@ -89,6 +92,26 @@ def _insert_report(scored: list[dict[str, Any]], rows: list[dict[str, Any]]) -> 
     }
 
 
+def _choice_report(scored: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Reward mode choice: what kind of answers, which places, and the position check."""
+    details = [s["detail"].get("choice") for s in scored]
+    if not details or details[0] is None:
+        return None
+    from spreekwoord.choice import choice_metrics
+
+    problems = Counter(d["problem"] for d in details if d["problem"])
+    return {
+        "kinds": dict(Counter(d["kind"] for d in details).most_common()),
+        "places": dict(Counter(d["slot_name"] or "geen" for d in details if d["kind"] != "unparsed").most_common()),
+        "candidate_numbers": dict(sorted(Counter(d["index"] for d in details if d["index"]).items())),
+        "best_choice_places": dict(Counter((d["best"] or {}).get("slot", "geen") for d in details).most_common()),
+        **{k.removeprefix("choice/"): v for k, v in choice_metrics(scored).items()},
+        "problems": dict(problems.most_common(10)),
+        "note": "first_candidate near 1/3 means no position bias with three shuffled candidates; "
+        "best_fit and matches_best compare with the judge's tables, not with people.",
+    }
+
+
 def evaluate(generations: Path, config: dict[str, Any]) -> Path:
     from spreekwoord.runmeta import read_sidecar, run_metadata, write_meta
     from spreekwoord.textgen import meta_reason
@@ -131,6 +154,7 @@ def evaluate(generations: Path, config: dict[str, Any]) -> Path:
             for pid, n in used.most_common(20)
         ],
         "insert": _insert_report(scored, rows),
+        "choice": _choice_report(scored),
         "caveat": "These numbers come from the training reward and the find_proverbs in use; "
         "they do not replace human judgement of fit and meaning.",
     }
