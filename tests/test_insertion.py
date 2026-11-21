@@ -141,8 +141,10 @@ def test_replacing_needs_allow_replace():
 
 
 def test_total_is_fit_times_place():
-    # fit 5 -> 1.0; place 5 -> 1.0, 4 -> 0.75 scaled (0.75-0.25)/0.5 = 1.0, 2 -> 0.25 -> 0.0
+    # fit 5 -> 1.0. Place relative to the best place (5 -> 1.0): 4 -> 0.75 -> (0.75-0.6)/0.4 = 0.375,
+    # 2 -> 0.25 -> 0.0
     assert scored(render(SOURCE, "blorp de kwarg", "ins3"))["total"] == pytest.approx(1.0)
+    assert scored(render(SOURCE, "blorp de kwarg", "ins1"))["total"] == pytest.approx(0.375)
     assert scored(render(SOURCE, "blorp de kwarg", "rep2"))["total"] == pytest.approx(1.0)
     assert scored(render(SOURCE, "blorp de kwarg", "ins2"))["total"] == pytest.approx(0.0)
     assert scored(render(SOURCE, "zwiep na vrol", "ins3"))["total"] == pytest.approx(0.0)  # does not fit
@@ -168,7 +170,20 @@ def test_a_place_missing_from_the_table_earns_nothing():
 
 def test_best_choice_is_the_table_maximum():
     best = best_choice(SOURCE, ["p1", "p2"], SETTINGS, FIT, PLACE)
-    assert best["proverb_id"] == "p1" and best["slot"] in {"ins1", "ins3", "rep2"} and best["credit"] == 1.0
+    assert best["proverb_id"] == "p1" and best["slot"] == "ins3" and best["credit"] == 1.0
+
+
+def test_best_choice_breaks_saturated_ties_on_the_judge_scores():
+    # Absolute scale 0.25/0.75: places rated 4 and 5 both earn 1.0. The 5 must win, not the first slot.
+    absolute = InsertSettings.from_config({**REWARD, "place": {"low": 0.25, "high": 0.75}})
+    assert credit_of("ins1", absolute) == credit_of("ins3", absolute) == 1.0
+    assert best_choice(SOURCE, ["p1", "p2"], absolute, FIT, PLACE)["slot"] == "ins3"
+
+
+def credit_of(slot, settings):
+    from spreekwoord.insertion import credit
+
+    return credit(SOURCE, "p1", slot, settings, FIT, PLACE)["credit"]
     assert best_choice("Onbekend. Tekst.", ["p1"], SETTINGS, FIT, PLACE) is None
 
 

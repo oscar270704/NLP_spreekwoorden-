@@ -48,6 +48,7 @@ class InsertSettings:
     excess_penalty: float = 1.0  # per valid proverb sentence beyond max_proverbs
     allow_replace: bool = True
     max_extra_words: int = 0  # words allowed next to the proverb in its sentence ("Zoals men zegt: ...")
+    place_relative: bool = False  # place = judged place / best judged place of this proverb in this text
     mode: str = "insert"
     needs_nli: bool = field(default=False, init=False)
 
@@ -63,7 +64,8 @@ class InsertSettings:
             raise ValueError("reward mode insert needs fit.method 'table'")
         return cls(
             fit=fit,
-            place=ScaleSettings(**config["place"]),
+            place=ScaleSettings(**{k: v for k, v in config["place"].items() if k != "relative"}),
+            place_relative=bool(config["place"].get("relative", False)),
             invalid_penalty=float(config.get("invalid_penalty", 0.5)),
             empty_penalty=float(config.get("empty_penalty", 1.0)),
             max_proverbs=int(config.get("max_proverbs", 1)),
@@ -210,6 +212,13 @@ class PlaceTable:
         from spreekwoord.judge import score_to_fit
 
         self._place = {row["key"]: score_to_fit(row["score"]) for row in rows}
+        self._best: dict[str, float] = {}  # text_hash:proverb_id -> best place over all slots
+        for key, value in self._place.items():
+            pair = key.rsplit(":", 1)[0]
+            self._best[pair] = max(value, self._best.get(pair, 0.0))
+
+    def best(self, source: str, proverb_id: str) -> float | None:
+        return self._best.get(place_key(source, proverb_id, "x").rsplit(":", 1)[0])
 
     @classmethod
     def load(cls, path) -> "PlaceTable":
@@ -235,8 +244,21 @@ def credit(source: str, proverb_id: str, slot: str, settings: InsertSettings, fi
     judged_fit = fit_table.get(source, proverb_id) if fit_table is not None else None
     judged_place = place_table.get(source, proverb_id, slot) if place_table is not None else None
     fit = 0.0 if judged_fit is None else settings.fit.apply(judged_fit)
-    place = 0.0 if judged_place is None else settings.place.apply(judged_place)
-    return {"fit": fit, "place": place, "credit": fit * place, "missing_place": judged_place is None}
+    if judged_place is None:
+        place = 0.0
+    elif settings.place_relative:
+        best = place_table.best(source, proverb_id) or 0.0
+        place = settings.place.apply(judged_place / best) if best > 0 else 0.0
+    else:
+        place = settings.place.apply(judged_place)
+    return {
+        "fit": fit,
+        "place": place,
+        "credit": fit * place,
+        "missing_place": judged_place is None,
+        "judged_fit": judged_fit,  # unscaled 0..1, to break ties where the scaled values saturate at 1
+        "judged_place": judged_place,
+    }
 
 
 def score_insert(
@@ -321,12 +343,17 @@ def best_choice(
 ) -> dict[str, Any] | None:
     """The (proverb, slot) with the highest credit, or None when no credit is above 0: what the
     table baseline writes, and the upper bound for a policy limited to one proverb."""
-    best = None
+    best, best_key = None, None
     for pid in candidate_ids:
         for slot in slots(source, settings.allow_replace):
             c = credit(source, pid, slot, settings, fit_table, place_table)
-            if c["credit"] > 0 and (best is None or c["credit"] > best["credit"]):
-                best = {"proverb_id": pid, "slot": slot, **c}
+            if c["credit"] <= 0:
+                continue
+            # Scaled credit first; the unscaled judge values break ties (with high 0.75 every score
+            # of 4 or more is 1.0, and the first slot, ins0, used to win every tie).
+            key = (c["credit"], (c["judged_fit"] or 0.0) * (c["judged_place"] or 0.0))
+            if best_key is None or key > best_key:
+                best, best_key = {"proverb_id": pid, "slot": slot, **c}, key
     return best
 
 

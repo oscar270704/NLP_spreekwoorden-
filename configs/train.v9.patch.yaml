@@ -16,8 +16,10 @@ reward:
     low: 0.25               # judge score 2 of 5
     high: 0.75              # judge score 4 of 5
   place:                    # judged place, run.py judge-place
-    low: 0.25               # judge score 2 of 5
-    high: 0.75              # judge score 4 of 5
+    relative: true          # judged place / the best judged place of this proverb in this text
+    low: 0.6                # below 60 % of the best place: nothing
+    high: 1.0               # only the best place earns full credit (with 0.25/0.75 absolute, every
+                            # place rated 4 or more earned 1.0 and the baseline put 93 % up front)
   invalid_penalty: 0.5      # a changed, dropped or invented sentence: -0.5 .. -0.25 (near copy)
   empty_penalty: 1.0
   max_proverbs: 1           # one proverb per text; the table baseline also picks one
