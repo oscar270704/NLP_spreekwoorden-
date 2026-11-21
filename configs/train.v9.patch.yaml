@@ -16,6 +16,8 @@ reward:
     low: 0.25               # judge score 2 of 5
     high: 0.75              # judge score 4 of 5
   place:                    # judged place, run.py judge-place
+    method: rank            # one choice among all places, asked twice (labels in both orders);
+                            # `score` (each place rated 1-5 on its own) gave nearly every place a 4
     relative: true          # judged place / the best judged place of this proverb in this text
     low: 0.6                # below 60 % of the best place: nothing
     high: 1.0               # only the best place earns full credit (with 0.25/0.75 absolute, every

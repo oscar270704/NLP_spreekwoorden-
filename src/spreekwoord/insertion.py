@@ -64,7 +64,7 @@ class InsertSettings:
             raise ValueError("reward mode insert needs fit.method 'table'")
         return cls(
             fit=fit,
-            place=ScaleSettings(**{k: v for k, v in config["place"].items() if k != "relative"}),
+            place=ScaleSettings(**{k: v for k, v in config["place"].items() if k not in ("relative", "method")}),
             place_relative=bool(config["place"].get("relative", False)),
             invalid_penalty=float(config.get("invalid_penalty", 0.5)),
             empty_penalty=float(config.get("empty_penalty", 1.0)),
@@ -206,12 +206,13 @@ def place_key(source: str, proverb_id: str, slot: str) -> str:
 
 
 class PlaceTable:
-    """(source, proverb_id, slot) -> place quality in 0..1, from `run.py judge-place`."""
+    """(source, proverb_id, slot) -> place quality in 0..1, from `run.py judge-place`: the 1-5 score
+    mapped to 0..1 (method score), or the probability that the judge picks this place (method rank)."""
 
     def __init__(self, rows=()) -> None:
         from spreekwoord.judge import score_to_fit
 
-        self._place = {row["key"]: score_to_fit(row["score"]) for row in rows}
+        self._place = {row["key"]: row["prob"] if "prob" in row else score_to_fit(row["score"]) for row in rows}
         self._best: dict[str, float] = {}  # text_hash:proverb_id -> best place over all slots
         for key, value in self._place.items():
             pair = key.rsplit(":", 1)[0]

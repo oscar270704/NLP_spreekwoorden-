@@ -20,7 +20,14 @@ from spreekwoord.insertion import (
     render,
     slots,
 )
-from spreekwoord.judge import FitTable, build_place_messages, judge_places, place_table_path, table_key
+from spreekwoord.judge import (
+    FitTable,
+    build_place_messages,
+    build_place_rank_messages,
+    judge_places,
+    place_table_path,
+    table_key,
+)
 from spreekwoord.reward import RewardSettings, make_reward_funcs, score_completion
 
 REPO = Path(__file__).resolve().parents[1]
@@ -223,7 +230,8 @@ def test_place_prompt_shows_the_rendered_text():
 
 
 def test_judge_places_writes_resumes_and_loads():
-    config = {"fit_judge": {"model": "fake", "table": "t"}, "reward": REWARD}
+    config = {"fit_judge": {"model": "fake", "table": "t"},
+              "reward": {**REWARD, "place": {**REWARD["place"], "method": "score"}}}
     lexicon = {r["proverb_id"]: r for r in LEXICON}
     items = [(SOURCE, "p1", s) for s in slots(SOURCE)]
     judge = FakeJudge()
@@ -255,3 +263,59 @@ def test_v9_config_is_built_on_v8(tmp_path):
     assert config["retrieval"]["rerank"]["method"] == "table"
     assert config["grpo"]["mask_truncated_completions"] is False
     assert "letterlijk" in config["prompt"]["user"]
+
+
+# --- place by ranking ---------------------------------------------------------------------------
+
+
+def test_rank_prompt_marks_every_place_once():
+    order = slots(SOURCE)
+    messages, label_to_slot = build_place_rank_messages(SOURCE, "blorp de kwarg", "hard werken", order)
+    text = messages[-1]["content"]
+    assert "[A] Hij werkt heel hard aan zijn oude huis. [B] Het regent buiten. [C] Hard werken loont altijd. [D]" in text
+    assert '[G] in de plaats van de zin "Hard werken loont altijd."' in text
+    assert label_to_slot == dict(zip("ABCDEFG", order))
+    _, reverse = build_place_rank_messages(SOURCE, "blorp de kwarg", "hard werken", order[::-1])
+    assert reverse["A"] == "rep2" and reverse["G"] == "ins0"
+
+
+class RankJudge:
+    """Picks the place at the end of the text, whatever its letter; `biased` always says A."""
+
+    def __init__(self, biased=False):
+        self.biased, self.calls = biased, 0
+
+    def choose(self, conversations, labels):
+        import re
+
+        out = []
+        for messages in conversations:
+            self.calls += 1
+            marked = messages[-1]["content"].splitlines()[1]
+            pick = "A" if self.biased else re.findall(r"\[([A-Z])\]", marked)[-1]
+            out.append([0.9 if label == pick else 0.1 / (len(labels) - 1) for label in labels])
+        return out
+
+
+def test_rank_judge_averages_both_orders():
+    config = {"fit_judge": {"model": "fake", "table": "t"}, "reward": REWARD}
+    lexicon = {r["proverb_id"]: r for r in LEXICON}
+    items = [(SOURCE, "p1", s) for s in slots(SOURCE)]
+    judge = RankJudge()
+    path, counts = judge_places(items, lexicon, config, judge=judge, progress=False)
+    assert path.name == "t-place-rank.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
+    assert judge.calls == 2  # one pair, two orders
+    table = PlaceTable.load(path)
+    assert table.get(SOURCE, "p1", "ins3") == pytest.approx(0.9 / (0.9 + 6 * 0.1 / 6), rel=0.01)
+    assert table.best(SOURCE, "p1") == table.get(SOURCE, "p1", "ins3")
+    assert judge_places(items, lexicon, config, judge=RankJudge(), progress=False)[1]["new"] == 0
+
+
+def test_letter_bias_is_spread_over_two_places():
+    config = {"fit_judge": {"model": "fake", "table": "b"}, "reward": REWARD}
+    lexicon = {r["proverb_id"]: r for r in LEXICON}
+    path, _ = judge_places([(SOURCE, "p1", "ins0")], lexicon, config, judge=RankJudge(biased=True), progress=False)
+    table = PlaceTable.load(path)
+    # A is ins0 in one order and rep2 in the other: neither gets the full 0.9.
+    assert table.get(SOURCE, "p1", "ins0") == pytest.approx(table.get(SOURCE, "p1", "rep2"))
+    assert table.get(SOURCE, "p1", "ins0") < 0.5

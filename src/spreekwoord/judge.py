@@ -162,6 +162,26 @@ class Judge:
         return self.score_messages([build_messages(*item) for item in items])
 
     def score_messages(self, conversations: Sequence[list[dict[str, str]]]) -> list[dict[str, Any]]:
+        return [
+            {"score": expected_score(p), "probs": [round(x, 4) for x in p], "mass": round(sum(p), 4)}
+            for p in self.next_token_probs(conversations, self.digits)
+        ]
+
+    def label_ids(self, labels: Sequence[str]) -> list[int]:
+        ids = []
+        for label in labels:
+            encoded = self.tokenizer.encode(label, add_special_tokens=False)
+            if len(encoded) != 1:
+                raise ValueError(f"the label {label!r} is not one token ({encoded}); this judge cannot rank with it")
+            ids.append(encoded[0])
+        return ids
+
+    def choose(self, conversations: Sequence[list[dict[str, str]]], labels: Sequence[str]) -> list[list[float]]:
+        """P(first answer token = label) for each label, unnormalised (the mass shows how sure the
+        model is that it answers with one of the labels at all)."""
+        return self.next_token_probs(conversations, self.label_ids(labels))
+
+    def next_token_probs(self, conversations: Sequence[list[dict[str, str]]], token_ids: Sequence[int]) -> list[list[float]]:
         torch = self.torch
         results = []
         for start in range(0, len(conversations), self.batch_size):
@@ -177,9 +197,7 @@ class Judge:
             encoded = encoded.to(self.model.device)
             with torch.inference_mode():
                 logits = self.model(**encoded).logits[:, -1, :].float()
-            probs = torch.softmax(logits, dim=-1)[:, self.digits].cpu().tolist()
-            for p in probs:
-                results.append({"score": expected_score(p), "probs": [round(x, 4) for x in p], "mass": round(sum(p), 4)})
+            results.extend(torch.softmax(logits, dim=-1)[:, list(token_ids)].cpu().tolist())
         return results
 
 
@@ -311,11 +329,21 @@ Beoordeel alleen de plek, niet of het spreekwoord bij de tekst past.
 Antwoord met alleen één cijfer."""
 
 
+def place_method(config: Mapping[str, Any]) -> str:
+    """reward.place.method: `score` (place-v1, every place rated 1-5 on its own) or `rank` (place-rank-v1,
+    one choice among all places, asked twice with the labels in opposite order)."""
+    method = ((config.get("reward") or {}).get("place") or {}).get("method", "score")
+    if method not in ("score", "rank"):
+        raise ValueError(f"reward.place.method must be 'score' or 'rank', got {method!r}")
+    return method
+
+
 def place_table_path(config: Mapping[str, Any]) -> Path:
     from spreekwoord.paths import load_paths
 
     section = settings_from(config)
-    name = section.get("place_table") or f"{section.get('table') or 'fit_table'}-place"
+    suffix = "-place" if place_method(config) == "score" else "-place-rank"
+    name = section.get("place_table") or f"{section.get('table') or 'fit_table'}{suffix}"
     if "/" in name or "\\" in name:
         raise ValueError("fit_judge.place_table is a name, not a path")
     return load_paths()["interim_dir"] / "place_table" / f"{name}.jsonl"
@@ -370,6 +398,8 @@ def judge_places(
     from spreekwoord.insertion import place_key
     from spreekwoord.lexicon_filter import display_form
 
+    if place_method(config) == "rank":
+        return judge_places_rank(items, lexicon, config, judge=judge, progress=progress)
     path = place_table_path(config)
     path.parent.mkdir(parents=True, exist_ok=True)
     seen = _read_done(path)
@@ -445,9 +475,115 @@ def run_judge_place(config: Mapping[str, Any], *, split: str | None = None, gene
             dict(config),
             step="judge-place",
             judge=settings_from(config),
-            prompt_version=PLACE_PROMPT_VERSION,
+            prompt_version=PLACE_PROMPT_VERSION if place_method(config) == "score" else PLACE_RANK_VERSION,
             last_input={"split": split, "generations": generations, **counts},
         ),
     )
     print(f"{counts['new']} nieuwe plaatsoordelen, {counts['already']} stonden er al")
     return path
+
+
+# --- place by ranking: one choice among all places ------------------------------------------------
+
+PLACE_RANK_VERSION = "place-rank-v1"
+LABELS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+PLACE_RANK_USER = """Tekst, met tussen haakjes de plekken waar een zin kan komen:
+{marked}
+{replace_block}
+Spreekwoord: "{form}"
+Betekenis: {meaning}
+
+Het spreekwoord komt als aparte zin in deze tekst. Op welke plek past het het best? Kies de plek waar het
+aansluit bij de zin ervoor en de zin erna, en die het dichtst staat bij het deel van de tekst waar het
+spreekwoord over gaat.{replace_hint}
+Antwoord met alleen de letter van de plek."""
+
+
+def build_place_rank_messages(
+    source: str, form: str, meaning: str, order: Sequence[str]
+) -> tuple[list[dict[str, str]], dict[str, str]]:
+    """Messages and label -> slot. `order` is the list of slots in the order the labels are handed out;
+    the markers stay where their slot is in the text."""
+    from spreekwoord.insertion import sentences
+
+    if len(order) > len(LABELS):
+        raise ValueError(f"{len(order)} places is more than the {len(LABELS)} labels")
+    label_of = {slot: LABELS[i] for i, slot in enumerate(order)}
+    parts = sentences(source)
+    marked = []
+    for i, sentence in enumerate(parts):
+        marked.append(f"[{label_of[f'ins{i}']}]")
+        marked.append(sentence)
+    marked.append(f"[{label_of[f'ins{len(parts)}']}]")
+    replaces = [slot for slot in order if slot.startswith("rep")]
+    replace_block = ""
+    if replaces:
+        lines = [f'[{label_of[f"rep{i}"]}] in de plaats van de zin "{parts[i]}"' for i in range(len(parts)) if f"rep{i}" in label_of]
+        replace_block = "\nOf het spreekwoord vervangt een zin:\n" + "\n".join(lines) + "\n"
+    hint = " Laat het een zin alleen vervangen als die zin al hetzelfde zegt als het spreekwoord." if replaces else ""
+    user = PLACE_RANK_USER.format(
+        marked=" ".join(marked), replace_block=replace_block, form=form, meaning=meaning.strip(), replace_hint=hint
+    )
+    messages = [{"role": "system", "content": PLACE_SYSTEM}, {"role": "user", "content": user}]
+    return messages, {label: slot for slot, label in label_of.items()}
+
+
+def judge_places_rank(
+    items: Sequence[tuple[str, str, str]],
+    lexicon: Mapping[str, Mapping[str, Any]],
+    config: Mapping[str, Any],
+    *,
+    judge: Any = None,
+    progress: bool = True,
+) -> tuple[Path, dict[str, int]]:
+    """Per (source, proverb): ask for the best place twice, with the labels handed out in slot order and
+    in reverse order (an LLM favours some letters), and store per slot the mean of the two normalised
+    probabilities as `prob`. A pair is judged again only if one of its slots is missing."""
+    from spreekwoord.insertion import place_key, slots
+    from spreekwoord.lexicon_filter import display_form
+
+    allow_replace = _insert_settings(config).allow_replace
+    path = place_table_path(config)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    seen = _read_done(path)
+    pairs = list(dict.fromkeys((source, pid) for source, pid, _ in items if pid in lexicon))
+    todo = [(s, p) for s, p in pairs if any(place_key(s, p, slot) not in seen for slot in slots(s, allow_replace))]
+    if todo and judge is None:
+        judge = Judge(settings_from(config))
+    step = 32
+    with path.open("a", encoding="utf-8") as handle:
+        for start in range(0, len(todo), step):
+            chunk = todo[start : start + step]
+            conversations, maps = [], []
+            for source, pid in chunk:
+                order = slots(source, allow_replace)
+                form, meaning = display_form(lexicon[pid]["canonical_form"]), lexicon[pid]["paraphrase"]
+                for ordering in (order, order[::-1]):
+                    messages, label_to_slot = build_place_rank_messages(source, form, meaning, ordering)
+                    conversations.append(messages)
+                    maps.append(label_to_slot)
+            labels = sorted({label for m in maps for label in m})
+            probs = judge.choose(conversations, labels)
+            for k, (source, pid) in enumerate(chunk):
+                per_order = []
+                for raw, label_to_slot in zip(probs[2 * k : 2 * k + 2], maps[2 * k : 2 * k + 2]):
+                    by_slot = {label_to_slot[l]: p for l, p in zip(labels, raw) if l in label_to_slot}
+                    mass = sum(by_slot.values())
+                    per_order.append(({s: p / mass for s, p in by_slot.items()} if mass > 0 else {}, mass))
+                (fwd, mass_f), (rev, mass_r) = per_order
+                for slot in slots(source, allow_replace):
+                    row = {
+                        "key": place_key(source, pid, slot),
+                        "text_hash": text_hash(source),
+                        "proverb_id": pid,
+                        "slot": slot,
+                        "prob": (fwd.get(slot, 0.0) + rev.get(slot, 0.0)) / 2,
+                        "prob_fwd": round(fwd.get(slot, 0.0), 4),
+                        "prob_rev": round(rev.get(slot, 0.0), 4),
+                        "mass": round(min(mass_f, mass_r), 4),
+                    }
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+            handle.flush()
+            if progress:
+                print(f"  {min(start + step, len(todo))}/{len(todo)} (tekst, spreekwoord)-paren gerangschikt", flush=True)
+    return path, {"asked": len(pairs), "new": len(todo), "already": len(pairs) - len(todo)}
