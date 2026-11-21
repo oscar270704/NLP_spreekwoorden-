@@ -53,8 +53,9 @@ reward:
     low: 0.25
     high: 0.75
   place:
-    low: 0.25
-    high: 0.75
+    relative: true
+    low: 0.6
+    high: 1.0
   invalid_penalty: 0.5
   empty_penalty: 1.0
   max_proverbs: 1
