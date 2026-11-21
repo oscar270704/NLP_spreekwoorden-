@@ -62,7 +62,7 @@ reward:
   max_proverbs: 1
   decay: 0.5
   excess_penalty: 1.0
-  allow_replace: true
+  allow_replace: last
   max_extra_words: 0
 lora:
   r: 16
