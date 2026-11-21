@@ -46,7 +46,7 @@ class InsertSettings:
     max_proverbs: int = 1
     decay: float = 0.5
     excess_penalty: float = 1.0  # per valid proverb sentence beyond max_proverbs
-    allow_replace: bool = True
+    allow_replace: bool | str = True  # True: any sentence, "last": only the last one, False: none
     max_extra_words: int = 0  # words allowed next to the proverb in its sentence ("Zoals men zegt: ...")
     place_relative: bool = False  # place = judged place / best judged place of this proverb in this text
     mode: str = "insert"
@@ -71,9 +71,22 @@ class InsertSettings:
             max_proverbs=int(config.get("max_proverbs", 1)),
             decay=float(config.get("decay", 0.5)),
             excess_penalty=float(config.get("excess_penalty", 1.0)),
-            allow_replace=bool(config.get("allow_replace", True)),
+            allow_replace=_allow_replace(config.get("allow_replace", True)),
             max_extra_words=int(config.get("max_extra_words", 0)),
         )
+
+
+def _allow_replace(value: Any) -> bool | str:
+    if value in (True, False, "last"):
+        return value
+    raise ValueError(f"reward.allow_replace must be true, false or 'last', got {value!r}")
+
+
+def replaceable(n: int, allow_replace: bool | str) -> list[int]:
+    """Indexes of the sentences a proverb may replace in a text of n sentences."""
+    if allow_replace == "last":
+        return [n - 1] if n else []
+    return list(range(n)) if allow_replace else []
 
 
 # --- sentences and slots --------------------------------------------------------------------------
@@ -97,9 +110,9 @@ def _norm(sentence: str) -> str:
     return _plain(sentence)
 
 
-def slots(source: str, allow_replace: bool = True) -> list[str]:
+def slots(source: str, allow_replace: bool | str = True) -> list[str]:
     n = len(sentences(source))
-    return [f"ins{i}" for i in range(n + 1)] + ([f"rep{i}" for i in range(n)] if allow_replace else [])
+    return [f"ins{i}" for i in range(n + 1)] + [f"rep{i}" for i in replaceable(n, allow_replace)]
 
 
 def proverb_sentence(form: str) -> str:
@@ -181,7 +194,8 @@ def parse(
         else:  # replace
             n_src, n_out = i2 - i1, j2 - j1
             lone = [lone_proverb(out[j], ignored, settings.max_extra_words, candidate_ids) for j in range(j1, j2)]
-            if settings.allow_replace and n_out >= n_src and all(lone):
+            allowed = set(replaceable(len(src), settings.allow_replace))
+            if all(i in allowed for i in range(i1, i2)) and n_out >= n_src and all(lone):
                 for k in range(n_out):
                     proverb_at(j1 + k, f"rep{i1 + k}" if k < n_src else f"ins{i2}")
             else:

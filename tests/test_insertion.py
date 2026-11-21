@@ -103,7 +103,8 @@ def test_slots_and_render():
 
 @pytest.mark.parametrize("slot", ["ins0", "ins1", "ins2", "ins3", "rep0", "rep1", "rep2"])
 def test_every_rendered_slot_parses_back(slot):
-    result = parse(render(SOURCE, "blorp de kwarg", slot), SOURCE, SETTINGS)
+    any_sentence = InsertSettings.from_config({**REWARD, "allow_replace": True})
+    result = parse(render(SOURCE, "blorp de kwarg", slot), SOURCE, any_sentence)
     assert result["valid"], result["problems"]
     assert [(e["proverb_id"], e["slot"]) for e in result["events"]] == [("p1", slot)]
 
@@ -136,6 +137,13 @@ def test_a_near_copy_costs_less_than_a_free_rewrite():
     near = scored("Hij werkt heel hard aan zijn nieuwe huis. Het regent buiten. Hard werken loont altijd. Blorp de kwarg.")
     free = scored("Hij zwoegt op zijn huis terwijl het giet. Blorp de kwarg.")
     assert near["total"] > free["total"]
+
+
+def test_v9_only_replaces_the_last_sentence():
+    assert SETTINGS.allow_replace == "last"
+    assert slots(SOURCE, "last") == ["ins0", "ins1", "ins2", "ins3", "rep2"]
+    assert parse(render(SOURCE, "blorp de kwarg", "rep2"), SOURCE, SETTINGS)["valid"]
+    assert not parse(render(SOURCE, "blorp de kwarg", "rep1"), SOURCE, SETTINGS)["valid"]
 
 
 def test_replacing_needs_allow_replace():
@@ -285,7 +293,8 @@ class RankJudge:
     def __init__(self, biased=False):
         self.biased, self.calls = biased, 0
 
-    def choose(self, conversations, labels):
+    def choose(self, conversations, labels, prefix=""):
+        assert prefix == "["
         import re
 
         out = []
@@ -303,7 +312,7 @@ def test_rank_judge_averages_both_orders():
     items = [(SOURCE, "p1", s) for s in slots(SOURCE)]
     judge = RankJudge()
     path, counts = judge_places(items, lexicon, config, judge=judge, progress=False)
-    assert path.name == "t-place-rank.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
+    assert path.name == "t-place-rank-v2.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
     assert judge.calls == 2  # one pair, two orders
     table = PlaceTable.load(path)
     assert table.get(SOURCE, "p1", "ins3") == pytest.approx(0.9 / (0.9 + 6 * 0.1 / 6), rel=0.01)

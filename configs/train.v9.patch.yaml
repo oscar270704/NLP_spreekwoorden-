@@ -27,7 +27,8 @@ reward:
   max_proverbs: 1           # one proverb per text; the table baseline also picks one
   decay: 0.5                # for a second proverb, if max_proverbs is raised
   excess_penalty: 1.0       # per proverb beyond max_proverbs
-  allow_replace: true       # the proverb may take the place of one sentence (the literal moral)
+  allow_replace: last       # the proverb may take the place of the last sentence (the literal moral);
+                            # true: any sentence (the rank judge then chose a story sentence 24 % of the time)
   max_extra_words: 0        # the proverb sentence is the proverb and nothing else
 
 grpo:                       # merged into the existing section

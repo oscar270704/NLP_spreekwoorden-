@@ -176,18 +176,22 @@ class Judge:
             ids.append(encoded[0])
         return ids
 
-    def choose(self, conversations: Sequence[list[dict[str, str]]], labels: Sequence[str]) -> list[list[float]]:
-        """P(first answer token = label) for each label, unnormalised (the mass shows how sure the
-        model is that it answers with one of the labels at all)."""
-        return self.next_token_probs(conversations, self.label_ids(labels))
+    def choose(
+        self, conversations: Sequence[list[dict[str, str]]], labels: Sequence[str], prefix: str = ""
+    ) -> list[list[float]]:
+        """P(next answer token = label) for each label after `prefix` (the start of the answer, already
+        written for the model), unnormalised: the mass shows how sure the model answers with a label."""
+        return self.next_token_probs(conversations, self.label_ids(labels), prefix=prefix)
 
-    def next_token_probs(self, conversations: Sequence[list[dict[str, str]]], token_ids: Sequence[int]) -> list[list[float]]:
+    def next_token_probs(
+        self, conversations: Sequence[list[dict[str, str]]], token_ids: Sequence[int], prefix: str = ""
+    ) -> list[list[float]]:
         torch = self.torch
         results = []
         for start in range(0, len(conversations), self.batch_size):
             batch = conversations[start : start + self.batch_size]
             prompts = [
-                self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+                self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False) + prefix
                 for messages in batch
             ]
             # No truncation: it would cut off the end of the prompt, where the answer starts.
@@ -342,7 +346,7 @@ def place_table_path(config: Mapping[str, Any]) -> Path:
     from spreekwoord.paths import load_paths
 
     section = settings_from(config)
-    suffix = "-place" if place_method(config) == "score" else "-place-rank"
+    suffix = "-place" if place_method(config) == "score" else f"-{PLACE_RANK_VERSION}"
     name = section.get("place_table") or f"{section.get('table') or 'fit_table'}{suffix}"
     if "/" in name or "\\" in name:
         raise ValueError("fit_judge.place_table is a name, not a path")
@@ -485,7 +489,10 @@ def run_judge_place(config: Mapping[str, Any], *, split: str | None = None, gene
 
 # --- place by ranking: one choice among all places ------------------------------------------------
 
-PLACE_RANK_VERSION = "place-rank-v1"
+# v2: the answer starts with "[" for the model (v1 put only 42 % of the probability on the letters),
+# and its own table file, since the keys do not hold the prompt version.
+PLACE_RANK_VERSION = "place-rank-v2"
+ANSWER_PREFIX = "["
 LABELS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 PLACE_RANK_USER = """Tekst, met tussen haakjes de plekken waar een zin kan komen:
 {marked}
@@ -496,7 +503,7 @@ Betekenis: {meaning}
 Het spreekwoord komt als aparte zin in deze tekst. Op welke plek past het het best? Kies de plek waar het
 aansluit bij de zin ervoor en de zin erna, en die het dichtst staat bij het deel van de tekst waar het
 spreekwoord over gaat.{replace_hint}
-Antwoord met alleen de letter van de plek."""
+Antwoord met de letter van de plek tussen haakjes, bijvoorbeeld [B]."""
 
 
 def build_place_rank_messages(
@@ -563,7 +570,7 @@ def judge_places_rank(
                     conversations.append(messages)
                     maps.append(label_to_slot)
             labels = sorted({label for m in maps for label in m})
-            probs = judge.choose(conversations, labels)
+            probs = judge.choose(conversations, labels, prefix=ANSWER_PREFIX)
             for k, (source, pid) in enumerate(chunk):
                 per_order = []
                 for raw, label_to_slot in zip(probs[2 * k : 2 * k + 2], maps[2 * k : 2 * k + 2]):
