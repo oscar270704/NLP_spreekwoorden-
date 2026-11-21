@@ -157,3 +157,18 @@ def test_baselines(config):
     assert report["choice"]["first_candidate"] == 1.0 and report["choice"]["kinds"] == {"choice": 3}
     with pytest.raises(PermissionError):
         choice_baseline(config, "test")
+
+
+def test_moral_sheet_and_check(config, tmp_path):
+    from spreekwoord.moral import moral_check_sheet, moral_sheet
+
+    config["reward"]["place"]["require_most_similar"] = False
+    sheet = moral_sheet(config, "dev", n=3)
+    text = sheet.read_text(encoding="utf-8-sig")
+    assert "similarity" not in text  # blind: the scores are in key.json
+    with pytest.raises(FileExistsError):
+        moral_sheet(config, "dev", n=3)
+    with pytest.raises(PermissionError):
+        moral_sheet(config, "test")
+    with pytest.raises(ValueError, match="at least 10"):
+        moral_check_sheet(sheet.parent)

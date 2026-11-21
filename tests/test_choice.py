@@ -340,3 +340,28 @@ def test_moral_summary_shows_the_share_per_threshold():
     assert summary["n"] == 4 and summary["last_is_most_similar"] == 0.75
     assert summary["share_moral_at"] == {0.3: 0.5, 0.5: 0.25}
     assert moral_summary([]) == {}
+
+
+def test_moral_check_ranks_rules_against_the_answers(tmp_path):
+    import json
+
+    from spreekwoord.moral import agreement, moral_check_sheet, read_answers
+
+    # Made-up answers and similarities: "ja" exactly where the similarity is 0.5 or more.
+    sims = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.15, 0.55]
+    lines = ["nr;tekst;moraal"] + [f"{i};blorp;{'ja' if s >= 0.5 else 'nee'}" for i, s in enumerate(sims, start=1)]
+    lines.append("13;blorp;")  # left empty: not counted
+    (tmp_path / "moraal.csv").write_text("\n".join(lines), encoding="utf-8-sig")
+    key = [{"nr": i, "reward_similarity": s, "reward_most_similar": i % 2 == 0} for i, s in enumerate(sims, start=1)]
+    key.append({"nr": 13, "reward_similarity": 0.9, "reward_most_similar": True})
+    (tmp_path / "key.json").write_text(json.dumps(key), encoding="utf-8")
+    assert len(read_answers(tmp_path / "moraal.csv")) == 12
+    _, report = moral_check_sheet(tmp_path)
+    assert next(iter(report["rules"].values()))["accuracy"] == 1.0  # best first
+    assert report["rules"]["reward, drempel 0.5"]["accuracy"] == 1.0
+    assert report["rules"]["reward, drempel 0.5, meest gelijkend"]["accuracy"] < 1.0
+    assert report["rules"]["altijd moraal"]["share_predicted"] == 1.0
+    assert agreement([True, False], [True, True]) == {"accuracy": 0.5, "precision": 0.5, "recall": 1.0, "share_predicted": 1.0}
+    (tmp_path / "moraal.csv").write_text("nr;moraal\n1;misschien", encoding="utf-8-sig")
+    with pytest.raises(ValueError, match="ja of nee"):
+        read_answers(tmp_path / "moraal.csv")

@@ -21,8 +21,10 @@ invented, and v9's 384-token copy shrinks to about 15 tokens.
   or more became 1.0, so two or three candidates often tied and GRPO had nothing to learn from.
 - place (`place.method`):
   - `none`: every place counts 1.0; only the proverb is learned.
-  - `rule`: no judge. The last sentence is the moral when it is the source sentence closest to the
-    proverb's meaning (reward embedder) and that similarity is at least `moral_similarity`. The place
+  - `rule`: no judge. The last sentence is the moral when its similarity to the proverb's meaning is
+    at least `moral_similarity` and (with `require_most_similar`) no other sentence is closer.
+    `embedder`: `reward` (config["embedder"]) or `retrieval` (the e5 search model); calibrate with
+    run.py moral-sheet / moral-check. The place
     value then comes from `if_moral`, otherwise from `otherwise`. Not calibrated against people.
   - `table`: the v9 place table (run.py judge-place), relative to the best allowed place.
 
@@ -58,6 +60,8 @@ PLACE_METHODS = ("none", "rule", "table")
 @dataclass(frozen=True)
 class PlaceRule:
     moral_similarity: float = 0.5
+    embedder: str = "reward"  # reward: config["embedder"]; retrieval: the e5 search model (moral.py)
+    require_most_similar: bool = True
     if_moral: Mapping[str, float] = field(default_factory=dict)
     otherwise: Mapping[str, float] = field(default_factory=dict)
 
@@ -100,7 +104,7 @@ class ChoiceSettings:
             raise ValueError(f"reward.place.method must be one of {PLACE_METHODS}, got {method!r}")
         rule, scale = PlaceRule(), None
         if method == "rule":
-            unknown = sorted(set(place) - {"moral_similarity", "if_moral", "otherwise"})
+            unknown = sorted(set(place) - {"moral_similarity", "embedder", "require_most_similar", "if_moral", "otherwise"})
             if unknown:
                 raise ValueError(f"reward.place (rule) has unknown keys {unknown}")
             for profile in ("if_moral", "otherwise"):
@@ -109,6 +113,8 @@ class ChoiceSettings:
                     raise ValueError(f"reward.place.{profile} has unknown places {sorted(names)}")
             rule = PlaceRule(
                 moral_similarity=float(place.get("moral_similarity", 0.5)),
+                embedder=str(place.get("embedder", "reward")),
+                require_most_similar=bool(place.get("require_most_similar", True)),
                 if_moral={k: float(v) for k, v in (place.get("if_moral") or {}).items()},
                 otherwise={k: float(v) for k, v in (place.get("otherwise") or {}).items()},
             )
@@ -266,7 +272,8 @@ def render_answer(
 # --- the reward -------------------------------------------------------------------------------------
 
 
-def moral_check(source: str, paraphrase: str, embedder: Any, threshold: float) -> dict[str, Any]:
+def moral_check(source: str, paraphrase: str, embedder: Any, threshold: float,
+                require_most_similar: bool = True) -> dict[str, Any]:
     """Is the last sentence the moral for this proverb: the sentence closest to its meaning, at
     least `threshold` similar? Vectors are unit length (semantic.py), so the dot product is cosine."""
     import numpy as np
@@ -280,7 +287,8 @@ def moral_check(source: str, paraphrase: str, embedder: Any, threshold: float) -
     similarities = vectors[1:] @ vectors[0]
     last = float(similarities[-1])
     most = int(np.argmax(similarities)) == len(parts) - 1
-    return {"is_moral": bool(most and last >= threshold), "similarity": last, "last_is_most_similar": most}
+    return {"is_moral": bool((most or not require_most_similar) and last >= threshold), "similarity": last,
+            "last_is_most_similar": most}
 
 
 def moral_summary(checks: Sequence[Mapping[str, Any]], thresholds=(0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6)) -> dict:
@@ -338,7 +346,8 @@ def credit(
     elif settings.place_method == "rule":
         if paraphrases is None:
             raise ValueError("place.method 'rule' needs the paraphrases and the reward embedder")
-        moral = moral_check(source, paraphrases[proverb_id], embedder, settings.rule.moral_similarity)
+        moral = moral_check(source, paraphrases[proverb_id], embedder, settings.rule.moral_similarity,
+                            settings.rule.require_most_similar)
         profile = settings.rule.if_moral if moral["is_moral"] else settings.rule.otherwise
         place = float(profile.get(name, 0.0))
     else:  # table, relative to the best place this task offers
@@ -546,7 +555,8 @@ def choice_baseline(config: Mapping[str, Any], split: str, *, policy: str = "bes
         places[parsed.get("slot", "geen")] += 1
         if settings.place_method == "rule":
             checks = {pid: moral_check(source, resources.paraphrases[pid], resources.embedder,
-                                       settings.rule.moral_similarity) for pid in candidate_ids}
+                                       settings.rule.moral_similarity, settings.rule.require_most_similar)
+                      for pid in candidate_ids}
             morals += [c["is_moral"] for c in checks.values()]
             judged = {pid: resources.fit_table.get(source, pid) for pid in candidate_ids}
             judged = {pid: j for pid, j in judged.items() if j is not None}

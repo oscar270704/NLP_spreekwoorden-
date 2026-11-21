@@ -37,7 +37,9 @@ reward:
   slots: [start, before_last, end, replace_last]   # the prompt lists the same four places
   place:
     method: rule            # none: every place 1.0 | rule | table: the v9 place table
-    moral_similarity: 0.5   # reward embedder; the last sentence must also be the most similar one
+    embedder: reward        # reward (MiniLM) or retrieval (e5); choose with run.py moral-sheet / moral-check
+    moral_similarity: 0.5   # not calibrated: on dev only 11% of the pairs counted as moral
+    require_most_similar: true  # the last sentence must also be the source sentence closest to the meaning
     if_moral:               # the last sentence says what the proverb says
       replace_last: 1.0
       before_last: 0.6

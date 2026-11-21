@@ -812,9 +812,15 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
         from spreekwoord.judge import place_table_path
 
         place_table = PlaceTable.load(place_table_path(config))
+    embedder = build_embedder(config["embedder"])
+    if getattr(settings, "place_method", None) == "rule" and settings.rule.embedder != "reward":
+        # Reward mode choice: the embedder only decides the moral, so the one the rule asks for.
+        from spreekwoord.moral import moral_embedder
+
+        embedder = moral_embedder(config, settings.rule.embedder)
     return RewardResources(
         paraphrases={entry["proverb_id"]: entry["paraphrase"] for entry in lexicon},
-        embedder=build_embedder(config["embedder"]),
+        embedder=embedder,
         nli=nli,
         ignored_ids=ignored_ids(lexicon, config),
         fit_table=fit_table,

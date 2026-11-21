@@ -151,6 +151,26 @@ def cmd_table_baseline(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_moral_sheet(args: argparse.Namespace) -> int:
+    from spreekwoord.moral import moral_sheet
+
+    print(moral_sheet(_load_config(args), args.split, n=args.n, out=args.out))
+    return 0
+
+
+def cmd_moral_check(args: argparse.Namespace) -> int:
+    from spreekwoord.moral import moral_check_sheet
+
+    path, report = moral_check_sheet(Path(args.sheet), out=args.out)
+    print(path)
+    print(f"{report['n']} rijen beantwoord; jij zag een moraal in {report['share_moral_by_you']:.0%}")
+    for rule, r in list(report["rules"].items())[: args.top]:
+        fmt = lambda v: "-" if v is None else f"{v:.0%}"
+        print(f"  {fmt(r['accuracy']):>4} juist | precisie {fmt(r['precision']):>4} | recall {fmt(r['recall']):>4}"
+              f" | voorspelt moraal {fmt(r['share_predicted']):>4} | {rule}")
+    return 0
+
+
 def cmd_sft(args: argparse.Namespace) -> int:
     from spreekwoord.sft import run_sft
 
@@ -339,6 +359,16 @@ def build_parser() -> argparse.ArgumentParser:
     baseline.add_argument("--final", action="store_true", help="allow the test split (final report only)")
     baseline.add_argument("--policy", choices=["best", "first"], default="best",
                           help="reward mode choice: best choice from the tables, or always candidate 1 (position check)")
+
+    msheet = add("moral-sheet", cmd_moral_sheet, "Blind sheet to calibrate the moral rule (reward mode choice), dev only.")
+    msheet.add_argument("--split", choices=["train", "dev"], default="dev")
+    msheet.add_argument("--n", type=int, default=30, help="number of texts")
+    msheet.add_argument("--out", default=None, help="another folder for the sheet")
+
+    mcheck = add("moral-check", cmd_moral_check, "Compare the moral rules with your answers in moraal.csv.")
+    mcheck.add_argument("--sheet", required=True, help="the folder made by moral-sheet")
+    mcheck.add_argument("--out", default=None)
+    mcheck.add_argument("--top", type=int, default=12, help="rules to print, best first")
 
     sft = add("sft", cmd_sft, "SFT warm-up with LoRA on the best choices from the tables (reward mode choice).")
     sft.add_argument("--smoke", action="store_true", help="apply the config's smoke overrides")
