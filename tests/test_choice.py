@@ -330,3 +330,13 @@ def test_make_config_merges_lora_generation_and_smoke():
     assert result["smoke"]["grpo"]["max_steps"] == 2 and result["smoke"]["grpo"]["num_generations"] == 4
     assert result["smoke"]["train_limit"] == 8 and result["sft"]["epochs"] == 2
     assert result["reward"]["mode"] == "choice" and result["run_name"] == "qwen2.5-1.5b-grpo-v10"
+
+
+def test_moral_summary_shows_the_share_per_threshold():
+    from spreekwoord.choice import moral_summary
+
+    checks = [{"similarity": s, "last_is_most_similar": m} for s, m in [(0.2, True), (0.4, True), (0.6, True), (0.6, False)]]
+    summary = moral_summary(checks, thresholds=(0.3, 0.5))
+    assert summary["n"] == 4 and summary["last_is_most_similar"] == 0.75
+    assert summary["share_moral_at"] == {0.3: 0.5, 0.5: 0.25}
+    assert moral_summary([]) == {}

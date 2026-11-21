@@ -275,12 +275,29 @@ def moral_check(source: str, paraphrase: str, embedder: Any, threshold: float) -
 
     parts = sentences(source)
     if not parts or embedder is None:
-        return {"is_moral": False, "similarity": None}
+        return {"is_moral": False, "similarity": None, "last_is_most_similar": None}
     vectors = np.asarray(embedder.encode([paraphrase, *parts]), dtype=float)
     similarities = vectors[1:] @ vectors[0]
     last = float(similarities[-1])
-    return {"is_moral": bool(int(np.argmax(similarities)) == len(parts) - 1 and last >= threshold),
-            "similarity": last}
+    most = int(np.argmax(similarities)) == len(parts) - 1
+    return {"is_moral": bool(most and last >= threshold), "similarity": last, "last_is_most_similar": most}
+
+
+def moral_summary(checks: Sequence[Mapping[str, Any]], thresholds=(0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6)) -> dict:
+    """How the moral rule would decide at other thresholds, to pick moral_similarity on dev."""
+    import numpy as np
+
+    checks = [c for c in checks if c["similarity"] is not None]
+    if not checks:
+        return {}
+    sims = np.array([c["similarity"] for c in checks])
+    most = np.array([bool(c["last_is_most_similar"]) for c in checks])
+    return {
+        "n": len(checks),
+        "last_is_most_similar": float(most.mean()),
+        "similarity_quantiles": {q: round(float(np.quantile(sims, q)), 3) for q in (0.1, 0.25, 0.5, 0.75, 0.9)},
+        "share_moral_at": {t: float((most & (sims >= t)).mean()) for t in thresholds},
+    }
 
 
 def _best_judged_fit(source: str, candidate_ids: Sequence[str], fit_table) -> float | None:
@@ -521,15 +538,20 @@ def choice_baseline(config: Mapping[str, Any], split: str, *, policy: str = "bes
     tag = "table" if policy == "best" else "first"
     output = run_dir_for(dict(config)) / f"generations-{tag}" / f"{split}.jsonl"
     output.parent.mkdir(parents=True, exist_ok=True)
-    rows, places, morals = [], Counter(), []
+    rows, places, morals, best_checks = [], Counter(), [], []
     for example in build_dataset(dict(config), split):
         answer = baseline_answer(example, policy, settings, resources)
         source, candidate_ids = example["source_text"], list(example["candidate_ids"])
         parsed = parse_answer(answer, len(candidate_ids), settings.slots)
         places[parsed.get("slot", "geen")] += 1
         if settings.place_method == "rule":
-            morals += [moral_check(source, resources.paraphrases[pid], resources.embedder,
-                                   settings.rule.moral_similarity)["is_moral"] for pid in candidate_ids]
+            checks = {pid: moral_check(source, resources.paraphrases[pid], resources.embedder,
+                                       settings.rule.moral_similarity) for pid in candidate_ids}
+            morals += [c["is_moral"] for c in checks.values()]
+            judged = {pid: resources.fit_table.get(source, pid) for pid in candidate_ids}
+            judged = {pid: j for pid, j in judged.items() if j is not None}
+            if judged:  # the candidate the judge rates best: the one the policy should pick
+                best_checks.append(checks[max(judged, key=judged.get)])
         rows.append({
             "text_id": example["text_id"],
             "source_text": source,
@@ -541,13 +563,19 @@ def choice_baseline(config: Mapping[str, Any], split: str, *, policy: str = "bes
         })
     output.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     summary = {"places": dict(places.most_common()),
-               "share_moral_pairs": mean(morals) if morals else None}
+               "share_moral_pairs": mean(morals) if morals else None,
+               "moral_best_candidate": moral_summary(best_checks)}
     write_meta(output, run_metadata(dict(config), step=f"choice-baseline-{policy}", config_hash=config_hash(dict(config)),
                                     split=split, final=final, n_rows=len(rows), summary=summary))
     print(f"plekken: {summary['places']}")
     if morals:
         print(f"laatste zin herkend als moraal in {summary['share_moral_pairs']:.0%} van de (tekst, kandidaat)-paren"
               f" (place.moral_similarity {settings.rule.moral_similarity})")
+        m = summary["moral_best_candidate"]
+        if m:
+            print(f"best passende kandidaat ({m['n']} teksten): laatste zin is de meest gelijkende zin in"
+                  f" {m['last_is_most_similar']:.0%}; gelijkenis met de laatste zin, kwantielen {m['similarity_quantiles']}")
+            print("aandeel moraal per drempel: " + ", ".join(f"{t}: {v:.0%}" for t, v in m["share_moral_at"].items()))
     return output
 
 
