@@ -53,6 +53,7 @@ reward:
     low: 0.25
     high: 0.75
   place:
+    method: rank
     relative: true
     low: 0.6
     high: 1.0
