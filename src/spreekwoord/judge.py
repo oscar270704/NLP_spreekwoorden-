@@ -493,49 +493,37 @@ def run_judge_place(config: Mapping[str, Any], *, split: str | None = None, gene
 # v3: v2 asked for a place that "connects to the sentence before and after"; no edge has both, and v2
 # never chose vooraan, achteraan or a replacement. Each version has its own table file, since the
 # keys do not hold the prompt version.
-PLACE_RANK_VERSION = "place-rank-v3"
+# v4: v3 still chose "between two sentences" for all 300 dev pairs; the markers inside one text read
+# as sentence numbers. v4 shows each place as a whole version of the text.
+PLACE_RANK_VERSION = "place-rank-v4"
 ANSWER_PREFIX = "["
 LABELS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-PLACE_RANK_USER = """Tekst, met tussen haakjes de plekken waar een zin kan komen:
-{marked}
-{replace_block}
-Spreekwoord: "{form}"
-Betekenis: {meaning}
+PLACE_RANK_USER = """Hieronder staan {count} versies van dezelfde tekst. Ze verschillen alleen in waar het
+spreekwoord "{form}" (betekenis: {meaning}) als aparte zin staat{replace_note}.
 
-Het spreekwoord komt als aparte zin in deze tekst. Op welke plek past het het best? Elke plek kan de beste
-zijn: vooraan als inleiding op wat volgt, tussen twee zinnen vlak na of voor het moment waar het over gaat,
-of achteraan als afsluitende les.{replace_hint}
-Antwoord met de letter van de plek tussen haakjes, bijvoorbeeld [B]."""
+{versions}
+
+In welke versie staat het spreekwoord op de plek waar het het best past, zodat de tekst het natuurlijkst
+leest? Vooraan, ergens tussen twee zinnen of achteraan: elke plek kan de beste zijn.
+Antwoord met de letter van die versie tussen haakjes, bijvoorbeeld [B]."""
 
 
 def build_place_rank_messages(
     source: str, form: str, meaning: str, order: Sequence[str]
 ) -> tuple[list[dict[str, str]], dict[str, str]]:
-    """Messages and label -> slot. `order` is the list of slots in the order the labels are handed out;
-    the markers stay where their slot is in the text."""
-    from spreekwoord.insertion import sentences
+    """Messages and label -> slot. Every place is shown as the whole text with the proverb in it, as
+    versions [A], [B], ... in the order of `order` (v3 marked the places inside one text, and the judge
+    read the markers as sentence numbers: it never chose an edge)."""
+    from spreekwoord.insertion import render
 
     if len(order) > len(LABELS):
         raise ValueError(f"{len(order)} places is more than the {len(LABELS)} labels")
-    label_of = {slot: LABELS[i] for i, slot in enumerate(order)}
-    parts = sentences(source)
-    marked = []
-    for i, sentence in enumerate(parts):
-        marked.append(f"[{label_of[f'ins{i}']}]")
-        marked.append(sentence)
-    marked.append(f"[{label_of[f'ins{len(parts)}']}]")
-    replaces = [slot for slot in order if slot.startswith("rep")]
-    replace_block = ""
-    if replaces:
-        lines = [f'[{label_of[f"rep{i}"]}] in de plaats van de zin "{parts[i]}"' for i in range(len(parts)) if f"rep{i}" in label_of]
-        replace_block = "\nOf het spreekwoord vervangt een zin:\n" + "\n".join(lines) + "\n"
-    hint = (" Het mag ook een zin vervangen die al hetzelfde zegt als het spreekwoord; dan staat er niets dubbel."
-            if replaces else "")
-    user = PLACE_RANK_USER.format(
-        marked=" ".join(marked), replace_block=replace_block, form=form, meaning=meaning.strip(), replace_hint=hint
-    )
+    label_to_slot = {LABELS[i]: slot for i, slot in enumerate(order)}
+    versions = "\n\n".join(f"[{label}] {render(source, form, slot)}" for label, slot in label_to_slot.items())
+    note = ", of het vervangt de laatste zin" if any(slot.startswith("rep") for slot in order) else ""
+    user = PLACE_RANK_USER.format(count=len(order), form=form, meaning=meaning.strip(), replace_note=note, versions=versions)
     messages = [{"role": "system", "content": PLACE_SYSTEM}, {"role": "user", "content": user}]
-    return messages, {label: slot for slot, label in label_of.items()}
+    return messages, label_to_slot
 
 
 def judge_places_rank(
@@ -559,7 +547,10 @@ def judge_places_rank(
     pairs = list(dict.fromkeys((source, pid) for source, pid, _ in items if pid in lexicon))
     todo = [(s, p) for s, p in pairs if any(place_key(s, p, slot) not in seen for slot in slots(s, allow_replace))]
     if todo and judge is None:
-        judge = Judge(settings_from(config))
+        # Every version is the whole text: longer prompts, so more room and smaller batches.
+        settings = settings_from(config)
+        judge = Judge({**settings, "max_length": max(int(settings.get("max_length", 768)), 2048),
+                       "batch_size": min(int(settings.get("batch_size", 8)), 4)})
     step = 32
     with path.open("a", encoding="utf-8") as handle:
         for start in range(0, len(todo), step):

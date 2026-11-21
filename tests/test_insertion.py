@@ -276,13 +276,14 @@ def test_v9_config_is_built_on_v8(tmp_path):
 # --- place by ranking ---------------------------------------------------------------------------
 
 
-def test_rank_prompt_marks_every_place_once():
+def test_rank_prompt_shows_every_place_as_a_whole_version():
     order = slots(SOURCE)
     messages, label_to_slot = build_place_rank_messages(SOURCE, "blorp de kwarg", "hard werken", order)
     text = messages[-1]["content"]
-    assert "[A] Hij werkt heel hard aan zijn oude huis. [B] Het regent buiten. [C] Hard werken loont altijd. [D]" in text
-    assert '[G] in de plaats van de zin "Hard werken loont altijd."' in text
     assert label_to_slot == dict(zip("ABCDEFG", order))
+    assert "[A] Blorp de kwarg. Hij werkt heel hard" in text
+    assert "[D] Hij werkt heel hard aan zijn oude huis. Het regent buiten. Hard werken loont altijd. Blorp de kwarg." in text
+    assert "7 versies" in text
     _, reverse = build_place_rank_messages(SOURCE, "blorp de kwarg", "hard werken", order[::-1])
     assert reverse["A"] == "rep2" and reverse["G"] == "ins0"
 
@@ -300,8 +301,9 @@ class RankJudge:
         out = []
         for messages in conversations:
             self.calls += 1
-            marked = messages[-1]["content"].splitlines()[1]
-            pick = "A" if self.biased else re.findall(r"\[([A-Z])\]", marked)[-1]
+            versions = dict(re.findall(r"^\[([A-Z])\] (.*)$", messages[-1]["content"], flags=re.M))
+            end = [l for l, t in versions.items() if t.endswith("altijd. Blorp de kwarg.")]
+            pick = "A" if self.biased else end[0]
             out.append([0.9 if label == pick else 0.1 / (len(labels) - 1) for label in labels])
         return out
 
@@ -312,7 +314,7 @@ def test_rank_judge_averages_both_orders():
     items = [(SOURCE, "p1", s) for s in slots(SOURCE)]
     judge = RankJudge()
     path, counts = judge_places(items, lexicon, config, judge=judge, progress=False)
-    assert path.name == "t-place-rank-v3.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
+    assert path.name == "t-place-rank-v4.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
     assert judge.calls == 2  # one pair, two orders
     table = PlaceTable.load(path)
     assert table.get(SOURCE, "p1", "ins3") == pytest.approx(0.9 / (0.9 + 6 * 0.1 / 6), rel=0.01)
