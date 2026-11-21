@@ -312,7 +312,7 @@ def test_rank_judge_averages_both_orders():
     items = [(SOURCE, "p1", s) for s in slots(SOURCE)]
     judge = RankJudge()
     path, counts = judge_places(items, lexicon, config, judge=judge, progress=False)
-    assert path.name == "t-place-rank-v2.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
+    assert path.name == "t-place-rank-v3.jsonl" and counts == {"asked": 1, "new": 1, "already": 0}
     assert judge.calls == 2  # one pair, two orders
     table = PlaceTable.load(path)
     assert table.get(SOURCE, "p1", "ins3") == pytest.approx(0.9 / (0.9 + 6 * 0.1 / 6), rel=0.01)

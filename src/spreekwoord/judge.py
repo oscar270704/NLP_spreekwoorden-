@@ -489,9 +489,11 @@ def run_judge_place(config: Mapping[str, Any], *, split: str | None = None, gene
 
 # --- place by ranking: one choice among all places ------------------------------------------------
 
-# v2: the answer starts with "[" for the model (v1 put only 42 % of the probability on the letters),
-# and its own table file, since the keys do not hold the prompt version.
-PLACE_RANK_VERSION = "place-rank-v2"
+# v2: the answer starts with "[" for the model (v1 put only 42 % of the probability on the letters).
+# v3: v2 asked for a place that "connects to the sentence before and after"; no edge has both, and v2
+# never chose vooraan, achteraan or a replacement. Each version has its own table file, since the
+# keys do not hold the prompt version.
+PLACE_RANK_VERSION = "place-rank-v3"
 ANSWER_PREFIX = "["
 LABELS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 PLACE_RANK_USER = """Tekst, met tussen haakjes de plekken waar een zin kan komen:
@@ -500,9 +502,9 @@ PLACE_RANK_USER = """Tekst, met tussen haakjes de plekken waar een zin kan komen
 Spreekwoord: "{form}"
 Betekenis: {meaning}
 
-Het spreekwoord komt als aparte zin in deze tekst. Op welke plek past het het best? Kies de plek waar het
-aansluit bij de zin ervoor en de zin erna, en die het dichtst staat bij het deel van de tekst waar het
-spreekwoord over gaat.{replace_hint}
+Het spreekwoord komt als aparte zin in deze tekst. Op welke plek past het het best? Elke plek kan de beste
+zijn: vooraan als inleiding op wat volgt, tussen twee zinnen vlak na of voor het moment waar het over gaat,
+of achteraan als afsluitende les.{replace_hint}
 Antwoord met de letter van de plek tussen haakjes, bijvoorbeeld [B]."""
 
 
@@ -527,7 +529,8 @@ def build_place_rank_messages(
     if replaces:
         lines = [f'[{label_of[f"rep{i}"]}] in de plaats van de zin "{parts[i]}"' for i in range(len(parts)) if f"rep{i}" in label_of]
         replace_block = "\nOf het spreekwoord vervangt een zin:\n" + "\n".join(lines) + "\n"
-    hint = " Laat het een zin alleen vervangen als die zin al hetzelfde zegt als het spreekwoord." if replaces else ""
+    hint = (" Het mag ook een zin vervangen die al hetzelfde zegt als het spreekwoord; dan staat er niets dubbel."
+            if replaces else "")
     user = PLACE_RANK_USER.format(
         marked=" ".join(marked), replace_block=replace_block, form=form, meaning=meaning.strip(), replace_hint=hint
     )
