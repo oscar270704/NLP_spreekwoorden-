@@ -96,7 +96,10 @@ reward:
   - replace_last
   place:
     method: rule
-    moral_similarity: 0.5
+    embedder: retrieval
+    moral_similarity: 0.85
+    require_most_similar: true
+    embedder_device: cpu
     if_moral:
       replace_last: 1.0
       before_last: 0.6
