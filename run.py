@@ -357,8 +357,8 @@ def build_parser() -> argparse.ArgumentParser:
     baseline = add("table-baseline", cmd_table_baseline, "Insert the best (proverb, place) from the tables; no model.")
     baseline.add_argument("--split", choices=["train", "dev", "test"], default="dev")
     baseline.add_argument("--final", action="store_true", help="allow the test split (final report only)")
-    baseline.add_argument("--policy", choices=["best", "first"], default="best",
-                          help="reward mode choice: best choice from the tables, or always candidate 1 (position check)")
+    baseline.add_argument("--policy", choices=["best", "first", "random", "random-end", "best-end"], default="best",
+                          help="reward mode choice: best from the tables, candidate 1, random, random achteraan, best-fit achteraan")
 
     msheet = add("moral-sheet", cmd_moral_sheet, "Blind sheet to calibrate the moral rule (reward mode choice), dev only.")
     msheet.add_argument("--split", choices=["train", "dev"], default="dev")

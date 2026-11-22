@@ -173,3 +173,19 @@ def test_moral_sheet_and_check(config, tmp_path):
         moral_sheet(config, "test")
     with pytest.raises(ValueError, match="at least 10"):
         moral_check_sheet(sheet.parent)
+
+
+def test_more_baselines(config):
+    from spreekwoord.choice import choice_baseline
+
+    for policy in ("random", "random-end", "best-end"):
+        path = choice_baseline(config, "dev", policy=policy)
+        assert path.parent.name == f"generations-{policy}"
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+        assert len(rows) == 3
+        if policy.endswith("-end"):
+            assert all(r["answer"].endswith("Plek: achteraan") for r in rows)
+        if policy == "best-end":
+            assert all(r["candidate_ids"][int(r["answer"].split()[1]) - 1] == "p1" for r in rows)
+    again = choice_baseline(config, "dev", policy="random")
+    assert again.read_text(encoding="utf-8") == path.parent.parent.joinpath("generations-random", "dev.jsonl").read_text(encoding="utf-8")

@@ -293,7 +293,7 @@ def moral_check(source: str, paraphrase: str, embedder: Any, threshold: float,
             "last_is_most_similar": most}
 
 
-def moral_summary(checks: Sequence[Mapping[str, Any]], thresholds=(0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6)) -> dict:
+def moral_summary(checks: Sequence[Mapping[str, Any]], thresholds=(0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.825, 0.85, 0.875, 0.9)) -> dict:
     """How the moral rule would decide at other thresholds, to pick moral_similarity on dev."""
     import numpy as np
 
@@ -516,12 +516,33 @@ def _resources(config: Mapping[str, Any]):
     return build_resources(config)
 
 
+BASELINE_POLICIES = ("best", "first", "random", "random-end", "best-end")
+
+
 def baseline_answer(example: Mapping[str, Any], policy: str, settings: ChoiceSettings, resources) -> str:
-    """`best`: the best choice from the tables (the upper bound for this reward). `first`: candidate 1
-    at the first place in `slots`, which shows how much position alone is worth."""
+    """Answers without a model, to read the trained model's numbers against:
+    - `best`: the best choice from the tables (the upper bound for this reward);
+    - `first`: candidate 1 at the first place in `slots` (what position alone is worth);
+    - `random`: a random candidate at a random place (what chance is worth);
+    - `random-end`: a random candidate, always achteraan (the safe place, no proverb choice);
+    - `best-end`: the candidate with the highest judged fit, always achteraan (proverb choice
+      without place choice).
+    Random choices are seeded with the text_id, so every run gives the same file."""
+    import random
+
     candidate_ids = list(example["candidate_ids"])
+    if not candidate_ids:
+        return format_answer(None)
+    rng = random.Random(f"baseline:{example['text_id']}")
     if policy == "first":
-        return format_answer(1, settings.slots[0]) if candidate_ids else format_answer(None)
+        return format_answer(1, settings.slots[0])
+    if policy == "random":
+        return format_answer(rng.randint(1, len(candidate_ids)), rng.choice(settings.slots))
+    if policy == "random-end":
+        return format_answer(rng.randint(1, len(candidate_ids)), "end")
+    if policy == "best-end":
+        judged = [resources.fit_table.get(example["source_text"], pid) or 0.0 for pid in candidate_ids]
+        return format_answer(judged.index(max(judged)) + 1, "end")
     best = best_choice(example["source_text"], candidate_ids, settings, fit_table=resources.fit_table,
                        place_table=resources.place_table, paraphrases=resources.paraphrases,
                        embedder=resources.embedder)
@@ -541,12 +562,12 @@ def choice_baseline(config: Mapping[str, Any], split: str, *, policy: str = "bes
 
     if split == "test" and not final:
         raise PermissionError("the test split needs final=True (--final); tune on dev")
-    if policy not in ("best", "first"):
-        raise ValueError(f"policy must be 'best' or 'first', got {policy!r}")
+    if policy not in BASELINE_POLICIES:
+        raise ValueError(f"policy must be one of {BASELINE_POLICIES}, got {policy!r}")
     settings = ChoiceSettings.from_config(config["reward"])
     resources = _resources(config)
     forms = {pid: display_form(e["canonical_form"]) for pid, e in resources.entries.items()}
-    tag = "table" if policy == "best" else "first"
+    tag = "table" if policy == "best" else policy
     output = run_dir_for(dict(config)) / f"generations-{tag}" / f"{split}.jsonl"
     output.parent.mkdir(parents=True, exist_ok=True)
     rows, places, morals, best_checks = [], Counter(), [], []

@@ -4,11 +4,12 @@
 #   bash scripts/run_v10.sh <stage>     stages: config baseline smoke sft train eval
 #
 # config    configs/train.v10.yaml from train.yaml + the v8, v9 and v10 patches
-# baseline  no model: the best choice from the tables, and "always candidate 1" (position check)
+# baseline  no model: best choice from the tables, candidate 1, random, random achteraan, best-fit achteraan
 # smoke     a few SFT and GRPO steps and generations
 # sft       SFT warm-up with LoRA on the best choices of the train texts, one per seed in SEEDS
 # train     GRPO on the SFT adapter, one run per seed in SEEDS (default 13)
 # eval      dev generations of the adapter and the base model, scored and compared with the baselines
+# sft-eval  dev generations of the SFT adapter alone, to see what the warm-up did before GRPO
 #
 # Settings: SEEDS (default "13"). Test stays closed (AGENTS.md rule 4).
 set -euo pipefail
@@ -66,8 +67,19 @@ stage_baseline() {
   dir="$(run_dir "$(value 'config["seed"]')")"
   $PY run.py table-baseline --config "$CONFIG" --split dev --policy best
   $PY run.py evaluate --config "$CONFIG" --generations "$dir/generations-table/dev.jsonl"
-  $PY run.py table-baseline --config "$CONFIG" --split dev --policy first
-  $PY run.py evaluate --config "$CONFIG" --generations "$dir/generations-first/dev.jsonl"
+  for policy in first random random-end best-end; do
+    $PY run.py table-baseline --config "$CONFIG" --split dev --policy "$policy"
+    $PY run.py evaluate --config "$CONFIG" --generations "$dir/generations-$policy/dev.jsonl"
+  done
+}
+
+stage_sft_eval() {  # dev generations of the SFT adapter alone: did the warm-up or GRPO decide?
+  require_clean_git
+  for seed in $SEEDS; do
+    dir="$(run_dir "$seed")"
+    $PY run.py generate --config "$CONFIG" --seed "$seed" --split dev --adapter "$dir/sft-adapter"
+    $PY run.py evaluate --config "$CONFIG" --generations "$dir/generations-sft-adapter/dev.jsonl"
+  done
 }
 
 stage_smoke() {
@@ -113,7 +125,7 @@ stage_eval() {
   for seed in $SEEDS; do
     model="$(run_dir "$seed")/generations-adapter/dev.scores.jsonl"
     $PY run.py compare --config "$CONFIG" --baseline "$(run_dir "$first")/generations-base/dev.scores.jsonl" --model "$model"
-    for tag in table first; do
+    for tag in table first random random-end best-end; do
       if [ -f "$base_dir/generations-$tag/dev.scores.jsonl" ]; then
         $PY run.py compare --config "$CONFIG" --baseline "$base_dir/generations-$tag/dev.scores.jsonl" --model "$model" \
           --out "${model%.scores.jsonl}.comparison-vs-$tag.json"
@@ -124,5 +136,6 @@ stage_eval() {
 
 case "${1:-}" in
   config|baseline|smoke|sft|train|eval) "stage_$1" ;;
-  *) sed -n '2,15p' "$0"; exit 2 ;;
+  sft-eval) stage_sft_eval ;;
+  *) sed -n '2,16p' "$0"; exit 2 ;;
 esac
