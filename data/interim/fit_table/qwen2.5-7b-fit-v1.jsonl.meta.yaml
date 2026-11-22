@@ -1,9 +1,9 @@
 step: judge-fit
-created: '2026-11-20T18:06:23+00:00'
+created: '2026-11-22T01:10:11+00:00'
 seed: 13
 config:
   seed: 13
-  run_name: qwen2.5-1.5b-grpo-v8.6
+  run_name: qwen2.5-1.5b-grpo-v10
   model:
     name_or_path: Qwen/Qwen2.5-1.5B-Instruct
     revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
@@ -37,104 +37,103 @@ config:
       pool: 50
       min_fit: 0.5
     max_candidate_share: 0.05
+    shuffle_candidates: true
+    shuffle_seed: 13
+    decoys:
+      share: 0.25
   prompt:
-    system: Je bent een Nederlandse redacteur. Je herschrijft teksten zodat ze passende
-      spreekwoorden en uitdrukkingen bevatten, terwijl de betekenis gelijk blijft.
-      Gebruik alleen spreekwoorden die echt passen en schrijf natuurlijk Nederlands.
-    user: 'Voorbeeld
+    candidate_style: numbered
+    system: Je kiest een passend spreekwoord voor een Nederlandse tekst en de plek
+      waar het als aparte zin komt. De tekst zelf verandert niet.
+    user: 'Kies uit de genummerde lijst het spreekwoord dat het best bij de tekst
+      past, en de plek waar het
 
-      Tekst: Ik wilde dit jaar te veel projecten tegelijk doen, en dat ging mis. Ik
-      kan er nu niets meer aan veranderen.
-
-      Spreekwoorden: "Te veel hooi op je vork nemen" en "Gedane zaken nemen geen keer"
-
-      Herschreven: Ik nam dit jaar te veel hooi op mijn vork, en dat ging mis. Gedane
-      zaken nemen geen keer.
+      als aparte zin in de tekst komt.
 
 
-      Mogelijk passende spreekwoorden:
+      Mogelijke plekken:
+
+      - vooraan
+
+      - voor de laatste zin
+
+      - achteraan
+
+      - vervang de laatste zin (als de laatste zin al zegt wat het spreekwoord zegt)
+
+
+      Antwoord met precies twee regels, zonder uitleg:
+
+      Spreekwoord: <nummer>
+
+      Plek: <een van de plekken hierboven>
+
+
+      Past geen enkel spreekwoord, antwoord dan met één regel:
+
+      Spreekwoord: geen
+
+
+      Spreekwoorden:
 
       {candidates}
-
-
-      Herschrijf de tekst hieronder zoals in het voorbeeld: vervang twee verschillende
-      zinsdelen elk
-
-      door een ander spreekwoord uit de lijst dat past. Laat de rest van de tekst
-      volledig staan en laat
-
-      geen zinnen weg. Schrijf geen lijst en geen uitleg. Geef alleen de herschreven
-      tekst.
 
 
       Tekst:
 
       {text}'
   reward:
-    weights:
-      base: 0.0
-      proverbs: 1.0
-      length: 0.5
-      form: 0.5
-    proverb:
-      candidate_credit: 1.0
-      other_credit: 0.25
-      decay: 0.5
-      max_per_sentence: 0.34
-      max_per_text: 2
-      excess_penalty: 1.0
-      repeat_penalty: 1.0
-      dump_penalty: 0.5
-    meaning:
-      low: 0.6
-      high: 0.9
+    mode: choice
     fit:
       method: table
-      low: 0.25
-      high: 0.75
-    faithfulness:
-      method: aligned
-      recall:
-        low: 0.6
-        high: 0.95
-      precision:
-        low: 0.4
-        high: 0.95
-      min_content_words: 2
-    integration:
-      mode: placement
-      glued_credit: 0.5
-      unchanged_overlap: 0.8
-      appended_credit: 0.3
-      min_shared_words: 2
-      allow_replaced_sentence: true
-    coverage:
-      max_removed_words_per_proverb: 5
-      low: 0.8
-      high: 0.95
-    length:
-      min_ratio: 0.8
-      max_ratio: 1.4
-    form:
-      duplicate: 0.5
-      repetition: 0.5
-      slash: 0.25
-      unfinished: 0.5
-      min_repeats: 3
+      relative: true
+      low: 0.6
+      high: 1.0
+      misfit_below: 0.5
+    misfit_penalty: 0.2
+    unparsed_penalty: 1.0
+    slots:
+    - start
+    - before_last
+    - end
+    - replace_last
+    place:
+      method: rule
+      embedder: retrieval
+      moral_similarity: 0.85
+      require_most_similar: true
+      embedder_device: cpu
+      if_moral:
+        replace_last: 1.0
+        before_last: 0.6
+        end: 0.6
+        start: 0.2
+      otherwise:
+        end: 1.0
+        before_last: 0.8
+        start: 0.5
+        replace_last: 0.0
   lora:
     r: 16
     lora_alpha: 32
     lora_dropout: 0.05
-    target_modules: all-linear
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
   grpo:
-    learning_rate: 5.0e-06
+    learning_rate: 1.0e-05
     num_train_epochs: 1
-    per_device_train_batch_size: 8
-    gradient_accumulation_steps: 2
-    num_generations: 8
-    max_completion_length: 384
-    temperature: 0.9
-    beta: 0.04
+    per_device_train_batch_size: 16
+    gradient_accumulation_steps: 4
+    num_generations: 16
+    max_completion_length: 32
+    temperature: 1.0
+    beta: 0.0
     scale_rewards: group
     logging_steps: 5
     save_strategy: steps
@@ -143,9 +142,12 @@ config:
     report_to: none
     log_completions: true
     gradient_checkpointing: true
-    mask_truncated_completions: true
+    mask_truncated_completions: false
+    generation_batch_size: 64
+    steps_per_generation: null
+    loss_type: dr_grpo
   generation:
-    max_new_tokens: 256
+    max_new_tokens: 32
     do_sample: false
     batch_size: 8
   evaluation:
@@ -155,16 +157,19 @@ config:
     train_limit: 4
     grpo:
       max_steps: 2
-      num_generations: 2
-      per_device_train_batch_size: 2
-      gradient_accumulation_steps: 1
+      num_generations: 4
+      per_device_train_batch_size: 4
+      gradient_accumulation_steps: 2
       max_completion_length: 32
       logging_steps: 1
       save_steps: 1
       log_completions: false
+      generation_batch_size: 8
     generation:
       max_new_tokens: 32
       batch_size: 2
+    sft:
+      max_steps: 2
   nli:
     backend: transformer
     model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
@@ -185,8 +190,15 @@ config:
   train_data:
     drop_meta: true
     drop_without_candidates: true
+  sft:
+    epochs: 2
+    learning_rate: 0.0001
+    batch_size: 8
+    gradient_accumulation_steps: 1
+    max_length: 1024
+    logging_steps: 10
 git:
-  commit: 927c5f2589c695502508a821d1ab6efd13b0ac16
+  commit: ab2f2f944716b016baa5145e114f6c85089971e1
   dirty: false
   branch: final-v7
   error: null
@@ -234,7 +246,7 @@ judge:
 prompt_version: fit-v1
 last_input:
   split: null
-  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-1.5b-grpo-v8.6/generations-base/dev.jsonl
-  asked: 306
+  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-1.5b-grpo-v10/generations-adapter/dev.jsonl
+  asked: 403
   new: 0
-  already: 306
+  already: 403
