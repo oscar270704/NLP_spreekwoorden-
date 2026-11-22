@@ -21,7 +21,12 @@
 # - SFT 4 epochs at 2e-4 instead of 2 at 1e-4 (first check it beats the baselines: run_v10.sh sft-eval);
 # - fit.low 0.8 instead of 0.6: a random candidate scored 0.93 of the best, too little to learn from;
 # - GRPO temperature 1.3: the entropy fell to 0.03 and up to 40% of the groups had one reward.
-run_name: qwen2.5-1.5b-grpo-v10.1
+# v10.2 (after v10.1: the SFT warm-up generalised to dev (place recall ~72%, best fit 49%), but it had
+# learned the train texts by heart (token accuracy 98.5%), so GRPO on the same texts started at a
+# train reward of 0.9-0.96 with 40-60% of the groups at one reward and entropy 0.02: nothing to learn):
+# - sft.text_share 0.5: SFT and GRPO get disjoint halves of the train texts;
+# - GRPO two epochs over its half (the same 250 steps), without the completion tables in the log.
+run_name: qwen2.5-1.5b-grpo-v10.2
 
 retrieval:                  # merged into the existing section
   shuffle_candidates: true
@@ -105,6 +110,8 @@ sft:
   gradient_accumulation_steps: 1
   max_length: 1024
   logging_steps: 10
+  text_share: 0.5           # half of the train texts for SFT, the other half for GRPO
+  split_seed: 13
 
 grpo:                       # merged into the existing section
   learning_rate: 1.0e-5
@@ -117,6 +124,8 @@ grpo:                       # merged into the existing section
   temperature: 1.3             # the first run fell to entropy 0.03
   beta: 0.0                 # with a PEFT model trl's reference is the base without adapter, not the SFT model
   loss_type: dr_grpo
+  num_train_epochs: 2       # over its half of the train texts
+  log_completions: false    # the tables made the log hard to read and the steps slower
   scale_rewards: group
   mask_truncated_completions: false  # a cut-off answer cannot be read and costs unparsed_penalty
 
@@ -126,6 +135,7 @@ generation:                 # merged into the existing section
 smoke:
   sft:
     max_steps: 2
+    text_share: 0           # a smoke run has too few texts to split (0: off)
   grpo:
     num_generations: 4
     per_device_train_batch_size: 4

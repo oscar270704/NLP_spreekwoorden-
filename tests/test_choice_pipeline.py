@@ -189,3 +189,17 @@ def test_more_baselines(config):
             assert all(r["candidate_ids"][int(r["answer"].split()[1]) - 1] == "p1" for r in rows)
     again = choice_baseline(config, "dev", policy="random")
     assert again.read_text(encoding="utf-8") == path.parent.parent.joinpath("generations-random", "dev.jsonl").read_text(encoding="utf-8")
+
+
+def test_text_share_splits_the_train_texts_between_sft_and_grpo(config):
+    from spreekwoord.choice import sft_rows
+    from spreekwoord.training import build_dataset
+
+    config["sft"]["text_share"] = 0.5
+    stats = {}
+    rows = sft_rows(config, stats=stats)
+    grpo = build_dataset(config, "train", part="grpo")
+    sft_texts = {r["prompt"][-1]["content"] for r in rows}
+    grpo_texts = {p[-1]["content"] for p in grpo["prompt"]}
+    assert sft_texts.isdisjoint(grpo_texts) and len(rows) + len(grpo) == 6
+    assert stats["part"] == "sft" and stats["rows_other_part"] == 6 - len(rows)

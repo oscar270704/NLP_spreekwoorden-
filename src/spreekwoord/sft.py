@@ -24,8 +24,28 @@ from typing import Any
 
 SFT_KEYS = frozenset(
     {"epochs", "learning_rate", "batch_size", "gradient_accumulation_steps", "max_length", "logging_steps",
-     "warmup", "max_steps"}
+     "warmup", "max_steps", "text_share", "split_seed"}
 )
+
+
+def split_part(rows, config: dict[str, Any], part: str) -> list:
+    """The train rows for the SFT warm-up or for GRPO. `sft.text_share` (e.g. 0.5) of the texts, chosen
+    by text_id with `sft.split_seed` (default 13), go to SFT and the rest to GRPO. Without text_share
+    (or 0) both get every text, as in v10 and v10.1."""
+    import random
+
+    if part not in ("sft", "grpo"):
+        raise ValueError(f"part must be 'sft' or 'grpo', got {part!r}")
+    settings = config.get("sft") or {}
+    share = settings.get("text_share")
+    if not share:
+        return list(rows)
+    share = float(share)
+    if not 0.0 < share < 1.0:
+        raise ValueError("sft.text_share must be between 0 and 1")
+    seed = int(settings.get("split_seed", 13))
+    to_sft = [random.Random(f"{seed}:sft-split:{r['text_id']}").random() < share for r in rows]
+    return [r for r, s in zip(rows, to_sft, strict=True) if s == (part == "sft")]
 # What the warm-up depends on; grpo settings can change without making it stale.
 SFT_SECTIONS = ("seed", "model", "lora", "sft", "prompt", "reward", "retrieval", "train_data", "lexicon_filter", "fit_judge")
 

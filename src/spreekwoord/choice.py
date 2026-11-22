@@ -624,7 +624,7 @@ def sft_rows(config: Mapping[str, Any], *, limit: int | None = None, stats: dict
     counts: Counter = Counter()
     data_stats: dict = {}
     rows = []
-    for example in build_dataset(dict(config), "train", limit=limit, stats=data_stats):
+    for example in build_dataset(dict(config), "train", limit=limit, stats=data_stats, part="sft"):
         answer = baseline_answer(example, "best", settings, resources)
         parsed = parse_answer(answer, len(example["candidate_ids"]), settings.slots)
         counts[parsed.get("slot", "geen")] += 1

@@ -53,10 +53,15 @@ def train_data_settings(config: dict[str, Any]) -> dict[str, bool]:
     return {key: bool(section.get(key, False)) for key in sorted(TRAIN_DATA_KEYS)}
 
 
-def build_dataset(config: dict[str, Any], split: str, limit: int | None = None, stats: dict | None = None):
+def build_dataset(
+    config: dict[str, Any], split: str, limit: int | None = None, stats: dict | None = None, part: str | None = None
+):
     """The prompt dataset. For the train split only, `train_data` can drop texts that are model
     commentary ("Ik ben een AI ...") or that have no candidate left after reranking, so the policy
-    never learns to force an unfitting proverb into a text. Counts go into `stats`."""
+    never learns to force an unfitting proverb into a text. Counts go into `stats`.
+
+    part ("sft" or "grpo", train split only): with `sft.text_share`, the SFT warm-up and GRPO get
+    disjoint train texts, so GRPO does not start on texts the warm-up has already learned by heart."""
     from datasets import Dataset
 
     from spreekwoord.data import read_split
@@ -69,8 +74,15 @@ def build_dataset(config: dict[str, Any], split: str, limit: int | None = None, 
         rows = rows[:limit]
     if not rows:
         raise ValueError(f"the {split} split is empty")
+    counts_part = {}
+    if part is not None and split == "train":
+        from spreekwoord.sft import split_part
+
+        before = len(rows)
+        rows = split_part(rows, config, part)
+        counts_part = {"part": part, "rows_other_part": before - len(rows)}
     filters = train_data_settings(config) if split == "train" else {k: False for k in TRAIN_DATA_KEYS}
-    counts = {"rows": len(rows), "dropped_meta": 0, "dropped_without_candidates": 0}
+    counts = {"rows": len(rows), "dropped_meta": 0, "dropped_without_candidates": 0, **counts_part}
     if filters["drop_meta"]:
         kept = [r for r in rows if meta_reason(r["text"]) is None]
         counts["dropped_meta"] = len(rows) - len(kept)
@@ -173,7 +185,8 @@ def train(
     precision = precision_settings(device)
 
     data_stats: dict[str, int] = {}
-    dataset = build_dataset(config, "train", limit=train_limit, stats=data_stats)
+    dataset = build_dataset(config, "train", limit=train_limit, stats=data_stats,
+                            part="grpo" if config.get("sft") else None)
     model_cfg = config["model"]
     tokenizer = load_tokenizer(model_cfg["name_or_path"], model_cfg.get("revision"))
     model = load_model(model_cfg["name_or_path"], model_cfg.get("revision"), precision["model_dtype"])

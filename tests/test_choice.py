@@ -329,7 +329,7 @@ def test_make_config_merges_lora_generation_and_smoke():
     assert result["grpo"]["steps_per_generation"] is None and result["grpo"]["beta"] == 0.0
     assert result["smoke"]["grpo"]["max_steps"] == 2 and result["smoke"]["grpo"]["num_generations"] == 4
     assert result["smoke"]["train_limit"] == 8 and result["sft"]["epochs"] == 4
-    assert result["reward"]["mode"] == "choice" and result["run_name"] == "qwen2.5-1.5b-grpo-v10.1"
+    assert result["reward"]["mode"] == "choice" and result["run_name"] == "qwen2.5-1.5b-grpo-v10.2"
 
 
 def test_moral_summary_shows_the_share_per_threshold():
@@ -373,3 +373,18 @@ def test_prompt_can_show_the_last_sentence():
     assert "{last_sentence}" not in messages[-1]["content"]
     plain = build_messages(SOURCE, LEXICON, {"user": "{candidates}\n{text}"})
     assert plain[-1]["content"].count("Wie grompelt") == 1
+
+
+def test_sft_and_grpo_get_disjoint_train_texts():
+    from spreekwoord.sft import split_part
+
+    rows = [{"text_id": f"t{i}"} for i in range(200)]
+    config = {"sft": {"text_share": 0.5, "split_seed": 13}}
+    sft, grpo = split_part(rows, config, "sft"), split_part(rows, config, "grpo")
+    assert {r["text_id"] for r in sft}.isdisjoint(r["text_id"] for r in grpo)
+    assert len(sft) + len(grpo) == 200 and 70 < len(sft) < 130
+    assert split_part(rows, config, "sft") == sft  # fixed by text_id and seed
+    assert split_part(rows, {"sft": {"text_share": 0}}, "grpo") == rows
+    assert split_part(rows, {}, "sft") == rows
+    with pytest.raises(ValueError):
+        split_part(rows, {"sft": {"text_share": 1.5}}, "sft")
