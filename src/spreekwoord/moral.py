@@ -44,18 +44,22 @@ class PrefixedEmbedder:
         return self._embedder.encode([self._prefix + t for t in texts])
 
 
-def moral_embedder(config: Mapping[str, Any], which: str):
+def moral_embedder(config: Mapping[str, Any], which: str, device: str | None = None):
     """`reward`: config["embedder"]. `retrieval`: the retrieval search model (e5), with its query
-    prefix on both sides, since the paraphrase and the sentence are compared as equals."""
+    prefix on both sides, since the paraphrase and the sentence are compared as equals. `device`
+    overrides the embedder's device (cpu keeps the GPU free for training)."""
     from spreekwoord.semantic import build_embedder
 
+    def settings(section):
+        return {**section, "device": device} if device else section
+
     if which == "reward":
-        return build_embedder(config["embedder"])
+        return build_embedder(settings(config["embedder"]))
     if which == "retrieval":
         retrieval = config.get("retrieval") or {}
         if not retrieval.get("embedder"):
             raise ValueError("place.embedder 'retrieval' needs retrieval.embedder in the config")
-        return PrefixedEmbedder(build_embedder(retrieval["embedder"]), str(retrieval.get("query_prefix") or ""))
+        return PrefixedEmbedder(build_embedder(settings(retrieval["embedder"])), str(retrieval.get("query_prefix") or ""))
     raise ValueError(f"place.embedder must be 'reward' or 'retrieval', got {which!r}")
 
 

@@ -813,11 +813,11 @@ def build_resources(config: Mapping[str, Any]) -> RewardResources:
 
         place_table = PlaceTable.load(place_table_path(config))
     embedder = build_embedder(config["embedder"])
-    if getattr(settings, "place_method", None) == "rule" and settings.rule.embedder != "reward":
+    if getattr(settings, "place_method", None) == "rule" and (settings.rule.embedder != "reward" or settings.rule.embedder_device):
         # Reward mode choice: the embedder only decides the moral, so the one the rule asks for.
         from spreekwoord.moral import moral_embedder
 
-        embedder = moral_embedder(config, settings.rule.embedder)
+        embedder = moral_embedder(config, settings.rule.embedder, settings.rule.embedder_device)
     return RewardResources(
         paraphrases={entry["proverb_id"]: entry["paraphrase"] for entry in lexicon},
         embedder=embedder,

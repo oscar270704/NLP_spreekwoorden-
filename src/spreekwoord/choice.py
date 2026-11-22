@@ -62,6 +62,7 @@ class PlaceRule:
     moral_similarity: float = 0.5
     embedder: str = "reward"  # reward: config["embedder"]; retrieval: the e5 search model (moral.py)
     require_most_similar: bool = True
+    embedder_device: str | None = None  # None: the embedder's own setting; "cpu" saves GPU memory
     if_moral: Mapping[str, float] = field(default_factory=dict)
     otherwise: Mapping[str, float] = field(default_factory=dict)
 
@@ -104,7 +105,7 @@ class ChoiceSettings:
             raise ValueError(f"reward.place.method must be one of {PLACE_METHODS}, got {method!r}")
         rule, scale = PlaceRule(), None
         if method == "rule":
-            unknown = sorted(set(place) - {"moral_similarity", "embedder", "require_most_similar", "if_moral", "otherwise"})
+            unknown = sorted(set(place) - {"moral_similarity", "embedder", "require_most_similar", "embedder_device", "if_moral", "otherwise"})
             if unknown:
                 raise ValueError(f"reward.place (rule) has unknown keys {unknown}")
             for profile in ("if_moral", "otherwise"):
@@ -115,6 +116,7 @@ class ChoiceSettings:
                 moral_similarity=float(place.get("moral_similarity", 0.5)),
                 embedder=str(place.get("embedder", "reward")),
                 require_most_similar=bool(place.get("require_most_similar", True)),
+                embedder_device=place.get("embedder_device"),
                 if_moral={k: float(v) for k, v in (place.get("if_moral") or {}).items()},
                 otherwise={k: float(v) for k, v in (place.get("otherwise") or {}).items()},
             )

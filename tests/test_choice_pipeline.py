@@ -89,6 +89,7 @@ def config(tmp_path, monkeypatch, tiny_model):
     config["retrieval"].setdefault("ngram_range", [3, 5])
     config["retrieval"].setdefault("fields", ["canonical_form", "paraphrase"])
     config["reward"] = copy.deepcopy(V10["reward"])
+    config["reward"]["place"].update({"embedder": "reward", "embedder_device": None})  # hashing, no download
     config["prompt"] = copy.deepcopy(V10["prompt"])
     config["lora"] = {"r": 4, "lora_alpha": 8, "lora_dropout": 0.0, "target_modules": ["q_proj", "v_proj"]}
     config["sft"] = {"max_steps": 2, "batch_size": 2, "max_length": 1024, "logging_steps": 1, "learning_rate": 1e-3}
