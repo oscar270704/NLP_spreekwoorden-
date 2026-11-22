@@ -153,12 +153,12 @@ def test_render_puts_the_proverb_as_its_own_sentence():
 
 
 def test_relative_fit_separates_two_good_candidates():
-    # Absolute scale (low 0.25, high 0.75): p1 and p2 would both be 1.0. Relative: 1.0 and
-    # (0.9 / 1.0 - 0.6) / 0.4 = 0.75.
+    # Absolute scale (low 0.25, high 0.75): p1 and p2 would both be 1.0. Relative (low 0.8): 1.0 and
+    # (0.9 / 1.0 - 0.8) / 0.2 = 0.5.
     best = score("Spreekwoord: 2\nPlek: achteraan")
     second = score("Spreekwoord: 1\nPlek: achteraan")
     assert best["total"] == pytest.approx(1.0)
-    assert second["total"] == pytest.approx(0.75)
+    assert second["total"] == pytest.approx(0.5)
 
 
 def test_absolute_fit_still_ties_as_before():
@@ -227,7 +227,7 @@ def test_training_reward_and_logged_shares():
     completions = [[{"role": "assistant", "content": a}] for a in answers]
     totals = funcs[0](completions, [SOURCE] * 4, [CANDIDATES] * 4, [[]] * 4,
                       log_metric=lambda k, v: logged.__setitem__(k, v))
-    assert totals == pytest.approx([1.0, 0.75, 0.0, -1.0])
+    assert totals == pytest.approx([1.0, 0.5, 0.0, -1.0])
     assert weights == [1.0]
     assert logged["choice/unparsed"] == 0.25 and logged["choice/none"] == 0.25
     assert logged["choice/best_fit"] == 0.5 and logged["choice/first_candidate"] == 0.5
@@ -328,8 +328,8 @@ def test_make_config_merges_lora_generation_and_smoke():
     assert result["generation"] == {"batch_size": 4, "max_new_tokens": 32}
     assert result["grpo"]["steps_per_generation"] is None and result["grpo"]["beta"] == 0.0
     assert result["smoke"]["grpo"]["max_steps"] == 2 and result["smoke"]["grpo"]["num_generations"] == 4
-    assert result["smoke"]["train_limit"] == 8 and result["sft"]["epochs"] == 2
-    assert result["reward"]["mode"] == "choice" and result["run_name"] == "qwen2.5-1.5b-grpo-v10"
+    assert result["smoke"]["train_limit"] == 8 and result["sft"]["epochs"] == 4
+    assert result["reward"]["mode"] == "choice" and result["run_name"] == "qwen2.5-1.5b-grpo-v10.1"
 
 
 def test_moral_summary_shows_the_share_per_threshold():
@@ -365,3 +365,11 @@ def test_moral_check_ranks_rules_against_the_answers(tmp_path):
     (tmp_path / "moraal.csv").write_text("nr;moraal\n1;misschien", encoding="utf-8-sig")
     with pytest.raises(ValueError, match="ja of nee"):
         read_answers(tmp_path / "moraal.csv")
+
+
+def test_prompt_can_show_the_last_sentence():
+    messages = build_messages(SOURCE, LEXICON, V10["prompt"])
+    assert messages[-1]["content"].rstrip().endswith("Wie grompelt met zorg wint de knaf.")
+    assert "{last_sentence}" not in messages[-1]["content"]
+    plain = build_messages(SOURCE, LEXICON, {"user": "{candidates}\n{text}"})
+    assert plain[-1]["content"].count("Wie grompelt") == 1

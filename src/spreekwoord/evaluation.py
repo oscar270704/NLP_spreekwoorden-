@@ -100,11 +100,17 @@ def _choice_report(scored: list[dict[str, Any]]) -> dict[str, Any] | None:
     from spreekwoord.choice import choice_metrics
 
     problems = Counter(d["problem"] for d in details if d["problem"])
+    # Per place the best choice asks for: how often the model chose that place (recall).
+    by_best: dict[str, list[bool]] = {}
+    for d in details:
+        if d["best"] is not None:
+            by_best.setdefault(d["best"]["slot"], []).append(d["slot_name"] == d["best"]["slot"])
     return {
         "kinds": dict(Counter(d["kind"] for d in details).most_common()),
         "places": dict(Counter(d["slot_name"] or "geen" for d in details if d["kind"] != "unparsed").most_common()),
         "candidate_numbers": dict(sorted(Counter(d["index"] for d in details if d["index"]).items())),
         "best_choice_places": dict(Counter((d["best"] or {}).get("slot", "geen") for d in details).most_common()),
+        "place_recall": {slot: sum(hits) / len(hits) for slot, hits in sorted(by_best.items())},
         **{k.removeprefix("choice/"): v for k, v in choice_metrics(scored).items()},
         "problems": dict(problems.most_common(10)),
         "note": "first_candidate near 1/3 means no position bias with three shuffled candidates; "

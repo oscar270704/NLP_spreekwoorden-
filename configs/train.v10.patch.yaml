@@ -15,7 +15,13 @@
 #   the share of morals the baseline prints, and calibrate on dev against your own choices).
 # - SFT warm-up with LoRA on the best choices from the tables, then GRPO on the same adapter.
 
-run_name: qwen2.5-1.5b-grpo-v10
+# v10.1 (after the first v10 run, which matched "random candidate, always achteraan" on dev: the SFT
+# warm-up already chose achteraan in 98% although 43% of its targets were "vervang"):
+# - the prompt shows the last sentence separately, so the moral comparison is easier to see;
+# - SFT 4 epochs at 2e-4 instead of 2 at 1e-4 (first check it beats the baselines: run_v10.sh sft-eval);
+# - fit.low 0.8 instead of 0.6: a random candidate scored 0.93 of the best, too little to learn from;
+# - GRPO temperature 1.3: the entropy fell to 0.03 and up to 40% of the groups had one reward.
+run_name: qwen2.5-1.5b-grpo-v10.1
 
 retrieval:                  # merged into the existing section
   shuffle_candidates: true
@@ -29,7 +35,7 @@ reward:
   fit:
     method: table
     relative: true          # judged fit / best judged fit among this text's candidates ...
-    low: 0.6                # ... then scaled: 0.6 or less -> 0, 1.0 (the best candidate) -> 1
+    low: 0.8                # ... then scaled: 0.8 or less -> 0, 1.0 (the best candidate) -> 1
     high: 1.0
     misfit_below: 0.5       # unscaled judged fit below this (judge score under 3) is a misfit
   misfit_penalty: 0.2
@@ -83,6 +89,9 @@ prompt:
     Tekst:
     {text}
 
+    Laatste zin van de tekst:
+    {last_sentence}
+
 lora:                       # merged into the existing section
   r: 16
   lora_alpha: 32
@@ -90,8 +99,8 @@ lora:                       # merged into the existing section
   target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 
 sft:
-  epochs: 2
-  learning_rate: 1.0e-4
+  epochs: 4
+  learning_rate: 2.0e-4
   batch_size: 8
   gradient_accumulation_steps: 1
   max_length: 1024
@@ -105,7 +114,7 @@ grpo:                       # merged into the existing section
   generation_batch_size: 64 # 4 prompts x 16 per optimizer step; a multiple of the two above
   steps_per_generation: null
   max_completion_length: 32
-  temperature: 1.0
+  temperature: 1.3             # the first run fell to entropy 0.03
   beta: 0.0                 # with a PEFT model trl's reference is the base without adapter, not the SFT model
   loss_type: dr_grpo
   scale_rewards: group

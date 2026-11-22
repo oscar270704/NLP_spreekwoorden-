@@ -117,5 +117,10 @@ def run_sft(config: dict[str, Any], *, train_limit: int | None = None) -> Path:
     (out / "log_history.json").write_text(json.dumps(trainer.state.log_history, indent=1, ensure_ascii=False), encoding="utf-8")
     write_meta(out, run_metadata(config, step="sft", sft_hash=digest, device=device.as_dict(), precision=precision,
                                  n_rows=len(rows), train_data=stats))
+    losses = [e["loss"] for e in trainer.state.log_history if "loss" in e]
+    accuracies = [e["mean_token_accuracy"] for e in trainer.state.log_history if "mean_token_accuracy" in e]
     print(f"SFT-doelen: {stats.get('targets')}")
+    if losses:
+        print(f"SFT-verlies: eerste {losses[0]:.3f}, laatste {losses[-1]:.3f}"
+              + (f"; token-nauwkeurigheid laatste {accuracies[-1]:.1%}" if accuracies else ""))
     return out

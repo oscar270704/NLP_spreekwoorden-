@@ -25,9 +25,16 @@ def format_candidates(entries: Sequence[Mapping], style: str = "list") -> str:
 
 
 def build_messages(text: str, candidates: Sequence[Mapping], settings: Mapping) -> list[dict]:
-    """Conversational prompt in the format trl expects: a list of role/content messages."""
+    """Conversational prompt in the format trl expects: a list of role/content messages. The user
+    template may also use {last_sentence} (reward mode choice: the sentence the moral rule looks at)."""
     listed = format_candidates(candidates, settings.get("candidate_style", "list"))
-    user = settings["user"].format(candidates=listed, text=text)
+    fields = {"candidates": listed, "text": text}
+    if "{last_sentence}" in settings["user"]:
+        from spreekwoord.insertion import sentences
+
+        parts = sentences(text)
+        fields["last_sentence"] = parts[-1] if parts else ""
+    user = settings["user"].format(**fields)
     messages = []
     if settings.get("system"):
         messages.append({"role": "system", "content": settings["system"]})
