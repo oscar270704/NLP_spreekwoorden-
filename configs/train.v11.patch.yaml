@@ -13,7 +13,7 @@ run_name: qwen2.5-3b-grpo-v11
 
 model:                      # merged into the existing section
   name_or_path: Qwen/Qwen2.5-3B-Instruct
-  revision: null            # pinned by `run_v11.sh config` (make_v8_config.py --pin-revisions)
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1            # pinned by `run_v11.sh config` (make_v8_config.py --pin-revisions)
 
 sft:                        # replaced whole, so every v10.2 setting is repeated
   epochs: 4
