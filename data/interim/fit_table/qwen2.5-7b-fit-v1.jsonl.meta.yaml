@@ -1,12 +1,12 @@
 step: judge-fit
-created: '2026-12-09T15:48:09+00:00'
+created: '2026-12-09T22:37:02+00:00'
 seed: 13
 config:
   seed: 13
-  run_name: qwen2.5-1.5b-grpo-v10.2
+  run_name: qwen2.5-3b-grpo-v11
   model:
-    name_or_path: Qwen/Qwen2.5-1.5B-Instruct
-    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    name_or_path: Qwen/Qwen2.5-3B-Instruct
+    revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
   embedder:
     backend: transformer
     model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
@@ -133,8 +133,8 @@ config:
   grpo:
     learning_rate: 1.0e-05
     num_train_epochs: 2
-    per_device_train_batch_size: 16
-    gradient_accumulation_steps: 4
+    per_device_train_batch_size: 8
+    gradient_accumulation_steps: 8
     num_generations: 16
     max_completion_length: 32
     temperature: 1.3
@@ -199,15 +199,15 @@ config:
   sft:
     epochs: 4
     learning_rate: 0.0002
-    batch_size: 8
-    gradient_accumulation_steps: 1
+    batch_size: 4
+    gradient_accumulation_steps: 2
     max_length: 1024
     logging_steps: 10
     text_share: 0.5
     split_seed: 13
 git:
-  commit: 6dd7966a04d9e2e24b3a0eee43900f3e9c26abcf
-  dirty: true
+  commit: e0b63a4cc53965d353673c14a95ac6af8026713d
+  dirty: false
   branch: final-v7
   error: null
 data_sources:
@@ -253,8 +253,8 @@ judge:
   table: qwen2.5-7b-fit-v1
 prompt_version: fit-v1
 last_input:
-  split: test
-  generations: null
-  asked: 10000
-  new: 10000
-  already: 0
+  split: null
+  generations: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs/runs/qwen2.5-3b-grpo-v11/generations-adapter/dev.jsonl
+  asked: 403
+  new: 0
+  already: 403
