@@ -9,7 +9,7 @@ Patches are applied in order, so v9 keeps the pinned models, retrieval and fit t
 may set `run_name` (replaces it) or `run_name_suffix`, and a `prompt` section (replaces it).
 
 `reward`, `nli`, `lexicon_filter`, `train_data`, `prompt` and `sft` are replaced; `retrieval`, `grpo`,
-`lora` and `generation` are merged key by key, `smoke` one level deeper; `run_name` gets the suffix. With --with-prompt the suggested prompt replaces `prompt`.
+`lora`, `generation` and `model` are merged key by key, `smoke` one level deeper; `run_name` gets the suffix. With --with-prompt the suggested prompt replaces `prompt`.
 Nothing else changes, so model, embedder, lora, generation and smoke keep your values. Comments in
 train.yaml are not copied (PyYAML drops them); the patch file documents the changes.
 """
@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 REPLACED = ("reward", "nli", "fit_judge", "lexicon_filter", "train_data", "prompt", "sft")
-MERGED = ("retrieval", "grpo", "lora", "generation")
+MERGED = ("retrieval", "grpo", "lora", "generation", "model")
 
 
 def _merge(target: dict, patch: dict) -> None:
@@ -60,7 +60,7 @@ def apply_patch(base: dict, patch: dict, *, with_prompt: bool) -> dict:
     return result
 
 
-def pin_revisions(patch_path: Path, sections=("nli", "fit_judge", "retrieval")) -> list[str]:
+def pin_revisions(patch_path: Path, sections=("nli", "fit_judge", "retrieval", "model")) -> list[str]:
     """Write the current Hugging Face commit hash into `revision: null` of each section of the patch
     file, keeping its comments. Returns what was pinned. Pinned revisions are never changed."""
     from huggingface_hub import HfApi
@@ -72,7 +72,7 @@ def pin_revisions(patch_path: Path, sections=("nli", "fit_judge", "retrieval")) 
     for line in lines:
         if line and not line.startswith((" ", "#")):
             section = line.split(":")[0]
-        elif section in sections and line.strip().startswith("model:"):
+        elif section in sections and line.strip().startswith(("model:", "name_or_path:")):
             model[section] = line.split(":", 1)[1].split("#")[0].strip()
     section = None
     for i, line in enumerate(lines):
