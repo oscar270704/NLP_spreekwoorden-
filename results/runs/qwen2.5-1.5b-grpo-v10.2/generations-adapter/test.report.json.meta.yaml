@@ -1,0 +1,509 @@
+step: evaluate
+created: '2026-12-09T16:05:29+00:00'
+seed: 13
+config:
+  seed: 13
+  run_name: qwen2.5-1.5b-grpo-v10.2
+  model:
+    name_or_path: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  embedder:
+    backend: transformer
+    model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+    device: auto
+    batch_size: 32
+    max_length: 256
+  retrieval:
+    method: embedding
+    top_k: 3
+    min_score: null
+    analyzer: char_wb
+    ngram_range:
+    - 3
+    - 5
+    fields:
+    - paraphrase
+    embedder:
+      backend: transformer
+      model: intfloat/multilingual-e5-large
+      revision: 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3
+      max_length: 512
+      batch_size: 32
+    query_prefix: 'query: '
+    passage_prefix: 'passage: '
+    rerank:
+      method: table
+      pool: 50
+      min_fit: 0.5
+    max_candidate_share: 0.05
+    shuffle_candidates: true
+    shuffle_seed: 13
+    decoys:
+      share: 0.25
+  prompt:
+    candidate_style: numbered
+    system: Je kiest een passend spreekwoord voor een Nederlandse tekst en de plek
+      waar het als aparte zin komt. De tekst zelf verandert niet.
+    user: 'Kies uit de genummerde lijst het spreekwoord dat het best bij de tekst
+      past, en de plek waar het
+
+      als aparte zin in de tekst komt.
+
+
+      Mogelijke plekken:
+
+      - vooraan
+
+      - voor de laatste zin
+
+      - achteraan
+
+      - vervang de laatste zin (als de laatste zin al zegt wat het spreekwoord zegt)
+
+
+      Antwoord met precies twee regels, zonder uitleg:
+
+      Spreekwoord: <nummer>
+
+      Plek: <een van de plekken hierboven>
+
+
+      Past geen enkel spreekwoord, antwoord dan met één regel:
+
+      Spreekwoord: geen
+
+
+      Spreekwoorden:
+
+      {candidates}
+
+
+      Tekst:
+
+      {text}
+
+
+      Laatste zin van de tekst:
+
+      {last_sentence}'
+  reward:
+    mode: choice
+    fit:
+      method: table
+      relative: true
+      low: 0.8
+      high: 1.0
+      misfit_below: 0.5
+    misfit_penalty: 0.2
+    unparsed_penalty: 1.0
+    slots:
+    - start
+    - before_last
+    - end
+    - replace_last
+    place:
+      method: rule
+      embedder: retrieval
+      moral_similarity: 0.85
+      require_most_similar: true
+      embedder_device: cpu
+      if_moral:
+        replace_last: 1.0
+        before_last: 0.6
+        end: 0.6
+        start: 0.2
+      otherwise:
+        end: 1.0
+        before_last: 0.8
+        start: 0.5
+        replace_last: 0.0
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  grpo:
+    learning_rate: 1.0e-05
+    num_train_epochs: 2
+    per_device_train_batch_size: 16
+    gradient_accumulation_steps: 4
+    num_generations: 16
+    max_completion_length: 32
+    temperature: 1.3
+    beta: 0.0
+    scale_rewards: group
+    logging_steps: 5
+    save_strategy: steps
+    save_steps: 25
+    save_total_limit: 3
+    report_to: none
+    log_completions: false
+    gradient_checkpointing: true
+    mask_truncated_completions: false
+    generation_batch_size: 64
+    steps_per_generation: null
+    loss_type: dr_grpo
+  generation:
+    max_new_tokens: 32
+    do_sample: false
+    batch_size: 8
+  evaluation:
+    bootstrap_resamples: 10000
+    confidence: 0.95
+  smoke:
+    train_limit: 4
+    grpo:
+      max_steps: 2
+      num_generations: 4
+      per_device_train_batch_size: 4
+      gradient_accumulation_steps: 2
+      max_completion_length: 32
+      logging_steps: 1
+      save_steps: 1
+      log_completions: false
+      generation_batch_size: 8
+    generation:
+      max_new_tokens: 32
+      batch_size: 2
+    sft:
+      max_steps: 2
+      text_share: 0
+  nli:
+    backend: transformer
+    model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+    revision: b5113eb38ab63efdd7f280f8c144ea8b13f978ce
+    batch_size: 32
+    max_length: 512
+    device: auto
+  fit_judge:
+    model: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    quantization: 4bit
+    batch_size: 8
+    max_length: 768
+    table: qwen2.5-7b-fit-v1
+  lexicon_filter:
+    min_form_words: 2
+    exclude_ids: []
+  train_data:
+    drop_meta: true
+    drop_without_candidates: true
+  sft:
+    epochs: 4
+    learning_rate: 0.0002
+    batch_size: 8
+    gradient_accumulation_steps: 1
+    max_length: 1024
+    logging_steps: 10
+    text_share: 0.5
+    split_seed: 13
+git:
+  commit: cba74c4d448e55449752568ef6cb168161c422ad
+  dirty: false
+  branch: final-v7
+  error: null
+data_sources:
+  lexicon:
+    site: woorden.org
+    url: https://www.woorden.org/spreekwoord.php
+    citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+    licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+      toestemming van woorden.org
+    meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
+      wat met de hand is aangepast
+    selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+  input_texts:
+    generator: LLM
+    model: claude-opus-5-5
+    licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+    note: Synthetic texts, each written around one target proverb from the lexicon
+      (see <split>_doelen.jsonl).
+paths:
+  raw_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\raw
+  interim_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim
+  gold_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\gold
+  outputs_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs
+  lexicon: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\lexicon_draft.jsonl
+  split_train: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\splits\train.jsonl
+  split_dev: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\splits\dev.jsonl
+  split_test: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\splits\test.jsonl
+python: 3.13.15
+packages:
+  torch: 2.15.0+cu132
+  transformers: 5.22.1
+  trl: 1.17.1
+  peft: 0.21.2
+  accelerate: 1.15.0
+  datasets: 5.1.0
+  scikit-learn: 1.9.1
+inputs:
+  generations:
+    step: generate
+    created: '2026-12-09T16:01:54+00:00'
+    seed: 13
+    config:
+      seed: 13
+      run_name: qwen2.5-1.5b-grpo-v10.2
+      model: &id001
+        name_or_path: Qwen/Qwen2.5-1.5B-Instruct
+        revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+      embedder:
+        backend: transformer
+        model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+        revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+        device: auto
+        batch_size: 32
+        max_length: 256
+      retrieval:
+        method: embedding
+        top_k: 3
+        min_score: null
+        analyzer: char_wb
+        ngram_range:
+        - 3
+        - 5
+        fields:
+        - paraphrase
+        embedder:
+          backend: transformer
+          model: intfloat/multilingual-e5-large
+          revision: 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3
+          max_length: 512
+          batch_size: 32
+        query_prefix: 'query: '
+        passage_prefix: 'passage: '
+        rerank:
+          method: table
+          pool: 50
+          min_fit: 0.5
+        max_candidate_share: 0.05
+        shuffle_candidates: true
+        shuffle_seed: 13
+        decoys:
+          share: 0.25
+      prompt:
+        candidate_style: numbered
+        system: Je kiest een passend spreekwoord voor een Nederlandse tekst en de
+          plek waar het als aparte zin komt. De tekst zelf verandert niet.
+        user: 'Kies uit de genummerde lijst het spreekwoord dat het best bij de tekst
+          past, en de plek waar het
+
+          als aparte zin in de tekst komt.
+
+
+          Mogelijke plekken:
+
+          - vooraan
+
+          - voor de laatste zin
+
+          - achteraan
+
+          - vervang de laatste zin (als de laatste zin al zegt wat het spreekwoord
+          zegt)
+
+
+          Antwoord met precies twee regels, zonder uitleg:
+
+          Spreekwoord: <nummer>
+
+          Plek: <een van de plekken hierboven>
+
+
+          Past geen enkel spreekwoord, antwoord dan met één regel:
+
+          Spreekwoord: geen
+
+
+          Spreekwoorden:
+
+          {candidates}
+
+
+          Tekst:
+
+          {text}
+
+
+          Laatste zin van de tekst:
+
+          {last_sentence}'
+      reward:
+        mode: choice
+        fit:
+          method: table
+          relative: true
+          low: 0.8
+          high: 1.0
+          misfit_below: 0.5
+        misfit_penalty: 0.2
+        unparsed_penalty: 1.0
+        slots:
+        - start
+        - before_last
+        - end
+        - replace_last
+        place:
+          method: rule
+          embedder: retrieval
+          moral_similarity: 0.85
+          require_most_similar: true
+          embedder_device: cpu
+          if_moral:
+            replace_last: 1.0
+            before_last: 0.6
+            end: 0.6
+            start: 0.2
+          otherwise:
+            end: 1.0
+            before_last: 0.8
+            start: 0.5
+            replace_last: 0.0
+      lora:
+        r: 16
+        lora_alpha: 32
+        lora_dropout: 0.05
+        target_modules:
+        - q_proj
+        - k_proj
+        - v_proj
+        - o_proj
+        - gate_proj
+        - up_proj
+        - down_proj
+      grpo:
+        learning_rate: 1.0e-05
+        num_train_epochs: 2
+        per_device_train_batch_size: 16
+        gradient_accumulation_steps: 4
+        num_generations: 16
+        max_completion_length: 32
+        temperature: 1.3
+        beta: 0.0
+        scale_rewards: group
+        logging_steps: 5
+        save_strategy: steps
+        save_steps: 25
+        save_total_limit: 3
+        report_to: none
+        log_completions: false
+        gradient_checkpointing: true
+        mask_truncated_completions: false
+        generation_batch_size: 64
+        steps_per_generation: null
+        loss_type: dr_grpo
+      generation:
+        max_new_tokens: 32
+        do_sample: false
+        batch_size: 8
+      evaluation:
+        bootstrap_resamples: 10000
+        confidence: 0.95
+      smoke:
+        train_limit: 4
+        grpo:
+          max_steps: 2
+          num_generations: 4
+          per_device_train_batch_size: 4
+          gradient_accumulation_steps: 2
+          max_completion_length: 32
+          logging_steps: 1
+          save_steps: 1
+          log_completions: false
+          generation_batch_size: 8
+        generation:
+          max_new_tokens: 32
+          batch_size: 2
+        sft:
+          max_steps: 2
+          text_share: 0
+      nli:
+        backend: transformer
+        model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+        revision: b5113eb38ab63efdd7f280f8c144ea8b13f978ce
+        batch_size: 32
+        max_length: 512
+        device: auto
+      fit_judge:
+        model: Qwen/Qwen2.5-7B-Instruct
+        revision: a09a35458c702b33eeacc393d103063234e8bc28
+        quantization: 4bit
+        batch_size: 8
+        max_length: 768
+        table: qwen2.5-7b-fit-v1
+      lexicon_filter:
+        min_form_words: 2
+        exclude_ids: []
+      train_data:
+        drop_meta: true
+        drop_without_candidates: true
+      sft:
+        epochs: 4
+        learning_rate: 0.0002
+        batch_size: 8
+        gradient_accumulation_steps: 1
+        max_length: 1024
+        logging_steps: 10
+        text_share: 0.5
+        split_seed: 13
+    git:
+      commit: cba74c4d448e55449752568ef6cb168161c422ad
+      dirty: false
+      branch: final-v7
+      error: null
+    data_sources:
+      lexicon:
+        site: woorden.org
+        url: https://www.woorden.org/spreekwoord.php
+        citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+        licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+          toestemming van woorden.org
+        meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken,
+          behalve wat met de hand is aangepast
+        selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+      input_texts:
+        generator: LLM
+        model: claude-opus-5-5
+        licence: Generated with Claude (Anthropic); use follows Anthropic's terms
+          of service
+        note: Synthetic texts, each written around one target proverb from the lexicon
+          (see <split>_doelen.jsonl).
+    paths:
+      raw_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\raw
+      interim_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim
+      gold_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\gold
+      outputs_dir: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs
+      lexicon: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\lexicon_draft.jsonl
+      split_train: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\splits\train.jsonl
+      split_dev: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\splits\dev.jsonl
+      split_test: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\data\interim\splits\test.jsonl
+    python: 3.13.15
+    packages:
+      torch: 2.15.0+cu132
+      transformers: 5.22.1
+      trl: 1.17.1
+      peft: 0.21.2
+      accelerate: 1.15.0
+      datasets: 5.1.0
+      scikit-learn: 1.9.1
+    config_hash: 9f7919d72aa797bb
+    split: test
+    final: true
+    model: *id001
+    adapter: C:\Users\troyv\Documents\Python\NLP_spreekwoorden\outputs\runs\qwen2.5-1.5b-grpo-v10.2\adapter
+    device:
+      type: cuda
+      name: NVIDIA GeForce RTX 5080 Laptop GPU
+      bf16: true
+      memory_gb: 15.9
+    n_rows: 200
+    resumed_after: 0
+    generation_dtype: bfloat16

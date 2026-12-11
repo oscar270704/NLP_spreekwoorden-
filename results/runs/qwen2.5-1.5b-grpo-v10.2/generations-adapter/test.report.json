@@ -1,0 +1,179 @@
+{
+  "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v10.2\\generations-adapter\\test.jsonl",
+  "n": 200,
+  "mean": {
+    "proverbs": 0.7726141325212245,
+    "meaning": 1.0,
+    "fit": 0.9075287255054139,
+    "integration": 0.853,
+    "coverage": 1.0,
+    "length": 0.0,
+    "dumped": 0.0,
+    "faithfulness": 1.0,
+    "form": 0.0,
+    "total": 0.7726141325212245
+  },
+  "share_with_new_proverb": 1,
+  "mean_new_proverbs": 1,
+  "new_proverbs_histogram": {
+    "1": 200
+  },
+  "mean_candidate_hits": 1,
+  "share_with_excess": 0,
+  "share_with_dumped": 0,
+  "share_with_repeats": 0,
+  "share_empty": 0,
+  "share_unchanged": 0,
+  "share_source_meta": 0,
+  "share_form_flag": {
+    "duplicate": 0,
+    "repetition": 0,
+    "slash": 0,
+    "unfinished": 0
+  },
+  "distinct_proverbs_used": 142,
+  "most_used_proverbs": [
+    {
+      "proverb_id": "p4438",
+      "form": "Je bent nooit te oud om te leren",
+      "count": 9
+    },
+    {
+      "proverb_id": "p4542",
+      "form": "Zelfs de beste breister laat wel eens een steekje vallen",
+      "count": 7
+    },
+    {
+      "proverb_id": "p2041",
+      "form": "Een klein lek doet een groot schip zinken",
+      "count": 5
+    },
+    {
+      "proverb_id": "p0752",
+      "form": "Wie de pot breekt betaalt de scherven",
+      "count": 4
+    },
+    {
+      "proverb_id": "p0384",
+      "form": "De aanhouder wint",
+      "count": 4
+    },
+    {
+      "proverb_id": "p5251",
+      "form": "Zo men zaait zo zal men oogsten",
+      "count": 4
+    },
+    {
+      "proverb_id": "p0562",
+      "form": "Een man een man, een woord een woord",
+      "count": 3
+    },
+    {
+      "proverb_id": "p5039",
+      "form": "Na regen komt zonneschijn",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3252",
+      "form": "Horen zeggen is half gelogen",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3541",
+      "form": "Grote pronker, kale jonker",
+      "count": 3
+    },
+    {
+      "proverb_id": "p0324",
+      "form": "Dat is makkelijker gezegd dan gedaan",
+      "count": 2
+    },
+    {
+      "proverb_id": "p3918",
+      "form": "Oost west, thuis best",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4664",
+      "form": "Wie goed doet, goed ontmoet",
+      "count": 2
+    },
+    {
+      "proverb_id": "p3255",
+      "form": "Ieder moet zijn eigen stoep schoonvegen",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0151",
+      "form": "Als je hem een vinger geeft, neemt hij de hele hand",
+      "count": 2
+    },
+    {
+      "proverb_id": "p3479",
+      "form": "Leugens hebben korte benen",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4576",
+      "form": "Niet het vele is goed, maar het goede is veel",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0719",
+      "form": "Uitstel is geen afstel",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0889",
+      "form": "Achter de wolken schijnt de zon",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0041",
+      "form": "Alle baat helpt zei de schipper, en hij blies in het zeil",
+      "count": 2
+    }
+  ],
+  "insert": {
+    "share_valid": 1,
+    "share_valid_with_proverb": 1,
+    "mean_place": 0.853,
+    "places": {
+      "achteraan": 163,
+      "vervangt de laatste zin": 37
+    },
+    "problems": {},
+    "missing_place": 0
+  },
+  "choice": {
+    "kinds": {
+      "choice": 200
+    },
+    "places": {
+      "end": 163,
+      "replace_last": 37
+    },
+    "candidate_numbers": {
+      "1": 68,
+      "2": 85,
+      "3": 47
+    },
+    "best_choice_places": {
+      "end": 115,
+      "replace_last": 85
+    },
+    "place_recall": {
+      "end": 0.9391304347826087,
+      "replace_last": 0.35294117647058826
+    },
+    "none": 0,
+    "unparsed": 0,
+    "matches_best": 0.31,
+    "first_candidate": 0.34,
+    "best_fit": 0.42,
+    "misfit": 0,
+    "problems": {},
+    "note": "first_candidate near 1/3 means no position bias with three shuffled candidates; best_fit and matches_best compare with the judge's tables, not with people."
+  },
+  "caveat": "These numbers come from the training reward and the find_proverbs in use; they do not replace human judgement of fit and meaning."
+}

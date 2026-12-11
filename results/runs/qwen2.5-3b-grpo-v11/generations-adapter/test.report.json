@@ -1,0 +1,179 @@
+{
+  "generations": "outputs\\runs\\qwen2.5-3b-grpo-v11\\generations-adapter\\test.jsonl",
+  "n": 200,
+  "mean": {
+    "proverbs": 0.7482252955284512,
+    "meaning": 1.0,
+    "fit": 0.9004084763579422,
+    "integration": 0.832,
+    "coverage": 1.0,
+    "length": 0.0,
+    "dumped": 0.0,
+    "faithfulness": 1.0,
+    "form": 0.0,
+    "total": 0.7482252955284512
+  },
+  "share_with_new_proverb": 1,
+  "mean_new_proverbs": 1,
+  "new_proverbs_histogram": {
+    "1": 200
+  },
+  "mean_candidate_hits": 1,
+  "share_with_excess": 0,
+  "share_with_dumped": 0,
+  "share_with_repeats": 0,
+  "share_empty": 0,
+  "share_unchanged": 0,
+  "share_source_meta": 0,
+  "share_form_flag": {
+    "duplicate": 0,
+    "repetition": 0,
+    "slash": 0,
+    "unfinished": 0
+  },
+  "distinct_proverbs_used": 147,
+  "most_used_proverbs": [
+    {
+      "proverb_id": "p1764",
+      "form": "Doe wel naar mijn woorden, maar ziet niet naar mijn daden",
+      "count": 5
+    },
+    {
+      "proverb_id": "p3232",
+      "form": "Het leven gaat niet altijd over rozen",
+      "count": 5
+    },
+    {
+      "proverb_id": "p3106",
+      "form": "Het leven is geen zoete krentenbol",
+      "count": 5
+    },
+    {
+      "proverb_id": "p0752",
+      "form": "Wie de pot breekt betaalt de scherven",
+      "count": 4
+    },
+    {
+      "proverb_id": "p5039",
+      "form": "Na regen komt zonneschijn",
+      "count": 4
+    },
+    {
+      "proverb_id": "p3541",
+      "form": "Grote pronker, kale jonker",
+      "count": 3
+    },
+    {
+      "proverb_id": "p0562",
+      "form": "Een man een man, een woord een woord",
+      "count": 3
+    },
+    {
+      "proverb_id": "p0384",
+      "form": "De aanhouder wint",
+      "count": 3
+    },
+    {
+      "proverb_id": "p0124",
+      "form": "Als hadden geweest is, is hebben te laat",
+      "count": 3
+    },
+    {
+      "proverb_id": "p4438",
+      "form": "Je bent nooit te oud om te leren",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0324",
+      "form": "Dat is makkelijker gezegd dan gedaan",
+      "count": 2
+    },
+    {
+      "proverb_id": "p3084",
+      "form": "Eigen haard is goud waard",
+      "count": 2
+    },
+    {
+      "proverb_id": "p5251",
+      "form": "Zo men zaait zo zal men oogsten",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4330",
+      "form": "Zeggen wat je doet en doen wat je zegt",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0484",
+      "form": "De tijd kent geen genade",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4664",
+      "form": "Wie goed doet, goed ontmoet",
+      "count": 2
+    },
+    {
+      "proverb_id": "p2117",
+      "form": "Elk ziet door zijn eigen bril",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4341",
+      "form": "Zo vader, zo zoon of: Zo moeder, zo dochter",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0217",
+      "form": "Bezint eer ge begint",
+      "count": 2
+    },
+    {
+      "proverb_id": "p5120",
+      "form": "Woorden zijn dwergen, daden zijn bergen",
+      "count": 2
+    }
+  ],
+  "insert": {
+    "share_valid": 1,
+    "share_valid_with_proverb": 1,
+    "mean_place": 0.832,
+    "places": {
+      "achteraan": 146,
+      "vervangt de laatste zin": 54
+    },
+    "problems": {},
+    "missing_place": 0
+  },
+  "choice": {
+    "kinds": {
+      "choice": 200
+    },
+    "places": {
+      "end": 146,
+      "replace_last": 54
+    },
+    "candidate_numbers": {
+      "1": 33,
+      "2": 117,
+      "3": 50
+    },
+    "best_choice_places": {
+      "end": 115,
+      "replace_last": 85
+    },
+    "place_recall": {
+      "end": 0.8608695652173913,
+      "replace_last": 0.4470588235294118
+    },
+    "none": 0,
+    "unparsed": 0,
+    "matches_best": 0.285,
+    "first_candidate": 0.165,
+    "best_fit": 0.385,
+    "misfit": 0,
+    "problems": {},
+    "note": "first_candidate near 1/3 means no position bias with three shuffled candidates; best_fit and matches_best compare with the judge's tables, not with people."
+  },
+  "caveat": "These numbers come from the training reward and the find_proverbs in use; they do not replace human judgement of fit and meaning."
+}
