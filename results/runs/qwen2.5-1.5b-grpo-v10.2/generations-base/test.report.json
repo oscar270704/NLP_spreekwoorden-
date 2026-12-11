@@ -1,0 +1,187 @@
+{
+  "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v10.2\\generations-base\\test.jsonl",
+  "n": 200,
+  "mean": {
+    "proverbs": 0.337668943163968,
+    "meaning": 0.55,
+    "fit": 0.4771696239413161,
+    "integration": 0.39,
+    "coverage": 0.55,
+    "length": 0.0,
+    "dumped": 0.0,
+    "faithfulness": 0.55,
+    "form": 0.0,
+    "total": -0.11233105683603198
+  },
+  "share_with_new_proverb": 0.55,
+  "mean_new_proverbs": 0.55,
+  "new_proverbs_histogram": {
+    "0": 90,
+    "1": 110
+  },
+  "mean_candidate_hits": 0.55,
+  "share_with_excess": 0,
+  "share_with_dumped": 0,
+  "share_with_repeats": 0,
+  "share_empty": 0,
+  "share_unchanged": 0.45,
+  "share_source_meta": 0,
+  "share_form_flag": {
+    "duplicate": 0,
+    "repetition": 0,
+    "slash": 0,
+    "unfinished": 0
+  },
+  "distinct_proverbs_used": 88,
+  "most_used_proverbs": [
+    {
+      "proverb_id": "p4542",
+      "form": "Zelfs de beste breister laat wel eens een steekje vallen",
+      "count": 4
+    },
+    {
+      "proverb_id": "p4438",
+      "form": "Je bent nooit te oud om te leren",
+      "count": 4
+    },
+    {
+      "proverb_id": "p3232",
+      "form": "Het leven gaat niet altijd over rozen",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3110",
+      "form": "Het staat geschreven en gedrukt je moet krabben waar het jeukt",
+      "count": 3
+    },
+    {
+      "proverb_id": "p5039",
+      "form": "Na regen komt zonneschijn",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3016",
+      "form": "Het is moeilijk de oude mens af te leggen",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3106",
+      "form": "Het leven is geen zoete krentenbol",
+      "count": 3
+    },
+    {
+      "proverb_id": "p0752",
+      "form": "Wie de pot breekt betaalt de scherven",
+      "count": 3
+    },
+    {
+      "proverb_id": "p5251",
+      "form": "Zo men zaait zo zal men oogsten",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0628",
+      "form": "Het slechtste wiel van de wagen kraakt meest",
+      "count": 2
+    },
+    {
+      "proverb_id": "p3868",
+      "form": "Honger is de beste kok",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0889",
+      "form": "Achter de wolken schijnt de zon",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0205",
+      "form": "Beter een half ei dan een lege dop",
+      "count": 1
+    },
+    {
+      "proverb_id": "p0448",
+      "form": "De kap maakt de monnik niet",
+      "count": 1
+    },
+    {
+      "proverb_id": "p3900",
+      "form": "Liever lui dan moe",
+      "count": 1
+    },
+    {
+      "proverb_id": "p3918",
+      "form": "Oost west, thuis best",
+      "count": 1
+    },
+    {
+      "proverb_id": "p1898",
+      "form": "Wie zijn naasten te schande maakt, onteert zichzelf",
+      "count": 1
+    },
+    {
+      "proverb_id": "p0562",
+      "form": "Een man een man, een woord een woord",
+      "count": 1
+    },
+    {
+      "proverb_id": "p4664",
+      "form": "Wie goed doet, goed ontmoet",
+      "count": 1
+    },
+    {
+      "proverb_id": "p0766",
+      "form": "Wie zijn billen brandt, moet op de blaren zitten",
+      "count": 1
+    }
+  ],
+  "insert": {
+    "share_valid": 0.55,
+    "share_valid_with_proverb": 0.55,
+    "mean_place": 0.7090909090909091,
+    "places": {
+      "tussen twee zinnen": 108,
+      "achteraan": 2
+    },
+    "problems": {
+      "eerste regel is geen 'Spreekwoord": 74,
+      "na 'Spreekwoord": 16
+    },
+    "missing_place": 0
+  },
+  "choice": {
+    "kinds": {
+      "choice": 110,
+      "unparsed": 90
+    },
+    "places": {
+      "before_last": 108,
+      "end": 2
+    },
+    "candidate_numbers": {
+      "1": 106,
+      "2": 2,
+      "3": 2
+    },
+    "best_choice_places": {
+      "end": 115,
+      "replace_last": 85
+    },
+    "place_recall": {
+      "end": 0.008695652173913044,
+      "replace_last": 0.0
+    },
+    "none": 0,
+    "unparsed": 0.45,
+    "matches_best": 0,
+    "first_candidate": 0.9636363636363636,
+    "best_fit": 0.4090909090909091,
+    "misfit": 0,
+    "problems": {
+      "eerste regel is geen 'Spreekwoord: <nummer>'": 74,
+      "na 'Spreekwoord: geen' hoort niets meer": 16
+    },
+    "note": "first_candidate near 1/3 means no position bias with three shuffled candidates; best_fit and matches_best compare with the judge's tables, not with people."
+  },
+  "caveat": "These numbers come from the training reward and the find_proverbs in use; they do not replace human judgement of fit and meaning."
+}

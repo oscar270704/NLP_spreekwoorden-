@@ -1,0 +1,2057 @@
+{
+  "seed": 13,
+  "per_source": 30,
+  "raters": [
+    "persoonA",
+    "persoonB"
+  ],
+  "good_reward": 0.5,
+  "sources": [
+    "qwen2.5-1.5b-grpo-v7/generations-base",
+    "qwen2.5-1.5b-grpo-v7/generations-adapter",
+    "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+    "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter"
+  ],
+  "items": [
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00104",
+      "source_text": "Een van de leerlingen had zich zorgen gemaakt over een toets die de volgende dag op het programma stond. De leraar had hem gerustgesteld, gezegd dat hij de toets goed zou maken en dat het niets betekende voor zijn cijfers. Die nacht viel het licht uit en kon de leerling niet slapen. Hij lag wakker, piekerde over de toets en voelde zich verslagen wanneer hij naar de wekker keek.",
+      "completion": "Een van de leerlingen had zich zorgen gemaakt over een toets die de volgende dag op het programma stond. Zijn leraar had hem gerustgesteld, gezegd dat hij de toets goed zou maken en dat het niets betekende voor zijn cijfers. \"Zachtgekookt ei\", dacht hij, en hij kon niet slapen. Hij lag wakker, piekerde over de toets en voelde zich verslagen wanneer hij naar de wekker keek.",
+      "reward": {
+        "total": 0.8745161220142915,
+        "meaning": 1.0,
+        "fit": 0.8745161220142915,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.8745161220142915
+      },
+      "new_proverbs": 1,
+      "item_id": "i001"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00147",
+      "source_text": "In het ziekenhuis werkte de verpleegkundige nauw samen met collega's. Ze coördineerden een snelle respons to een noodgeval: de patiënt was plotseling in ademnood. Het team bracht de benodigde apparatuur snel naar de kamer, deelde taken uit, en zorgde ervoor dat de patiënt stabiliteit kreeg. Het was een hectische, maar succesvolle dag, waarbij iedereen zijn steentje bijdroeg aan het herstel van de patiënt.",
+      "completion": "In het ziekenhuis werkte de verpleegkundige nauw samen met collega's. Ze coördineerden een snelle reactie op een noodgeval: de patiënt werd plotseling in ademnood gestort. Het team bracht de nodige apparatuur snel naar de kamer, deelde taken uit en zorgde ervoor dat de patiënt stabiliteit kreeg. Het was een hecht, maar succesvolle dag, waarbij iedereen zijn steentje bijdroeg aan het herstellen van de patiënt.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.8250000000000002,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i002"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00089",
+      "source_text": "Op een gewone schooldag, net toen de lerares de klas binnenkwam, besloot een van de leerlingen om een waterfles naar de leraar te gooien. De leraar werd overrompeld door het water en struikelde. Terwijl ze haar evenwicht herstelde, sloegen de waterfles en alle boeken om en vielen over haar heen.",
+      "completion": "Op een gewone schooldag, net toen de lerares de klas binnenkwam, besloot een van de leerlingen om een waterfles naar de leraar te gooien. Er verdrinken er meer in het glas dan in de zee. De leraar werd overrompeld door het water en struikelde. Terwijl ze haar evenwicht herstelde, sloegen de waterfles en alle boeken om en vielen over haar heen.",
+      "reward": {
+        "total": 0.10077964803223036,
+        "meaning": 1.0,
+        "fit": 0.4031185921289214,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.4031185921289214
+      },
+      "new_proverbs": 1,
+      "item_id": "i003"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00012",
+      "source_text": "Op een zonnige zaterdagochtend, stonden twee vrienden, Johan en Peter, aan de rand van het stuwmeer om te vissen. Johan had de nieuwste vismolen bij zich, uitgerust met het nieuwste verloopspoortje. Echter, Peter's oude, traditionele method met het net zag er goed uit. Johan had een hengel geworpen en wachtte vol vertrouwen op een grote vis. Peter had zijn net gespannen en klaar om het water in te gaan.",
+      "completion": "Op een zonnige zaterdagochtend, stonden twee vrienden, Johan en Peter, aan de rand van het stuwmeer om te vissen. Het zilte nat was zo warm en glad als een witte kiertje. Johan had de nieuwste vismolen bij zich, uitgerust met het nieuwsprek spoortje. Echter, Peter's oude, traditionele method met het net zag er goed uit. Johan had een hengel geworpen en wachtte vol vertrouwen op een grote vis. Peter had zijn net gespannen en klaar om het water in te gaan.",
+      "reward": {
+        "total": 0.5533719945993417,
+        "meaning": 1.0,
+        "fit": 0.7378293261324557,
+        "integration": 0.75,
+        "coverage": 1.0,
+        "proverbs": 0.7378293261324557
+      },
+      "new_proverbs": 1,
+      "item_id": "i004"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00156",
+      "source_text": "Een kleine ondernemer zag een potentiële klant met een winkelwagen naar buiten lopen, maar koos ervoor om niet te achtervolgen. Deze kans op een verkoop mislukte, maar de ondernemer leerde een belangrijke les over het belang van proactieve verkoop.",
+      "completion": "Een kleine ondernemer zag een potentiële klant met een winkelwagen naar buiten lopen, maar koos ervoor om niet te achtervolgen. \"Koopmans goed, is eb en vloed\", deze kans op een verkoop mislukte, maar de ondernemer leerde een belangrijke les over het belang van proactieve verkoop.",
+      "reward": {
+        "total": 0.2495478391647339,
+        "meaning": 1.0,
+        "fit": 0.9981913566589355,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.9981913566589355
+      },
+      "new_proverbs": 1,
+      "item_id": "i005"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00141",
+      "source_text": "Een kleine ondernemer had een kans om zijn product op een grote markt te presenteren, maar vergat deze te benutten door een vergadering een uur te laat te verzetten. Hierdoor kon hij niet op tijd aanwezig zijn bij de belangrijke netwerkevenement. Terwijl de kans zich voordeed, werd de ondernemer afgeleid door persoonlijke zorgen.",
+      "completion": "Een kleine ondernemer had een kans om zijn product op een grote markt te presenteren, maar vergat deze te benutten door een vergadering een uur te laat te verzetten. Bakkerskinderen eten oud brood. Terwijl de kans zich voordeed, werd de ondernemer afgeleid door persoonlijke zorgen. Die in het voorjaar niet zaait, in het najaar niet maait.",
+      "reward": {
+        "total": 1.477167863678852,
+        "meaning": 0.9916294212120427,
+        "fit": 0.7448184937238693,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.4896369874477386
+      },
+      "new_proverbs": 2,
+      "item_id": "i006"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00081",
+      "source_text": "In een klein bedrijf werken drie collega's samen aan een project. Tim, de projectmanager, geeft instructies aan Linda, de grafisch ontwerper, en Peter, de softwareontwikkelaar. Linda maakt ontwerpschetsen terwijl Peter code schrijft. Tim controleert de voortgang en corrigeert indien nodig. Het team werkt efficiënt samen om de deadline te halen en het project succesvol af te ronden.",
+      "completion": "In een klein bedrijf werken drie collega's samen aan een project. In het land der blinden is een oog koning, en een man met sporen is de baas. Linda maakt ontwerpschetsen terwijl Peter code schrijft. Tim controleert de voortgang en corrigeert indien nodig. Het team werkt efficiënt samen om de deadline te halen en het project succesvol af te ronden.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 0.7701270580291748,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.3724137931034486,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i007"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00055",
+      "source_text": "Ochtend Vandaag is een dag waarop ik me bijna volledig verloren voelde. Het was tijdens een netwerkevenement en een oude bekende uit mijn studietijd kwam langs. Er heerste een informele sfeer, perfect voor mijn bedrijf. Ik zag hem staan, een man die ik al jaren niet had gezien. Zijn naam was Jeroen, de zakenman die destijds dezelfde studierichting had gekozen.",
+      "completion": "Ochtend Vandaag is een dag waarop ik me bijna volledig verloren voelde. Het was tijdens een netwerkevenement en een oude bekende uit mijn studietijd kwam langs. Er heerste een informele sfeer, perfect voor mijn bedrijf. Eén spreekwoord komt me binnen: \"Een kind van zijn tijd\". De man die ik zag, was een echte exemplaar van dat soort persoon. Hij leek zo onveranderlijk als een oude rot in het vak zijn werk.",
+      "reward": {
+        "total": 1.1682821437671789,
+        "meaning": 0.827917734781901,
+        "fit": 0.7055544860836568,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.4111089721673136
+      },
+      "new_proverbs": 2,
+      "item_id": "i008"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00185",
+      "source_text": "Dinsdagochtend, om kwart over acht, stapte ik de klas binnen. Teamwork is een essentieel onderdeel van het schoolleven, dus ik wist dat vandaag een dag van samenwerking zou zijn. \"Goedemorgen, iedereen. Vandaag werken we aan het project 'De Grote Wetenschappelijke Vragen'.\" zei de juf.",
+      "completion": "Dinsdagochtend, om kwart over acht, stapte ik de klas binnen. In het getouw was ik druk bezig, dus ik wist dat vandaag een dag van samenwerking zou zijn. \"Goedemorgen, iedereen. Vandaag werken we aan het project 'De Grote Wetenschappelijke Vragen', volgens de regels der kunst.\" zei de juf.",
+      "reward": {
+        "total": 1.5471591977571961,
+        "meaning": 1.0,
+        "fit": 0.7735795988785981,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.5471591977571961
+      },
+      "new_proverbs": 2,
+      "item_id": "i009"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00053",
+      "source_text": "Op een heldere herfstdag, tijdens een wandeling in het bos, merkte ik een kans op om een foto te nemen van een zonsopgang. Ondanks dat ik mijn camera bij me had, ging ik door en keek niet naar de natuurlijke schoonheid om me heen. Een moment later, toen ik een foto wilde nemen, was de zon al onder. Deze gemiste kans herinnerde me eraan hoe belangrijk het is om op elk moment de kans te grijpen die zich voordoet.",
+      "completion": "Op een heldere herfstdag, tijdens een wandeling in het bos, merkte ik een kans op om een foto te nemen van een zonsopgang. Ondanks dat ik mijn camera bij me had, ging ik door en keek niet naar de natuurlijke schoonheid om me heen. Een moment later, toen ik een foto wilde nemen, was de zon al onder. Deze gemisse kans herinnerde me eraan hoe belangrijk het is om op elk moment de kans te grijpen die zich voordoet.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i010"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00116",
+      "source_text": "Mijn hart voelt als een leeg doosje, zonder inhoud. Vandaag was alles anders. Mijn mondhoeken staan ver van elkaar, Een project dat ik zo hoog in het vuur stelde, verdween als een rietje. De boze klasgenoten in mijn oor galmden, alsof ik mijn best deed. En toen kwam de les, een loodzware last, mijn rug deed zeer. Mijn dagboekpapier, nu meer leeg dan ooit, reflecteert mijn stilte.",
+      "completion": "Mijn hart voelt als een leeg doosje, zonder inhoud. Vandaag was alles anders. Op de tast, mijn mondhoeken staan ver van elkaar, Een project dat ik zo hoog in het vuur stelde, verdween als een rietje. In een slechte huid, de boze klasgenoten in mijn oor galmden, alsof ik mijn best deed. En toen kwam de les, een loodzware last, mijn rug deed zeer. Als bij toverslag, mijn dagboekpapier, nu meer leeg dan ooit, reflecteert mijn stilte.",
+      "reward": {
+        "total": 0.34300003564358184,
+        "meaning": 1.0,
+        "fit": 0.9107855777811383,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.3720001425743273
+      },
+      "new_proverbs": 3,
+      "item_id": "i011"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00121",
+      "source_text": "Dinsdagochtend, de bel luidt. Met een kloppend hart wandel ik naar de klas, de dag begint met verwachting. Maar de realiteit slaat hard toe; de computer is niet aan. Mijn hart bonst in mijn keel, de realisatie komt als een loodzware steen. \"Dit is geen toets,\" denk ik, \"dit is mijn droom die op het punt staat te vallen.\" De klok tikt onverbiddelijk voort.",
+      "completion": "Ik stap zonder twijfel naar binnen, mijn hart bonsend van enthousiasme. De dag begint met hoop en verwachting. Maar de waarheid trekt me plotseling in haar greep; de computer is niet aangezet. Mijn hart bonst in mijn borstkas, de realisatie komt als een doodsangstige steen. \"Het is geen toets,\" zeg ik tegen mezelf, \"het is mijn droom die op het punt staat om te vallen.\" De klok tikt onverbiddelijk door.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 0.8097106700963181,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i012"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00099",
+      "source_text": "Een oude vrouw stond voor de deur, haar vingers gekruist. Ze had haar telefoon in haar tas laten liggen, die ze bij zich had toen ze de bus nam. De buschauffeur had nog even gewacht, maar toen besloot hij door te rijden. De vrouw had net op tijd haar trein kunnen halen, waardoor ze anders te laat was voor een belangrijke afspraak.",
+      "completion": "Een oude vrouw stond voor de deur, haar vingers gekruist. Oude bokken hebben stijve horens, en ze hebben ook vaak wat te dragen. De chauffeur van de bus had nog even gewacht, maar toen besloot hij door te rijden. Uit de oude doos, ik heb mijn telefoon in mijn tas laten liggen, die ik bij me had toen ik de bus nam. De buschauffeur had nog even gewacht, maar toen besloot hij door te rijden. De vrouw had net op tijd haar trein kunnen halen, waardoor ze anders te laat was voor een belangrijke afspraak.",
+      "reward": {
+        "total": 1.1859754789620638,
+        "meaning": 1.0,
+        "fit": 0.6777002736926079,
+        "integration": 0.875,
+        "coverage": 1.0,
+        "proverbs": 1.3554005473852158
+      },
+      "new_proverbs": 2,
+      "item_id": "i013"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00165",
+      "source_text": "Op een gewone dag begonnen de voorbereidingen voor het jaarlijkse lokale kunstfestival. De kleine ondernemer, die een stand verhuurde, had zich verheugd op de verwachte toestroom van kunstliefhebbers. Helaas, een plotselinge regenstorm gooide roet in het eten.",
+      "completion": "Op een gewone dag begon de ondernemer zijn voorbereidingen voor het jaarlijkse lokale kunstfestival. Hij was verheugd op de verwachte toestreaming van kunstliefhebbers. Helaas, een plotselinge regenstorm gooide roet in het eten. \"Schip met zure appelen\", dacht hij. Het zou wel weer goed worden.",
+      "reward": {
+        "total": 0.9500178997065429,
+        "meaning": 0.9656775354159913,
+        "fit": 1.0,
+        "integration": 1.0,
+        "coverage": 0.983783783783784,
+        "proverbs": 1.0
+      },
+      "new_proverbs": 1,
+      "item_id": "i014"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00034",
+      "source_text": "Om samen te werken, moet je echt je best doen. Zoals die keer dat we moesten samenwerken met de buurkinderen. Ze hadden hun eigen spel, maar het ging niet goed. We kwamen met een idee om het spel te veranderen. Samen speelden we en leerden we van elkaar. Het werd veel leuker. Door samen te werken, konden we meer leren en plezier hebben.",
+      "completion": "Om samen te werken, moet je echt ons kent ons. Zoals die keer dat we moesten samenwerken met de buurkinderen. Ze hadden hun eigen spel, maar het ging niet goed. We kwamen met een idee om het spel te veranderen. Samen speelden we en leerden we van elkaar. Het werd veel leuker. Door ons kent ons, konden we meer leren en plezier hebben.",
+      "reward": {
+        "total": 0.5,
+        "meaning": 1.0,
+        "fit": 1.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.5
+      },
+      "new_proverbs": 1,
+      "item_id": "i015"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00029",
+      "source_text": "Toen ik de kans zag om deel te nemen aan de lokale schildercursus, dacht ik erover na en besloot ik te wachten. Toen ik de les binnenkwam, zag ik een leraar met een glimlach die me welkom heette en instructies gaf. Ik had het gevoel dat ik een prachtige kans gemist had toen ik besefte dat de plaatsen beperkt waren.",
+      "completion": "Toen ik de kans zag om deel te nemen aan de lokale schildercursus, dacht ik erover na en besloot ik te wachten. Bij kleine lapjes leert men de hond leer eten. Ik had het gevoel dat ik een prachtige kans gemist had toen ik besefte dat de plaatsen beperkt waren.",
+      "reward": {
+        "total": 0.20749603470455616,
+        "meaning": 0.8926584855313193,
+        "fit": 0.4981013089418411,
+        "integration": 1.0,
+        "coverage": 0.4666666666666668,
+        "proverbs": 0.4981013089418411
+      },
+      "new_proverbs": 1,
+      "item_id": "i016"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00047",
+      "source_text": "De ouder stond in de keuken en zag een stapel was die aan het opstapelen was. De ouder realiseerde zich dat de wasmachine een grote rol speelt in het huishouden en besloot om de wasmachine te legen. Terwijl de wasmachine aan het lopen was, pakte de ouder een mand en begon de was in de mand te plaatsen. Het was een eenvoudige taak, maar de ouder voelde zich verzadigd door de stress van de dag.",
+      "completion": "De ouder stond in de keuken en zag een stapel was die aan het opstapelen was. De ouder realiseerde zich dat de wasmachine een grote rol speelt in het huishouden en besloot om de wasmachine te laten staan. Terwijl de wasmachine aan het lopen was, pakte de ouder een mand en begon de was in de mand te plaatsen. Het was een eenvoudige taak, maar de ouder voelde zich verzadigd door de stress van de dag. Het huishouden van Jan Steen.",
+      "reward": {
+        "total": 0.23072472214698792,
+        "meaning": 1.0,
+        "fit": 0.46144944429397583,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 0.46144944429397583
+      },
+      "new_proverbs": 1,
+      "item_id": "i017"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00015",
+      "source_text": "Op een gewone schooldag, terwijl de kinderen zich klaarmaakten voor hun middaglessen, stortte de leraar door een instabiele trap bij het raam in de wc. Terwijl hij lag, leek het alsof de hele school even stil stond. Na een paar zorgeloze minuten, werd hij met de hulp van zijn collega's opgevangen en naar de eerstehulpafdeling gebracht.",
+      "completion": "Op een gewone schooldag, terwijl de kinderen zich klaarmaakten voor hun middaglessen, stortte de leraar door een instabiele trap bij het raam in de wc. Terwijl hij lag, leek het alsof de hele school even stil stond. Na een paar zorgeloze minuten, werd hij met de hulp van zijn collega's opgevangen en naar de eerstehulpafdeling gebracht.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i018"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00155",
+      "source_text": "In een klaslokaal waar de studenten samenwerkten aan een groepsopdracht, merkte de leerkracht op dat het team goed op elkaar ingespeeld was. Toen de tijd om was, presenteerde iedereen zijn deel van het project in volle overtuiging. De leerkracht prijzeerde de nauwkeurigheid en professionaliteit van het werk en benadrukte het belang van samenwerking.",
+      "completion": "In een klaslokaal waar de studenten samenwerkten aan een groepsopdracht, merkte de leerkracht op dat het team goed op elkaar ingespeeld was. Toen de tijd om was, presenteerden iedereen zijn deel van het project in volle overtuiging. Het werk was nauwkeurig en professioneel, en de leerkracht benadrukte het belang van samenwerking.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.747169811320755,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i019"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00107",
+      "source_text": "Op een regenachtige ochtend, toen de kinderen naar school liepen, werd één leerling, die altijd te laat kwam, voor het eerst gepakt voor het niet op tijd aankomen. De juf zei streng: \"Je miste de kans om op tijd te komen en daardoor werd ik van mijn werk gehaald.",
+      "completion": "Op een regenachtige ochtend, toen de kinderen naar school liepen, werd één leerling, die altijd te laat kwam, voor het eerst gepakt voor het niet op tijd aankomen. Esprit de l'escalier: Je miste de kans om op tijd te komen en daardoor werd ik van mijn werk gehaald. Hoe later op de avond, hoe schoner volk.",
+      "reward": {
+        "total": 1.073373258113861,
+        "meaning": 1.0,
+        "fit": 0.8586986064910889,
+        "integration": 0.625,
+        "coverage": 1.0,
+        "proverbs": 1.7173972129821777
+      },
+      "new_proverbs": 2,
+      "item_id": "i020"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00084",
+      "source_text": "6:00 - \"Wakker worden met het geluid van de wekker die luid klonk, is geen pretje. Mijn bed is een warboel van kussen en ochtendjas, terwijl mijn kinderen in stilte eten. Ik stap op, maar mijn rechtervoet doet pijn. Mijn dag is gedoemd te mislukken.” 8:00 - \"De kinderen hebben hun spullen al gepakt. Ik moet snel een pakje tonijn uit de koelkast pakken.",
+      "completion": "Ik stap op, maar mijn rechtervoet doet pijn. Mijn dag is gedoemd te mislukken.",
+      "reward": {
+        "total": -0.3163841807909605,
+        "meaning": 0.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i021"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00024",
+      "source_text": "Morgen was er een kans, goud in mijn handen, maar ik liet het glinsteren. Een ouder zoals ik, die zegt: \"Nu is het nog niet te laat, maar volgende keer kan het anders zijn.\" De klas verliet voor mijn ogen, de deur klapperde, maar het was te laat. Ik zag ze naar buiten gaan, geen woord gewisseld, geen blik gedeeld.",
+      "completion": "Morgen was er een kans, goud in mijn handen, maar ik liet het glinsteren. Esprit de l'escalier! Nu is het nog niet te laat, maar volgende keer kan het anders zijn. De klas verliet voor mijn ogen, de deur klapperde, maar het was te laat. Ik zag ze naar buiten gaan, geen woord gewisseld, geen blik gedeeld.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.8000000000000003,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i022"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00109",
+      "source_text": "Mijn dag begon als altijd. Ik stond op, maakte me klaar en zette mijn koffie. Vandaag was anders; ik had een kans om iemand te helpen die het echt nodig had. Ik herinnerde me een buren die naast mij woonde. Hij kon niet zelf naar de supermarkt, en een paar dagen geleden had ik gezegd dat ik me niet druk maakte. Maar nu was ik niet langer in de veronderstelling dat het geen grote invloed zou hebben.",
+      "completion": "Mijn dag begon als altijd. Ik stond op, maakte me klaar en zette mijn koffie. Vandaag was anders; ik had een kans om iemand te helpen die het echt nodig had. Elke dag een draadje is een hemdsmouw in een jaar. Ik herinnerde me een buren die naast mij woonde. Hij kon niet zelf naar de supermarkt, en een paar dagen geleden had ik gezegd dat ik me niet druk maakte. Maar nu was ik niet langer in de veronderstelling dat het geen grote invloed zou hebben. Er behoort meer tot een huishouden dan het zoutvat.",
+      "reward": {
+        "total": 0.34263983741402626,
+        "meaning": 1.0,
+        "fit": 0.6852796748280525,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.370559349656105
+      },
+      "new_proverbs": 2,
+      "item_id": "i023"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00170",
+      "source_text": "Op een regenachtige vrijdagmiddag, terwijl mijn hond nog aan het uitrazen was in de tuin, kwam er onverwacht een flinke bak water van de lucht vallen. Ik had net mijn nieuwe schoenen aangetrokken, perfect voor het aanstaande lenteweer. Voor ik het wist, stonden mijn schoenen onder water en was het pad onder mij veranderd in een grote plas.",
+      "completion": "Op een regenachtige vrijdagmiddag, terwijl mijn hond nog aan het uitrazen was in de tuin, kwam er onverwacht een flinke bak water van de lucht vallen. Scheepjes met zuren appelen! Voor ik het wist, stonden mijn schoenen onder water en was het pad onder mij veranderd in een grote plas.",
+      "reward": {
+        "total": 0.7439978566663019,
+        "meaning": 1.0,
+        "fit": 0.8050723075866699,
+        "integration": 1.0,
+        "coverage": 0.9241379310344828,
+        "proverbs": 0.8050723075866699
+      },
+      "new_proverbs": 1,
+      "item_id": "i024"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00093",
+      "source_text": "Het was een doodgewone maandagochtend toen ik binnenkwam op kantoor. Mijn mailbox lag onaangeroerd, mijn to-do lijst leek oneindig, en ik had net een zware nacht achter de rug. Plotseling stuitte ik op een e-mail die mijn wereld op zijn kop zette. Het was een foutmelding van een belangrijk project, iets wat het hele team vooruit zou helpen. Ik moest meteen ingrijpen.",
+      "completion": "Het was een doodgewone maandagochtend toen ik binnenkwam op kantoor. Mijn mailbox lag onaangeroerd, mijn to-do lijst leek oneindig, en ik had net een zware nacht achter de rug. Plotseling stootte ik op een e-mail die mijn wereld op zijn kop zette. Het was een foutmelding van een belangrijk project, iets wat het hele team vooruit zou helpen. Ik moest meteen ingrijpen.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i025"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00065",
+      "source_text": "De ochtendzon brak door de wolken heen en ik krabde mijn ogen open. Het was de eerste werkdag, en ik stond in het grijze tapijt van de bouwplaats, gewapend met mijn werkhandschoenen. Mijn gedachten dwaalden af naar de vorige dag, een dag waarop een kans op promotie naar me toe was geschoven, maar uiteindelijk aan mijn neus voorbijging.",
+      "completion": "De ochtendzon brak door de wolken heen en ik krabde mijn ogen open. Het was de eerste werkdag, en ik stond in het grijze tapijt van de bouwplaats, gewapend met mijn werkhandschoenen. Het krieken van de dag werd al langzaam over me heen gekomen, als een geheimzinnige liedje dat plotseling begon. Niet in de wieg gesmoord, had ik deze dag nog niet kunnen voorspellen. Als bij toverslag, viel alles ineens in orde, alsof ik in een mysterieuze wereld benaderd werd.",
+      "reward": {
+        "total": 1.1848806909507912,
+        "meaning": 0.904374599456787,
+        "fit": 0.8676769336064657,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.310165822505951
+      },
+      "new_proverbs": 3,
+      "item_id": "i026"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00110",
+      "source_text": "Op een typische bouwplaats stonden een groep bouwvakkers klaar voor de dagelijkse werkzaamheden. Ze begonnen hun dag zoals gewoonlijk, met de instructie om het hout voor de nieuwe fundering klaar te zetten. Echter, toen ze klaar waren en het hout wilden plaatsen, merkten ze op dat het hout niet aan de standaardmaat voldeed.",
+      "completion": "Op een typische bouwplaats stonden een groep bouwvakkers klaar voor de dagelijkse werkzaamheden. Ze begonnen hun dag als gewoonlijk, met de instructie om het hout voor de nieuwe fundering klaar te zetten. In het getouw, zo zag het eruit, en een goed begin is het halve werk, was het hout niet aan de standaardmaat voldeed. Goed begonnen is half gewonnen.",
+      "reward": {
+        "total": 0.8094526678323746,
+        "meaning": 1.0,
+        "fit": 0.6313368628422419,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.8094526678323746
+      },
+      "new_proverbs": 3,
+      "item_id": "i027"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00145",
+      "source_text": "Ik was in de vergaderkamer met mijn team om een belangrijke deadline te bespreken. \"We moeten onze tijd nauwgezet indelen om deze taken af te ronden,\" zei ik, \"en iedereen moet begrijpen wat zijn rol is. We zijn een team, en samen halen we het werk af.",
+      "completion": "Ik was in de vergaderkamer met mijn team om een belangrijke deadline te bespreken. \"De laatste loodjes wegen het zwaarst\" en \"Er is een tijd van komen en er is een tijd van gaan\", dacht ik, \"en iedereen moet begrijpen wat zijn rol is. We zijn een team, en samen halen we het werk af.\"",
+      "reward": {
+        "total": 1.8473684191703796,
+        "meaning": 1.0,
+        "fit": 0.9236842095851898,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.8473684191703796
+      },
+      "new_proverbs": 2,
+      "item_id": "i028"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00052",
+      "source_text": "9:00 Uur. Verpleegkundige aan het bureau, pakt pen. \"Vandaag was een rollercoaster van emoties. Ik stond voor de eerste keer voor een patiënt met een ongeneeslijke ziekte. Het is een dag van zorgen, maar ook van hoop. We zullen deze strijd samen doorstaan, en elke kleine overwinning is goud waard.",
+      "completion": "9:00 Uur. Verpleegkundige aan het bureau, pakt pen. \"Vandaag was een muizenissen in het hoofd van een patiënt met een ongeneeslijke ziekte. Het is een dag van zorgen, maar ook van hoop. We zullen deze strijd samen doorstaan, en elke kleine overwinning is een pak van het hart.\"",
+      "reward": {
+        "total": 1.9527727663516998,
+        "meaning": 1.0,
+        "fit": 0.9763863831758499,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.9527727663516998
+      },
+      "new_proverbs": 2,
+      "item_id": "i029"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00073",
+      "source_text": "Een leerling was betrokken bij een sportevenement en had een kans om de overwinning te pakken. Ondanks eerdere trainingen en voorgaande ervaringen, miste de leerling de kans op het net vanwege een kleine fout, waardoor de concurrentie het kampioenschap won. Het was een bevestiging van het belang van concentratie en aandacht voor detail in competitieve situaties.",
+      "completion": "Een leerling was betrokken bij een sportevenement en had een kans om de overwinning te pakken. Ondanks eerdere trainingen en voorgaande ervaringen, miste de leerling de kans op het net vanwege een kleine fout, waardoor de concurrentie het kampioenschap won. Het was een bevestiging van het belang van concentratie en aandacht voor detail in competitieve situaties. Het eerste gewin is kattengespin. Door schade en schande wordt men wijs.",
+      "reward": {
+        "total": 0.4281520167381774,
+        "meaning": 1.0,
+        "fit": 0.8563040334763548,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.7126080669527095
+      },
+      "new_proverbs": 2,
+      "item_id": "i030"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00150",
+      "source_text": "Ik schreef een e-mail naar mijn vriend om hem te waarschuwen over een gemiste kans bij een nieuwe baan. Ik liet hem weten dat ik de vacature had gezien en een sollicitatiegesprek had aangevraagd. Mijn vriend reageerde snel, zei dat hij dezelfde baan nog steeds wilde, maar vergeten was om te solliciteren. Ik adviseerde hem om snel te handelen en mij te bellen voor meer informatie.",
+      "completion": "Ik schreef een e-mail naar mijn vriend om hem te waarschuwen over een gemisse kans bij een nieuwe baan. Hij reageerde snel, zei dat hij dezelfde baan nog steeds wilde, maar vergeten was om te solliciteren. Ik adviseerde hem om snel te handelen en mij te bellen voor meer informatie.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.1253731343283584,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i031"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00119",
+      "source_text": "Ochtend, koffie in handen. Kans op kans ontglipt, weerzien verloren. Leraar vraagt opvolging, mijn antwoord stil.",
+      "completion": "Ochtend, koffie in handen. In het ootje mijn kans op kans, weerzien verloren. Leraar vraagt opvolging, mijn antwoord stil.",
+      "reward": {
+        "total": 0.5,
+        "meaning": 1.0,
+        "fit": 1.0,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 1.0
+      },
+      "new_proverbs": 1,
+      "item_id": "i032"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00008",
+      "source_text": "Ik kijk uit het raam van de spoedeisende hulp en zie hoe de zon langzaam ondergaat. Elke seconde is belangrijk, elke minuut telt. Maar ik geef toe, ik heb een gemiste kans. De verpleegkundige heeft een kans om de levens van patiënten te veranderen, een kans om te leren, om te groeien. Een moment te lang wachten, een beslissing nemen om niets te doen. Nu is het te laat.",
+      "completion": "Ik kijk uit het raam van de spoedeisende hulp en zie hoe de zon langzaam ondergaat. Eerste spreekwoord: \"Keulen en Aken zijn niet op een dag gebouwd\". Elke seconde is belangrijk, elke minuut telt. Maar ik geef toe, ik heb een gemisse kans. De verpleegkundige heeft een kans om de levens van patiënten te veranderen, een kans om te leren, om te groeien. Tweede spreekwoord: \"Aken en Keulen zijn niet op één dag gebouwd\". Een moment te lang wachten, een beslissing nemen om niets te doen. Nu is het te laat.",
+      "reward": {
+        "total": 0.6641446967736268,
+        "meaning": 0.9220449679322024,
+        "fit": 0.960393791151787,
+        "integration": 0.375,
+        "coverage": 1.0,
+        "proverbs": 1.920787582303574
+      },
+      "new_proverbs": 2,
+      "item_id": "i033"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00183",
+      "source_text": "Dagboekfragment Vandaag liet ik een unieke kans liggen om iets betekenisvols te doen voor een patiënt. Het was een kleine handeling, maar de impact was groot. Ik zal het nooit vergeten.",
+      "completion": "Dagboekfragment Vandaag liet ik de draad van Ariadne zien om iets betekenisvols te doen voor een patiënt. Het was een kleine handeling, maar de impact was groot. Ik zal het nooit vergeten.",
+      "reward": {
+        "total": 0.8363964958663577,
+        "meaning": 1.0,
+        "fit": 0.8363964958663577,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.8363964958663577
+      },
+      "new_proverbs": 1,
+      "item_id": "i034"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00148",
+      "source_text": "Dinsdag, 9 maart Lunch met potentiële klant verpest Het is alsof ik de lucht inliep met mijn laptop en een paar blikken water. Een levensbelangrijke afspraak, een kans om een grote zaak binnen te halen, verprutst door een kleine vergissing. Ik had het gevoel dat de dag mij in de schoot was geweven, ik was opgewonden, alles leek mee te vallen.",
+      "completion": "Dinsdag, 9 maart Lunch met potentiële klant verpest Het is als bij toverslag, het is alsof ik de lucht inliep met mijn laptop en een paar blikken water. Een levensbelangrijke afspraak, een kans om een grote zaak binnen te halen, verprutst door een kleine vergissing. Ik had het gevoel dat de dag mij in de schoot was geweest, ik was opgewonden, alles leek mee te vallen.",
+      "reward": {
+        "total": 0.48407165706157684,
+        "meaning": 1.0,
+        "fit": 0.9681433141231537,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 0.9681433141231537
+      },
+      "new_proverbs": 1,
+      "item_id": "i035"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00179",
+      "source_text": "Op een druilerige ochtend in november klom ik uit mijn bed, besloten om ondanks de regen de auto te nemen naar de vergadering van mijn kleine onderneming. Mijn collega's waren al aanwezig, de agenda lag klaar en ik had me goed voorbereid. Toen ik de kamer binnenliep, merkte ik dat ik het laatste onderwerp had gemist.",
+      "completion": "Op een druilerige ochtend in november klom ik uit mijn bed, besloten om ondanks de regen de auto te nemen naar de vergadering van mijn kleine onderneming. Mijn collega's waren al aanwezig, de agenda lag klaar en ik had me goed voorbereid. \"Niet in de wieg gesmoord\", dacht ik toen ik de kamer binnenliep, en realiseerde ik me dat ik het laatste onderwerp had gemist. Het katje van de baan!",
+      "reward": {
+        "total": 0.5294834020425917,
+        "meaning": 1.0,
+        "fit": 0.7059778693901223,
+        "integration": 0.375,
+        "coverage": 1.0,
+        "proverbs": 1.4119557387802446
+      },
+      "new_proverbs": 2,
+      "item_id": "i036"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00162",
+      "source_text": "Er was een moment waarop een beursstudent de kans om te studeren in het buitenland misliep omdat hij niet op tijd zijn aanmelding had ingediend. Hij had zich zorgen gemaakt over de beoordeling van zijn aanvraag, maar hij had de deadline gemist door een miscommunicatie met de studieadviseur.",
+      "completion": "Er was een moment waarop een beursstudent de kans om te studeren in het buitenland misliep omdat hij niet op tijd zijn aanmelding had ingediend. \"Een streep door de rekening\", had hij gezegd, en dat deed het. Met passen en met meten werd de meeste tijd versleten.",
+      "reward": {
+        "total": 0.15206464263932543,
+        "meaning": 0.9351647694905598,
+        "fit": 0.5739082098007202,
+        "integration": 1.0,
+        "coverage": 0.28333333333333366,
+        "proverbs": 0.5739082098007202
+      },
+      "new_proverbs": 1,
+      "item_id": "i037"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00063",
+      "source_text": "Ik stond op, kreeg een koude rilling en dacht terug aan de afspraak die ik had gemaakt. Ik had beloofd de levering op tijd af te leveren, maar de leverancier had een grote fout gemaakt. Ik nam snel mijn telefoon en belde de klant. \"Excuses voor het ongemak, maar de bestelling is vertraagd,\" zei ik met een vastberaden stem.",
+      "completion": "Ik stond op, kreeg een koude rilling en dacht terug aan de afspraak die ik had gemaakt. Esprit de l'escalier, ik heb me niet gedragen als een man, een woord een woord. De leverancier heeft een grote fout gemaakt, dus ik moet snel actie ondernemen. Ik nam snel mijn telefoon en belde de klant. \"Excuses voor het ongemak, maar de bestelling is vertraagd,\" zei ik met een vastberaden stem.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.522033898305085,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i038"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00075",
+      "source_text": "Zondagavond Lunch met het team was een beproeving. Samenwerken aan een project betekent compromissen sluiten. Toen ik mijn idee voorstelde, sneerde Jeroen naar me. \"Dat is niet haalbaar. Kijk naar onze deadline!\" Mijn hart bonkte. \"Niet onze deadline!\", antwoordde ik. \"Ons klantverwachtingspatroon.\" Ik zag de frustratie in zijn ogen. Ik moest het uitleggen.",
+      "completion": "Zondagavond Lunch met het team was een beproeving. Eens een streep door de rekening, samenwerken aan een project betekent compromissen sluiten. Toen ik mijn idee voorstelde, sneerde Jeroen naar me. \"Dat is niet haalbaar. Kijk naar onze deadline!\" Mijn hart bonkte. \"Niet onze deadline!\", antwoordde ik. \"Ons klantverwachtingspatroon.\" Ik zag de frustratie in zijn ogen. Esprit de l'escalier, ik moest het uitleggen.",
+      "reward": {
+        "total": 0.20675375312566757,
+        "meaning": 1.0,
+        "fit": 0.8270150125026703,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.8270150125026703
+      },
+      "new_proverbs": 1,
+      "item_id": "i039"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00118",
+      "source_text": "Een bouwvakker, die gewoonlijk zich bezighoudt met het opbouwen en renoveren van gebouwen, kwam voor een dilemma te staan. Hij stond voor een lege ruimte, klaar om een grote schoorsteen te installeren, toen hij zijn ladder plotseling zag bewegen. Hij rende naar de ladder om te zien wat er aan de hand was, maar de ladder was al weggeschoven.",
+      "completion": "Een bouwvakker, die gewoonlijk zich bezighoudt met het opbouwen en renoveren van gebouwen, kwam voor een dilemma te staan. Het was een lege ruimte, klaar om een grote schoorsteen te installeren, toen hij zijn ladder plotseling zag bewegen. Het was 'kwaad stelen waar de waard een dief is', want de ladder was al weggeschoven.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 0.9913447300593058,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.115254237288136,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i040"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00192",
+      "source_text": "10:00 uur - \"Deze ochtend heb ik een pijnlijke les geleerd: onderwijs is niet alleen voor de studenten. Toen ik onlangs te laat was voor een belangrijke vergadering van het schoolbestuur, vergat ik dat een klaslokaal was die mijn aandacht nodig had. Het besef drong later pas tot me door, net toen ik de klas binnenstapte en een overstuur meisje zag dat haar werk niet af was.",
+      "completion": "10:00 uur - \"Wat Hansje niet leert zal Hans nooit weten\": onderwijs is niet alleen voor de studenten. Toen ik onlangs te laat was voor een belangrijke vergadering van het schoolbestuur, vergat ik dat een klaslokaal was die mijn aandacht nodig had. Het besef drong later pas tot me door, net toen ik de klas binnenstapte en een overstuur meisje zag dat haar werk niet af was.",
+      "reward": {
+        "total": 0.9457507664860209,
+        "meaning": 1.0,
+        "fit": 0.9457507664860209,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.9457507664860209
+      },
+      "new_proverbs": 1,
+      "item_id": "i041"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00020",
+      "source_text": "Dagboekfragment: Vandaag realiseerde ik me dat ik een kans op een baan gemist heb. Ik was aangenomen voor een functie bij een lokaal bedrijf, maar ik heb besloten deze aanbieding af te wijzen. Ik had nog geen andere baan gevonden en de verleiding om op mijn huidige positie te blijven was groot. Toch voelde het niet goed.",
+      "completion": "Dagboekfragment: Vandaag realiseerde ik me dat ik een kans op een baan gemist heb. De paarden die de haver verdienen krijgen ze niet, en het paard dat de haver verdient krijgt ze niet. Ik had nog geen andere baan gevonden en de verleiding om op mijn huidige positie te blijven was groot. Toch voelde het niet goed.",
+      "reward": {
+        "total": 1.1448805751100277,
+        "meaning": 0.8080071692471009,
+        "fit": 0.7159962186811101,
+        "integration": 1.0,
+        "coverage": 0.9894736842105267,
+        "proverbs": 1.4319924373622201
+      },
+      "new_proverbs": 2,
+      "item_id": "i042"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00158",
+      "source_text": "De bouwvakker had net een steen uit het vuur gegooid toen hij merkte dat de steen uit balans was geraakt. Met een snelle blik zag hij dat de steen naar de voorste steen van het hek zou rollen, waardoor deze kapot zou gaan. In een reflex greep hij de steen en tilde hem voorzichtig op om deze te verplaatsen.",
+      "completion": "De bouwvakker had net een steen uit het vuur gegooid toen hij merkte dat de steen uit balans was geraakt. Met een snelle blik zag hij dat de steen naar de voorste steen van het hek zou rollen, waardoor deze kapot zou gaan. Aan iems leiband! Hij greep de steen en tilde hem voorzichtig op om deze te verplaatsen.",
+      "reward": {
+        "total": 0.5818158734927102,
+        "meaning": 1.0,
+        "fit": 0.5818158734927102,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.5818158734927102
+      },
+      "new_proverbs": 1,
+      "item_id": "i043"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00042",
+      "source_text": "Ik begrijp dat u wilt dat ik een nauwkeurige en concreet dagboekfragment schrijf. Hier is een voorbeeld: \"Vandaag stond ik voor een dilemma. Mijn teamlid wilde een nieuwe manier van werken invoeren, maar dat leidde tot een conflict. We hebben het uitgepraat en het is opgelost. Het belang van goede communicatie en teamwerk bleek opnieuw.",
+      "completion": "Ik begrijp dat u wilt dat ik een nauwkeurige en concreet dagboekfragment schrijf. Hier is een voorbeeld: \"Vandaag stond ik voor een dilemma. De draad van Ariadne, onze teamlid wilde een nieuwe manier van werken invoeren, maar dat leidde tot een conflict. We hebben het uitgepraat en het is opgelost. Het belang van goede communicatie en teamwerk bleek opnieuw.\"",
+      "reward": {
+        "total": 0.5,
+        "meaning": 1.0,
+        "fit": 1.0,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 1.0
+      },
+      "new_proverbs": 1,
+      "item_id": "i044"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00078",
+      "source_text": "Tijdens de natuurwetenschappelijke les op de middelbare school hadden de leerlingen het project 'Het leven onder water' gekozen. De opdracht was om een aquatisch ecosysteem te bouwen met een filter. Lisa, een klasgenote van mij, had het moeilijk om het project tot een goed einde te brengen. Ze had geen zin om veel tijd in het project te steken en haar project was rommelig en leek niet te werken.",
+      "completion": "Tijdens de natuurwetenschappelijke les op de middelbare school hadden de leerlingen het project 'Het leven onder water' gekozen. De opdracht was om een aquatisch ecosysteem te bouwen met een filter. Lisa, een klasgenote van mij, had het moeilijk om het project tot een goed einde te brengen. Eén doodgeboren kindje, omdat ze geen zin had om veel tijd in het project te steken, en naar de kabeljauwskelder, omdat haar project rommelig en leek niet te werken.",
+      "reward": {
+        "total": 0.5056784921134242,
+        "meaning": 1.0,
+        "fit": 0.6742379894845656,
+        "integration": 0.375,
+        "coverage": 1.0,
+        "proverbs": 1.3484759789691312
+      },
+      "new_proverbs": 2,
+      "item_id": "i045"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00172",
+      "source_text": "Dagboekfragment: Het werk is soms vermoeiend, maar met de juiste mensen erbij, wordt het een stuk beter. Vandaag was zo'n dag. Het was 30 graden, de zon brandde op mijn hoofd, maar samen met mijn collega's hebben we de hele middag het dak gereinigd. Jopie en ik waren verantwoordelijk voor het afval.",
+      "completion": "Dagboekfragment: In het getouw het werk is soms vermoeiend, maar met de juiste mensen erbij, wordt het een stuk beter. Vandaag was zo'n dag. In het getouw het was 30 graden, de zon brandde op mijn hoofd, maar samen met mijn collega's hebben we de hele middag het dak gereinigd. De koperen ploert Jopie en ik waren verantwoordelijk voor het afval.",
+      "reward": {
+        "total": 0.3468006310940165,
+        "meaning": 1.0,
+        "fit": 0.943601262188033,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.387202524376066
+      },
+      "new_proverbs": 2,
+      "item_id": "i046"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00028",
+      "source_text": "Ik moet je iets vertellen over de groepswerkles. We hadden een opdracht over recycling en iedereen moest zijn eigen ideeën inbrengen. Mijn partner en ik kwamen snel tot de conclusie dat we het samen konden aanpakken. We gingen aan het werk en hielpen elkaar. We werkten goed samen en de presentatie was een succes. Kun je zien hoeveel we samen bereikt hebben?",
+      "completion": "Ik moet je iets vertellen over de groepswerkles. We hadden een opdracht over recycling en iedereen moest zijn eigen ideeën inbrengen. Ons kent ons, en we gingen aan het werk en hielpen elkaar. In somma, we werkten goed samen en de presentatie was een succes. Kun je zien hoeveel we samen bereikt hebben?",
+      "reward": {
+        "total": 1.9911869168281555,
+        "meaning": 1.0,
+        "fit": 0.9955934584140778,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.9911869168281555
+      },
+      "new_proverbs": 2,
+      "item_id": "i047"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00011",
+      "source_text": "Deze ochtend, onder een zwaar grijs wolkendek, werd ik wakker met het onverwachte nieuws dat mijn goede vriend en collega, die altijd voor mij klaarstond, een hartaanval had gekregen. In de wachtkamer van het ziekenhuis, waar de echo's van zachte moeders die hun kinderen huilend hielpen, nu verstomden, voelde ik een pijnlijke kloof.",
+      "completion": "Ik werd wakker met het onverwachte nieuws dat mijn beste vriend en collega, die altijd voor mij klaarstond, een hartaanval had gehad. De echo's van zachte moeders die hun kinderen huilend helpen, waren nu verstommend stil.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i048"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00066",
+      "source_text": "De ochtend begon met een zachte bries die speels door de gordijnen danste. Voor mij lag mijn vertrouwde koffiezetapparaat, het troostrijke geluid van een plakkerige filter. Tot mijn verbazing gaf het apparaat geen koffie. De batterij was leeg. Mijn eerste gedachte was: \"Oh nee, weer!\" Maar ik kalmde mezelf, gaf het apparaat een zachte aai en zette een nieuwe batterij in.",
+      "completion": "De ochtend begon met een zachte bries die speels door de gordijnen danste. Voor mij lag mijn vertrouwde koffiezetapparaat, het troostrijke geluid van een plakkerige filter. Tot mijn verbazing gaf het apparaat geen koffie. De batterij was leeg. Mijn eerste gedachte was: \"Oh nee, weer!\" Maar ik kalmde mezelf, gaf het apparaat een zachte aai en zette een nieuwe batterij in. Kantje boord, weer!",
+      "reward": {
+        "total": 0.2091037979187845,
+        "meaning": 1.0,
+        "fit": 0.836415191675138,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.836415191675138
+      },
+      "new_proverbs": 1,
+      "item_id": "i049"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00086",
+      "source_text": "Toen ik op weg was naar de bibliotheek om wat boeken op te halen, struikelde ik over een losse tegel. Het was een klein ongeluk, maar het leidde tot een domino-effect. Bij mijn val raakte ik een andere tegel, die een boekenrek omverduwde. De boeken vielen over me heen, en ik viel op mijn achterste.",
+      "completion": "Ik struikelde over een losse tegel toen ik op weg was naar de bibliotheek om wat boeken op te halen. Het was een klein ongeluk, maar het leidde tot een domino-effect. Bij mijn fallen raakte ik een andere tegel, die een boekenrek omverduwde. De boeken vielen over me heen, en ik viel op mijn achterste.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i050"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00088",
+      "source_text": "Op een zonnige ochtend was onze ondernemer, na maanden van plannen en voorbereiden, klaar om een nieuw bedrijf te openen. Het was een avond voor de opening, maar de zaken gingen niet zoals verwacht. De belangrijkste leverancier annuleerde op het laatste moment de bestelling, waardoor het bedrijf zonder essentiële goederen zat.",
+      "completion": "Onze ondernemer, na maanden van plannen en voorbereidingen, klaar om een nieuw bedrijf te openen, was op een zonnekamer. Het was een avond voor de opening, maar de zaken gingen niet zoals verwacht. De belangrijkste leverancier annuleerde op het laatst de bestelling, waardoor het bedrijf zonder essentiële goederen stond.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.7294117647058824,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i051"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00178",
+      "source_text": "Vandaag hebben we samen aan het project gewerkt. Het was een hectische ochtend, maar we hebben het voor elkaar gekregen. Elke collega heeft een deel op zich genomen en na de lunch hebben we alles samengebracht. We zijn trots op wat we hebben bereikt.",
+      "completion": "Vandaag hebben we samen aan het project gewerkt. Het was een gestadige jagerwinst, maar we hebben het voor elkaar gekregen. Elke collega heeft een deel op zich genomen en na de lunch hebben we alles samengebracht. De gestadige jager wint.",
+      "reward": {
+        "total": 0.7896748655840676,
+        "meaning": 1.0,
+        "fit": 0.7896748655840676,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.7896748655840676
+      },
+      "new_proverbs": 1,
+      "item_id": "i052"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00016",
+      "source_text": "Toen de groep van vijf studenten samenkwam om hun project te bespreken, merkten ze al snel dat er een kloof was in de inzet. Sara, die normaal het initiatief neemt, leek afgeleid. Joris, bekend om zijn snelle kritiek, werd aanvankelijk gespannen. De anderen probeerden hun gedachten te ordenen, maar het was duidelijk dat de afleidingen hen te boven gingen.",
+      "completion": "Toen de groep van vijf studenten samenkwam om hun project te bespreken, merkten ze al snel dat er een kloof was in de inzet. Sara, die normaal het initiatief neemt, maakte zich afgeleid. Joris, bekend om zijn snelle kritiek, werd aanvankelijk gespannen. De anderen probeerden hun gedachten te ordenen, maar het was duidelijk dat de afleidingen hen te boven gingen. Zachtte heelmeesters maken stinkende wonden. Met passen en met meten wordt de meeste tijd versleten.",
+      "reward": {
+        "total": 0.5,
+        "meaning": 1.0,
+        "fit": 1.0,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 1.0
+      },
+      "new_proverbs": 1,
+      "item_id": "i053"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00045",
+      "source_text": "Donderdagmiddag, Het werk aan de steigers vordert gestaag. We hebben net de laatste planken geïnstalleerd en het moet wel een prestatie zijn. Het is ontzettend leuk om met mijn team te werken. We zijn een hechte groep en iedereen werkt hard. De klus wordt snel geklaard als iedereen zijn verantwoordelijkheid neemt.",
+      "completion": "Het werk aan de steigers vordert gestaag, en we hebben net de laatste planken geïnstalleerd. Het is ontzettend leuk om met mijn team te werken. We zijn een hechte groep en iedereen werkt hard. De klus wordt snel geklaard als iedereen zijn verantwoordelijkheid neemt.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.6509803921568631,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i054"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00173",
+      "source_text": "Beste collega, Ik wil even de tijd nemen om een situatie met je te delen die ik recentelijk heb meegemaakt tijdens het werken in het team. Het ging om het coördineren van de zorg voor onze patiënten op een drukke dag. Tijdens een vergadering met het team realiseerde ik me dat we niet allemaal op dezelfde golflengte zaten wat betreft de prioriteit van de taken.",
+      "completion": "Beste collega, Ik wil even de tijd nemen om een situatie met je te delen die ik recentelijk heb meegemaakt tijdens het werken in het team. Het ging om het coördineren van de zorg voor onze patiënten op een drukke dag. Eén muizenissen in het hoofd, dat was het idee waarop ik stond. Bestuurlijke beslissingen moesten worden genomen zonder dat iedereen bij elkaar kon overeenkomen. Ik zag hoe de zorgen van één persoon onvermijdelijk naar anderen gingen, tot we eindelijk een plan kregen waarmee we alle belanghebbenden in het team konden bereiken. Ik ben blij dat we ons hebben vastgehouden aan onze strategie en dat we niet te veel hooi op onze vork nemen.",
+      "reward": {
+        "total": 0.6454993428435054,
+        "meaning": 1.0,
+        "fit": 0.7810540199279785,
+        "integration": 1.0,
+        "coverage": 0.8307692307692309,
+        "proverbs": 0.7810540199279785
+      },
+      "new_proverbs": 1,
+      "item_id": "i055"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00137",
+      "source_text": "Een bouwvakker, die gefocust aan het werk was, merkte dat een muur stevig verbonden was met een nabijgelegen structuur, maar zijn collega's zagen deze verbinding niet. In een poging de fout recht te zetten, probeerde hij de muur tegen een ander bouwwerk aan te drukken, maar dit leidde tot een instorting.",
+      "completion": "Een bouwvakker, die gefocust aan het werk was, merkte dat een muur stevig verbonden was met een nabijgelegen structuur, maar zijn collega's zag deze verbinding niet. In een poging de fout recht te zetten, probeerde hij de muur tegen een ander bouwwerk aan te drukken, maar dit leidde tot een instorting.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i056"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00133",
+      "source_text": "Op maandag begonnen we aan ons groepswerk voor de projectwetenschappen. We waren met vijf, waaronder ik, en iedereen had een eigen taak. Emma hield zich bezig met het onderzoek, Joris met het opstellen van de presentatie, ik met het maken van de dia's, Lucas met het samenstellen van het script en Sofie met het bijhouden van de tijd. Na een uur vergaderen kwam het probleem dat we de informatie nog niet hadden.",
+      "completion": "Op maandag begonnen we aan ons groepswerk voor de projectwetenschappen. We waren met vijf, waaronder ik, en iedereen had een eigen taak. Emma hield zich bezig met het onderzoek, Joris met het opstellen van de presentatie, \"Veel gewrijf en geschrijf\" - ik met het maken van de dia's, Lucas met het samenstellen van het script en Sofie met het bijhouden van de tijd. Na een uur vergaderen kwam het probleem dat we de informatie nog niet hadden.",
+      "reward": {
+        "total": 0.1330450475215912,
+        "meaning": 1.0,
+        "fit": 0.5321801900863647,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.5321801900863647
+      },
+      "new_proverbs": 1,
+      "item_id": "i057"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00106",
+      "source_text": "De dagen waren gevuld met eenvoud en rust, totdat de ochtendgloren verstomde en mijn dag veranderde in een strijd met onzichtbare vijanden. Het was tijd om de mantel van de vergetelheid af te werpen en mijn verloren liefde terug te vinden. Ondanks de ontberingen, zal ik standhouden, want het hart is een bron van onuitputtelijke kracht.",
+      "completion": "De dagen waren gevuld met eenvoud en rust, totdat de ochtendgloren verstomden en mijn dag veranderde in een strijd met onzichtbare vijanden. Op de tast, zoals altijd, kwam ik weer tot leven en mijn verloren liefde terug te vinden. Ondanks de ontberingen, zal ik standhouden, want het hart is een bron van onuitputtelijke kracht. Liever lui dan moe.",
+      "reward": {
+        "total": 1.6116302609443665,
+        "meaning": 1.0,
+        "fit": 0.8058151304721832,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.6116302609443665
+      },
+      "new_proverbs": 2,
+      "item_id": "i058"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00193",
+      "source_text": "Dagboekfragment: \"Vandaag was een hectische dag op het werk. Ik moest met het team aan een project werken waarbij iedereen zijn eigen verantwoordelijkheden had. Toen ik aankwam, voelde de kamer als een wirwar van verschillende stemmen. Mijn taak was om iedereen te leiden en ervoor te zorgen dat iedereen op één lijn zat.",
+      "completion": "Dagboekfragment: \"Een Poolse landdag op het werk. Vandaag was een hectische dag op het werk. Ik moest met het team aan een project werken waarbij iedereen zijn eigen verantwoordelijkheden had. Toen ik aankwam, voelde de kamer als een wirwar van verschillende stemmen. Mijn taak was om iedereen te leiden en ervoor te zorgen dat iedereen op één lijn zat.\"",
+      "reward": {
+        "total": 0.48670977195617815,
+        "meaning": 1.0,
+        "fit": 0.9734195439123563,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.9468390878247126
+      },
+      "new_proverbs": 2,
+      "item_id": "i059"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00152",
+      "source_text": "Morgen was het een ongewone dag. Ik stond op en zag dat mijn koffiemachine het begeven had, net op het moment dat ik voelde dat ik de koffie nodig had. Ik had een vergadering in de ochtend en moest een nieuwe uitvinden. Ik heb geprobeerd te bellen met de leverancier, maar ze zijn gesloten. Uiteindelijk heb ik een oud apparaat geleend van de buren.",
+      "completion": "Morgen was het een ongewone dag. Ik stond op en zag dat mijn koffiemachine het begeven had, net op het moment dat ik voelde dat ik de koffie nodig had. Ik had een vergadering in de ochtend en moest een nieuwe uitvinden. Ik heb geprobeerd te bellen met de leverancier, maar ze zijn gesloten. Echter, ik heb een oud apparaat geleend van de buren.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i060"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00127",
+      "source_text": "Op een heldere ochtend, terwijl ik mijn bedrijf bezocht, merkte ik dat een klant zich had aangemeld voor een evenement. Deze kans had eerder die week aangeboden moeten worden. Het was een gemiste kans omdat het evenement een hoog aantal potentiële klanten zou aantrekken. Het gebrek aan snelle actie heeft resulteerd in een verlies aan verkoop en klantenbinding.",
+      "completion": "Op een heldere ochtend, terwijl ik mijn bedrijf bezocht, merkte ik dat een klant zich had aangemeld voor een evenement. \"Een vogel die te vroeg zingt, wordt 's avonds van de kat gegeten\", dacht ik. \"Waar aas is vliegen kraaien\", voegde ik eraan toe. Dit spreekwoord geeft mij een goed idee om deze situatie te interpreteren. Het gebrek aan snelle actie heeft resulteerd in een verlies aan verkoop en klantenbinding.",
+      "reward": {
+        "total": 0.961229220204271,
+        "meaning": 0.793799638748169,
+        "fit": 0.7701037224870702,
+        "integration": 1.0,
+        "coverage": 0.7862068965517244,
+        "proverbs": 1.5402074449741403
+      },
+      "new_proverbs": 2,
+      "item_id": "i061"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00124",
+      "source_text": "Langs het trottoir gerend, met mijn blote voeten in de koude, Ving ik het gesprek op tussen twee vrienden, geamuseerd door een grap. \"Heeft u het over de nieuwe zakenlening?\" vroeg het eerste. \"Ja, het is een kans voor mij,\" antwoordde het tweede. \"Ik wil dat je het haalt!\" riep het eerste, met een zwierige arm.",
+      "completion": "Langs het trottoir gerend, met mijn blote voeten in de koude, als een bok op de haverkist, ving ik het gesprek op tussen twee vrienden, geamuseerd door een grap. \"Heeft u het over de nieuwe zakenlening?\" vroeg het eerste. \"Ja, het is een kans voor mij,\" antwoordde het tweede. \"Ik wil dat je het haalt!\" riep het eerste, met een zwierige arm.",
+      "reward": {
+        "total": 0.22207987887143368,
+        "meaning": 1.0,
+        "fit": 0.8883195154857347,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.8883195154857347
+      },
+      "new_proverbs": 1,
+      "item_id": "i062"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00074",
+      "source_text": "Op een zonovergoten middag begon ik aan het eerste deel van de constructie met het plaatsen van de pilaren. Al snel realiseerde ik me dat de grond waarop we bouwden niet stabiel was; elke keer dat ik een pilaar zette, schoof hij op. Met gebroken vingers en een kloppend hart besloot ik om de kraan uit te zetten en de situatie te beoordelen.",
+      "completion": "Op een zonovergoten middag begon ik aan het eerste deel van de constructie met het plaatsen van de pilaren. Al snel realiseerde ik me dat de grond waarop we bouwden niet stabiel was; \"niet in de wieg gesmoord\". Elke keer dat ik een pilaar zette, schoof hij op. Met gebroken vingers en een kloppend hart besloot ik om de kraan uit te zetten en de situatie te beoordelen. Als bij toverslag.",
+      "reward": {
+        "total": 0.3252996914088726,
+        "meaning": 1.0,
+        "fit": 0.6505993828177452,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.3011987656354904
+      },
+      "new_proverbs": 2,
+      "item_id": "i063"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00114",
+      "source_text": "Vandaag was een dag met veel potentieel. De zon scheen en de lucht was helder. Mijn gereedschapskist was gevuld met alles wat ik nodig had voor de klus. Een nieuwe muur, vormbaar en strak, wachtte om gebouwd te worden. Ik had de kans om me te onderscheiden, om te tonen dat ik het beste van mezelf kon geven. Maar toen ik aan mijn werk begon, zag ik het misverstand.",
+      "completion": "Vandaag was een dag met veel potentieel. De zon scheen en de lucht was helder. Mijn gereedschapskist was gevuld met alles wat ik nodig had voor de klus. Een nieuwe muur, vormbaar en strak, wachtte om gebouwd te worden. Niet in de wieg gesmoord, moest ik mij laten zien dat ik het beste van mezelf kon geven. In het getouw, stond ik klaar om deze dag goed te maken. Nood zoekt list, maar ik heb geen tijd om te denken. Ik wilde dit jaar te veel projecten tegelijk doen, en dat ging mis. Gedane zaken nemen geen keer.",
+      "reward": {
+        "total": 1.0416039687794312,
+        "meaning": 1.0,
+        "fit": 0.7389995906883433,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.0416039687794312
+      },
+      "new_proverbs": 3,
+      "item_id": "i064"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00097",
+      "source_text": "Het was een hectische ochtend in het ziekenhuis. Als verpleegkundige wist ik dat samenwerken met mijn team essentieel was om de beste zorg te bieden. Toen een patiënt met een onregelmatige ademhaling de spoedeisende hulp binnenkwam, wist ik dat we ons snel moesten aanpassen. Mijn collega's en ik coördineerden snel. Jouw kalme en duidelijke instructies hielpen ons de patiënt meteen op de juiste manier te stabiliseren.",
+      "completion": "Het was een hechtteke hoort in het ziekenhuis. Als verpleegkundige wist ik dat samenwerken met mijn team essentieel was om de beste zorg te bieden. Toen een patiënt met een onregelmatige ademhaling de spoedeisende hulp binnenkwam, wist ik dat we ons snel moesten aanpassen. Mijn collega's en ik coördineerden snel. Jouw kalme en duidelijke instructies hielpen ons de patiënt meteen op de juiste manier te stabiliseren.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i065"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00122",
+      "source_text": "Vandaag liep alles anders dan gepland. Ik had een belangrijke presentatie voorbereid en had nachtlang gewerkt om alles af te hebben. Toen ik mijn presentatie ging oefenen, merkte ik al snel dat de computer kuren begon te vertonen. Mijn presentatiebestanden waren gecrasht. Ik was compleet van slag. Ik moest snel nadenken over een oplossing. Toen realiseerde ik me dat ik de presentatie ook op papier kon geven.",
+      "completion": "Ik had vandaag iets anders dan gepland, en dat deed alles mis. Ik had een belangrijke presentatie voorbereid en had nachtlang gewerkt om alles af te hebben. Toen ik mijn presentatie ging oefenen, merkte ik al snel dat de computer kuren begon te vertonen. Mijn presentatiebestanden waren gecrasht. Ik was compleet van slag. Ik moest snel nadenken over een oplossing. Toen realiseerde ik me dat ik de presentatie ook op papier kon geven.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i066"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00026",
+      "source_text": "Dagboekfragment: Het voorjaar bracht kansen voor groei, maar ik zag ze voorbijgaan zonder te stappen. Ik had een kans om een oude vriend te ontmoeten, iemand die ik al jaren niet had gezien. We hadden samen gelachen en verhalen gedeeld. Maar ik trok me terug. Ik was bang voor de toekomst. Achteraf betreur ik die keuze. Het was een gemiste kans op hernieuwde vriendschap.",
+      "completion": "Dagboekfragment: In geen tijden heb ik zo'n kans gehad om een oude vriend te ontmoeten, iemand die ik al jaren niet had gezien. De koe is vergeten dat hij kalf geweest is, we hadden samen gelachen en verhalen gedeeld. Maar ik trok me terug. Ik was bang voor de toekomst. Achteraf betreur ik die keuze. Het was een gemisse kans op hernieuwde vriendschap.",
+      "reward": {
+        "total": 0.9701562103428036,
+        "meaning": 0.6649500527948173,
+        "fit": 0.72949555103063,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.45899110206126
+      },
+      "new_proverbs": 2,
+      "item_id": "i067"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00096",
+      "source_text": "Morgen begint de belangrijkste toets van het jaar. Ik weet dat ik het heb, maar vandaag ben ik te koppig om te opgeven. Ik zal niet falen. Deze kans op een goede cijfer is verloren gegaan omdat ik niet aan mijn studie heb gewerkt. Ik had het moeten doen. Nu is het te laat.",
+      "completion": "Morgen begint de belangrijkste toets van het jaar. Neemt uw tijd te baat, te vroeg is beter dan te laat. Dit gaat me niet lukken. Mesterd na de maaltijd, deze kans op een goede cijfer is verloren gegaan omdat ik niet aan mijn studie heb gewerkt. Nu is het te laat.",
+      "reward": {
+        "total": 0.07619706613046162,
+        "meaning": 0.857216993967692,
+        "fit": 1.0,
+        "integration": 1.0,
+        "coverage": 0.08888888888888902,
+        "proverbs": 1.0
+      },
+      "new_proverbs": 1,
+      "item_id": "i068"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00072",
+      "source_text": "Toen de verpleegkundige en haar teamgenoten de spoedeisende hulp binnenstapten, wisten ze dat snel handelen essentieel was. Ze verdeelden de taken onderling, waarbij de één de patiënt onderzocht, de ander de benodigde medicatie voorzag en een ander de communicatie met de arts onderhield.",
+      "completion": "Toen de verpleegkundige en haar teamgenoten de spoedeisende hulp binnenstapten, wisten ze dat snel handelen essentieel was. Zachtjes aan, dan breekt het lijntje niet. De één de patiënt onderzocht, de ander de benodigde medicatie voorzag en een ander de communicatie met de arts onderhield.",
+      "reward": {
+        "total": 0.6665648917296465,
+        "meaning": 1.0,
+        "fit": 0.6665648917296465,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.6665648917296465
+      },
+      "new_proverbs": 1,
+      "item_id": "i069"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00113",
+      "source_text": "Op een doorsnee kantoordag werd een team van ondernemers bijeengeroepen om een nieuwe projectplanning te bespreken. Tijdens de vergadering werd het belang van een goede communicatie benadrukt, aangezien heldere instructies en een efficiënte taakverdeling de samenwerking tussen de teamleden zouden verbeteren. De manager van het team legde uit dat door regelmatige updates en het stellen van heldere deadlines, het team de gecombineerde inspanningen zou kunnen maximaliseren.",
+      "completion": "Op een doorsnee kantoordag werd een team van ondernemers bijeengeroepen om een nieuwe projectplanning te bespreken. Tijdens de vergadering werd het belang van een goede communicatie benadrukt, aangezien \"van praat komt praat\". Aangezien heldere instructies en een efficiënte taakverdeling de samenwerking tussen de teamleden zouden verbeteren, stond de manager van het team toe dat \"een stoelendans\" zou plaatsvinden. De manager van het team legde uit dat door regelmatige updates en het stellen van heldere deadlines, het team de gecombineerde inspanningen zou kunnen maximaliseren.",
+      "reward": {
+        "total": 0.38107021152973175,
+        "meaning": 1.0,
+        "fit": 0.7621404230594635,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.524280846118927
+      },
+      "new_proverbs": 2,
+      "item_id": "i070"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00139",
+      "source_text": "Dagboek, 5 juli. Samenwerken is een kunst, meneer. Vandaag leerde ik het op de bouwplaats. We moesten een grote steunbalk in elkaar zetten. Ik nam de bovenste helft en mijn collega de onderste. We gaven beurtelings stevig aan. Eerst was het onhandig, steeds verkeerd. Maar toen ik zag dat het hoofdstuk van mijn collega was, gaf ik nog krachtiger.",
+      "completion": "Dagboek, 5 juli. Samenwerken is een kunst, meneer. In het getouw zijn we samen met onze collega's een grote steunbalk in elkaar gezet. Ik nam de bovenste helft en mijn collega de onderste. We gaven beurtelings stevig aan. Eerst was het onhandig, steeds verkeerd. Maar toen ik zag dat het hoofdstuk van mijn collega was, gaf ik nog krachtiger.",
+      "reward": {
+        "total": 0.938361979918244,
+        "meaning": 1.0,
+        "fit": 0.938361979918244,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.938361979918244
+      },
+      "new_proverbs": 1,
+      "item_id": "i071"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00197",
+      "source_text": "Op een donderdagochtend werd het team van de marketingafdeling geconfronteerd met een grote uitdaging. Ze hadden slechts een week om een campagne op te zetten voor een nieuwe lijn van biologische voedingsmiddelen. Door de snelle opkomst van online e-commerce, wist het team dat ze snel moesten handelen. De leerkracht, die de teambuilding had georganiseerd, zette meteen een groepsdynamiek op gang.",
+      "completion": "Team, we hebben een groot project gekregen! Slechts één week om een campagne op te zetten voor een nieuw product. Online e-commerce is al overal, dus moeten we snel actie ondernemen. Het team heeft een groepsdynamiek gestart, maar ik denk dat we ook een teambuilding nodig hebben.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 0.2963062922159831,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i072"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00194",
+      "source_text": "Toen ik op weg was naar school, zag ik de buurjongen, Tim, lopen. Hij was altijd alleen en ik voelde dat ik een kans had geslonken om hem te spreken. Ik had het gevoel dat ik deze dag veel had gemist.",
+      "completion": "Toen ik op weg was naar school, zag ik de buurjongen, Tim, lopen. Op de tast, uit het oog, uit het hart, voelde ik dat ik deze dag veel had gemist. Ik had het gevoel dat ik deze dag veel had gemist.",
+      "reward": {
+        "total": 1.56051441447112,
+        "meaning": 0.9707215013536713,
+        "fit": 0.803791000969373,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.607582001938746
+      },
+      "new_proverbs": 2,
+      "item_id": "i073"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00166",
+      "source_text": "Twee medestudenten, Tom en Annelies, werken samen aan een project voor hun klas. Ze delen hun ideeën, maar hebben verschillende meningen over hoe verder te gaan. Tom vindt dat ze meer moeten focussen op de visuele aspecten, terwijl Annelies denkt dat de inhoudelijke kant belangrijker is. Ondanks hun verschillen, besluiten ze om compromissen te sluiten.",
+      "completion": "Twee medestudenten, Tom en Annelies, werken samen aan een project voor hun klas. Twee zielen, één gedachte, maar zij hebben verschillende meningen over hoe verder te gaan. Tom vindt dat ze meer moeten focussen op de visuele aspecten, terwijl Annelies denkt dat de inhoudelijke kant belangrijker is. Ondanks hun verschillen, besluiten ze om compromissen te sluiten. Learingen wekken maar voorbeelden trekken.",
+      "reward": {
+        "total": 0.5838976502418518,
+        "meaning": 1.0,
+        "fit": 0.5838976502418518,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.5838976502418518
+      },
+      "new_proverbs": 1,
+      "item_id": "i074"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00004",
+      "source_text": "Ik heb altijd gedroomd van een eigen boekhandel. Het was een kleine, knusse plek in het centrum van mijn dorp. Op een lenteochtend, toen de zon zachtjes door de gordijnen sijpelde, was ik daar, omringd door de geur van versgebonden boeken. Mijn vriend, een gerespecteerde leraar, kwam binnen en keek verrast rond. \"Het is prachtig, hè?\" zei hij. \"Waarom ben je ermee gestopt?\" vroeg ik.",
+      "completion": "Ik heb altijd gedroomd van een eigen boekhandel, een kleine, knusse plek in het centrum van mijn dorp. Het was een prachtige idee, maar het was te groot voor mij. \"Visserslatijn\", zei ik tegen mezelf. \"Een overmoedige manier om een project te beginnen.\" En zo begon ik met het opruimen van mijn eetkamer, waarin ik al mijn boeken had verstopt. Mijn vriend, een gerespecteerde leraar, kwam binnen en keek verrast rond. \"Het is prachtig, hè?\" zei hij. \"Waarom ben je ermee gestopt?\" vroeg ik. \"Geen krieken zonder stenen,\" antwoordde ik. \"Bovendien, ik heb nog steeds veel boeken nodig om mijn boekhandel te laten zien.\"",
+      "reward": {
+        "total": 0.8655569608152025,
+        "meaning": 0.7165587743123372,
+        "fit": 0.6039678752422333,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.2079357504844666
+      },
+      "new_proverbs": 2,
+      "item_id": "i075"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00120",
+      "source_text": "10:00 - \"Vandaag was een dag waarop ik de kans liet lopen om een geweldig leermoment te grijpen. Ik had de kans om naar een lezing van een bekende professor te gaan, maar ik heb het gemist omdat ik vergeten was mijn bus te halen. Het is een gemiste kans, maar ik weet dat ik de lessen die ik vandaag had moeten leren, nu zelf kan opzoeken en implementeren.",
+      "completion": "Ik had deze dag de kans om een geweldige leermoment te hebben, maar ik heb het gemist omdat ik vergeten was mijn bus te halen. Het is een gemisse kans, maar ik weet dat ik de lessen die ik vandaag zou moeten leren, nu zelf kan opzoeken en implementeren.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 0.8504294157028198,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i076"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00140",
+      "source_text": "In de stille kamers van het ziekenhuis, waar licht schijnt door de gebroken ramen, stond verpleegkundige Lisa, haar handen gebogen over een zieke man. De lucht was gevuld met het kille geluid van zijn zuchten en het zachte gekraak van zijn ademhaling. Een onverwachte zwelling in zijn keel bracht een golf van paniek over hem, en Lisa wist dat snel handelen noodzakelijk was.",
+      "completion": "In de stille kamers van het ziekenhuis, waar licht schijnt door de gebroken ramen, stond verpleegkundige Lisa, haar handen gebogen over een zieke man. De lucht was gevuld met het kille geluid van zijn zuchten en het zachte gekraak van zijn ademhaling. 'Met de billen bloot' bracht een golf van paniek over hem, en Lisa wist dat snel handelen noodzakelijk was. Muizenissen in het hoofd.",
+      "reward": {
+        "total": 1.168033942580223,
+        "meaning": 1.0,
+        "fit": 0.5840169712901115,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.168033942580223
+      },
+      "new_proverbs": 2,
+      "item_id": "i077"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00014",
+      "source_text": "Zaterdagmiddag, rond 15:00 uur. Het weer vandaag was net zo voorspelbaar als de verplichte muurplanken bij de bouw. Mijn geplande werkstuk voor de middag, het plaatsen van een steunpilaar onder de eerste verdieping, veranderde in een ware klimtocht. Een muurvaste fundering die onverwacht zijn ondersteuning verloor, dreef een onvoorziene helling op.",
+      "completion": "Zaterdagmiddag, rond 15:00 uur. Het weer vandaag was net zo voorspelbaar als de verplichte muurplanken bij de bouw. Mijn geplande werkstuk voor de middag, het plaatsen van een steunpilaar onder de eerste verdieping, veranderde in een ware klimtocht. Een muurvaste fundering die onverwacht haar ondersteuning verloor, dreef een onvoorziene helling op.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i078"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00036",
+      "source_text": "Het was een hectische dag, maar het team hield zich keurig aan het schema. Toen ik om beurten met mijn collega's praatte over de planning voor de komende weken, was het duidelijk dat we allemaal ons best deden. We spraken af om elke dag om 9 uur te beginnen en rond 17 uur af te ronden. Zo konden we ons werk goed op tijd afhebben en thuis op tijd voor de kinderen zijn.",
+      "completion": "Het was een hectische dag, maar het team hield zich goed aan het schema. Toen ik om beurzen met mijn collega's praatte over de planning voor de komende weken, was het duidelijk dat we allemaal ons best deden. We spraken af om elke dag om 9 uur te beginnen en rond 17 uur af te ronden. Zo konden we ons werk goed op tijd afhouden en thuis op tijd voor de kinderen zijn.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i079"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00006",
+      "source_text": "Een bouwvakker en zijn team waren bezig met het plaatsen van een nieuw dak. Ondanks de heftige wind, werkten ze door, het hout en de dakpannen tegen de bliksem beschermend. Het was teamwork dat ervoor zorgde dat de deadline gehaald werd, en het resultaat was een stevig, waterdicht dak boven het hoofd van de dankbare klant.",
+      "completion": "Een bouwvakker en zijn team waren bezig met het plaatsen van een nieuw dak. Ondanks de heftige wind, werkten ze door, het hout en de dakpannen tegen de bliksem beschermend. Het was nieuwe messen snijden scherp dat ervoor zorgde dat de deadline gehaald werd, en het resultaat was een stevig, waterdicht dak boven het hoofd van de dankbare klant.",
+      "reward": {
+        "total": 0.32522132992744446,
+        "meaning": 1.0,
+        "fit": 0.6504426598548889,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 0.6504426598548889
+      },
+      "new_proverbs": 1,
+      "item_id": "i080"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00198",
+      "source_text": "Dagboekfragment: Morgen hebben we een belangrijke bespreking in het team. Het doel is om onze projectplanning te herzien. Ik denk dat iedereen zijn taken beter op elkaar kan afstemmen, zodat we onze deadlines kunnen halen. We moeten eerlijk zijn over wat we kunnen en wat niet. Daarnaast moeten we ook nadenken over het budget. Het team moet meer betrokken raken bij het besluitvormingsproces.",
+      "completion": "Dagboekfragment: Morgen hebben we een belangrijke bespreking in het team. Het doel is om onze projectplanning te herzien. Wat het zwaarst is moet het zwaarst wegen: iedereen zijn taken beter op elkaar kan afstemmen, zodat we onze deadlines kunnen halen. We moeten eerlijk zijn over wat we kunnen en wat niet. Daarnaast moeten we ook nadenken over het budget. Krom jezelf als je door de wereld wilt komen: het team moet meer betrokken raken bij het besluitvormingsproces.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.8133517690510612,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i081"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00186",
+      "source_text": "In de ochtend werd ik wakker om vervolgens te ontdekken dat mijn printer, die voor zondag gereserveerd was, weigerde af te drukken. Ik kon het niet meteen oplossen, wat ik normaal wel kan. Dus heb ik besloten om met de technische dienst te bellen. Ze zouden het probleem op afstand oplossen en als het niet lukte, zou ik de printer naar het kantoor brengen. Na een uur wachten kreeg ik te horen dat de printer niet online was.",
+      "completion": "In de ochtend werd ik wakker om vervolgens te ontdekken dat mijn printer, die voor zondag gereserveerd was, weigerde af te drukken. Papier is geduldig, wat dit probleem betreft. Veel gewrijf en geschrijf, dus ik moet me laten inspireren door de technische dienst. Ze zouden het probleem op afstand oplossen en als het niet lukte, zou ik de printer naar het kantoor brengen. Esprit de l'escalier, dus ik moet me laten inspireren door de technische dienst. Ze zouden het probleem op afstand oplossen en als het niet lukte, zou ik de printer naar het kantoor brengen.",
+      "reward": {
+        "total": 0.7567888689572475,
+        "meaning": 1.0,
+        "fit": 0.44992021172763186,
+        "integration": 1.0,
+        "coverage": 0.8410256410256411,
+        "proverbs": 0.8998404234552637
+      },
+      "new_proverbs": 2,
+      "item_id": "i082"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00023",
+      "source_text": "Lunchpauze: 1. Mijn hand staat nog steeds in de zon, maar mijn hart zit vol van deze dag. 2. Ik zit hier, omringd door zorgvuldig geselecteerde collega's, en ik voel me rijk. 3. Een patiënt verlaat met een glimlach, een klein geschenk in mijn hand. 4. We hebben samen de puzzel opgelost, en dat geeft mij een geweldig gevoel. 5.",
+      "completion": "Lunchpauze: 1. Mijn hand staat nog steeds in de zon, maar mijn hart zit vol van deze dag. 2. Ik zit hier, omringd door zorgvuldig geselecteerde collega's, en ik voel me rijk. 3. Een patiënt verlaat met een glimlach, een klein geschenk in mijn hand. 4. We hebben samen de puzzel opgelost, en dat geeft mij een geweldige gevoel. 5.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i083"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00117",
+      "source_text": "Op een zonnige lentedag stonden vijf bouwvakkers samen aan de rand van een bouwplaats. Ze werkten aan de constructie van een nieuwe appartementencomplex. Ieder had zijn eigen taken; een ander legde stenen, een ander timmerde, en weer een ander hield de voortgang in de gaten. Het teamwork was essentieel; elke vakman moest op elkaar vertrouwen om de bouw zo efficiënt mogelijk te laten verlopen.",
+      "completion": "Op een zonnige lentedag stonden vijf bouwvakkers samen aan de rand van een bouwplaats. Ze werkten aan de constructie van een nieuwe appartementencomplex. Elke man had zijn eigen taken; een ander legde stenen, een ander timmerde, en weer een ander hield de voortgang in de gaten. Het teamwork was essentieel; elke vakman moest op elkaar vertrouwen om de bouw zo efficiënt mogelijk te laten verlopen.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i084"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00100",
+      "source_text": "Soms lijkt het leven tegen te zitten. Maandagmorgen, ik stond op en kon geen zin vinden om naar het werk te gaan. Mijn computer piepte en mijn e-mails stapelden zich op. Ik voelde een knoop in mijn maag en besloot een dagje thuis te blijven. Een dag met veel onafgemaakte taken en een onzichtbare last. Maar ik herinnerde mezelf eraan dat tegenslagen gewoon zijn, ze komen en gaan.",
+      "completion": "Soms lijkt het leven tegen te zitten. Maandagmorgen, ik stond op en kon geen zin vinden om naar het werk te gaan. Mijn computer piepte en mijn e-mails stapelden zich op. Ik voelde een knoop in mijn maag en besloot een dagje thuis te blijven. 'Liever lui dan moe' - dat was altijd zo. Elke dag een draadje is een hemdsmouw in een jaar - dat klopt ook wel. Maar ik herinnerde mezelf eraan dat tegenslagen gewoon zijn, ze komen en gaan.",
+      "reward": {
+        "total": 1.7517071066251866,
+        "meaning": 1.0,
+        "fit": 0.8758535533125933,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.7517071066251866
+      },
+      "new_proverbs": 2,
+      "item_id": "i085"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00143",
+      "source_text": "Dagboek, Vrijdag 15 Mei 2023 Ik heb vandaag een klein, maar interessant project met mijn teamgenoten gedaan. We werken als een geoliede machine, elk met zijn eigen rol, samen aan dezelfde doelen. De boodschap van samenwerking is hier duidelijk; we bouwen aan iets moois. De situatie was hectisch met een strakke deadline, maar we zijn stug doorgegaan.",
+      "completion": "Dagboek, Vrijdag 15 Mei 2023 In somma, ik heb vandaag een klein, maar interessant project met mijn teamgenoten gedaan. We werken als een geoliede machine, elk met zijn eigen rol, samen aan dezelfde doelen. Á propos! De boodschap van samenwerking is hier duidelijk; we bouwen aan iets moois. De situatie was hectisch met een strakke deadline, maar we zijn stug doorgegaan.",
+      "reward": {
+        "total": 0.4235391914844513,
+        "meaning": 1.0,
+        "fit": 0.8470783829689026,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.6941567659378052
+      },
+      "new_proverbs": 2,
+      "item_id": "i086"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00102",
+      "source_text": "--- Gisteravond, na weken van voorbereiding, stond ik aan de startlijn van de marathon. Mijn hartslag klopte in mijn keel, terwijl mijn vingers een gefronst gezicht op het startnummer drukten. De zon was net ondergegaan, en de lucht was al gevuld met de geur van nat asfalt. Ik wilde mijn training het liefst overslaan, maar het voelde alsof ik een verbintenis had gesloten met mezelf.",
+      "completion": "--- In een slechte huid, stond ik aan de startlijn van de marathon. Mijn hartslag klopte in mijn keel, terwijl mijn vingers een gefronst gezicht op het startnummer drukten. De zon was net ondergegaan, en de lucht was al gevuld met de geur van nat asfalt. Ik wilde mijn training het liefst overslaan, maar het voelde alsof ik een verbintenis had gesloten met mezelf. Als bij toverslag, begon ik mijn pas te maken.",
+      "reward": {
+        "total": 1.472209387852225,
+        "meaning": 1.0,
+        "fit": 0.8412625073441287,
+        "integration": 0.875,
+        "coverage": 1.0,
+        "proverbs": 1.6825250146882573
+      },
+      "new_proverbs": 2,
+      "item_id": "i087"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00025",
+      "source_text": "Het was een middag als alle anderen, mijn to-dolijst stond netjes uitgestald, mijn inbox leeg, mijn telefoon niet roodgloeiend. Ik pakte de koffie en ging naar de kamer om mijn vergaderplanning te finaliseren. Het ging niet goed met de koffie, die was verbrand. En daar, aan de andere kant van de kamer, zat de klant die ik had moeten bellen. Een gemiste kans, een verbrande koffie, een kans op een deal.",
+      "completion": "Het was een middag als alle anderen, mijn to-do-list stond netjes uitgesteld, mijn inbox leeg, mijn telefoon niet roodgloeiend. Ik pakte de koffie en ging naar de kamer om mijn vergaderplanning te finaliseren. Het ging niet goed met de koffie, die was verbrand. En daar, aan de andere kant van de kamer, zat de klant die ik had moeten bellen. 'Laag bij de grond' - ik kon hem niet bereiken. 'Het katje van de baan' - hij zou me nooit vinden.",
+      "reward": {
+        "total": 1.916706144809723,
+        "meaning": 1.0,
+        "fit": 0.9583530724048615,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.916706144809723
+      },
+      "new_proverbs": 2,
+      "item_id": "i088"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00159",
+      "source_text": "In de open lucht, onder de frisse ochtendzon, stonden vier bouwvakkers in een perfect opgeruimde straat. Ze bevonden zich in een rij, klaar om de wegen te repareren. De ene vroeg om een witte vlag, de ander deelde een schop uit, terwijl een derde zijn handen insmeerde met zonnebrandcrème.",
+      "completion": "In de open lucht, onder de frisse ochtendzon, stonden vier bouwvakkers in een perfect opgeruimde straat. Zo heer zo knecht, de ene vroeg om een witte vlag, de ander deelde een schop uit, terwijl een derde zijn handen insmeerde met zonnebrandcrème.",
+      "reward": {
+        "total": 0.553430416289751,
+        "meaning": 1.0,
+        "fit": 0.6336002429485466,
+        "integration": 1.0,
+        "coverage": 0.8734693877551023,
+        "proverbs": 0.6336002429485466
+      },
+      "new_proverbs": 1,
+      "item_id": "i089"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00002",
+      "source_text": "Dagboeknotitie: Vandaag voelde het als een berg die we samen beklommen. Elke stap was een overwinning. Het was zoals het samenstellen van een puzzel, elk puzzelstukje telt. We waren als een machine die perfect op elkaar was afgestemd. Toen de patiënt zijn weg naar de uitgang vond, was dat onze eigen weg naar voldoening. Teamwerk, een eenvoudige maar krachtige kunst.",
+      "completion": "Dagboeknotitie: Vandaag voelde het als een berg die we samen beklommen. Elke stap was een overwinning. Het was alsof het samenstellen van een puzzel, elk puzzelstukje telt. We waren als een machine die perfect op elkaar was afgestemd. Toen de patiënt zijn weg naar de uitgang vond, was dat onze eigen weg naar voldoening. Teamwerk, een eenvoudige maar krachtige kunst. Niet in de wieg gesmoord. De gestadige jager wint.",
+      "reward": {
+        "total": 0.7241647616028786,
+        "meaning": 1.0,
+        "fit": 0.9655530154705048,
+        "integration": 0.375,
+        "coverage": 1.0,
+        "proverbs": 1.9311060309410095
+      },
+      "new_proverbs": 2,
+      "item_id": "i090"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00163",
+      "source_text": "Maandag 12:00 uur Tussen de werkzaamheden door, toen ik bij het metselen een steen door het voorste venster vloog, voelde ik de kou door de kieren. Het was geen gewone koude, maar een ijzige onheilspellendheid die alles kleurde. Het was een verraderlijke steen die deze keer vluchtiger was dan gebruikelijk. Ik keek verrast op toen ik de ontwrichte vensterpaneel inspecteerde.",
+      "completion": "Maandag 12:00 uur Tussen de werkzaamheden door, toen ik bij het metselen een steen door het voorste venster vloog, voelde ik de kou door de kieren. Het was geen gewone koude, maar een ijzige onheilspellendheid die alles kleurde. Het was een verraderlijke steen die deze keer vluchtiger was dan gebruikelijk. Ik keek verrast op toen ik de ontwrichte vensterpaneel inspecteerde.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i091"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00115",
+      "source_text": "Het is een drukke ochtend in de spoedeisende hulp. Ik begin de dag met het uitdelen van benodigdheden aan mijn team. \"Onthoud, we zijn een eenheid. Samen staan we sterk,\" zeg ik. Terwijl de eerste patiënt binnenkomt, reageert mijn team alert en efficiënt. \"We zijn hier voor elkaar, niet alleen voor de zieken,\" benadruk ik.",
+      "completion": "Het is een drukke ochtend in de spoedeisende hulp. Ik begin de dag met het uitdelen van benodigdheden aan mijn team. \"Onthoud, we zijn een eenvoudige machine. Samen staan we sterk,\" zeg ik. Terwijl de eerste patiënt binnenkomt, reageert mijn team alert en efficiënt. \"We zijn hier voor elkaar, niet alleen voor de zieken,\" benadruk ik. De tijd baart rozen.",
+      "reward": {
+        "total": 0.4099336862564087,
+        "meaning": 1.0,
+        "fit": 0.8198673725128174,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 0.8198673725128174
+      },
+      "new_proverbs": 1,
+      "item_id": "i092"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00032",
+      "source_text": "O, je bent zeker vergeten om me mee uit te nemen naar het concert van je favoriete band! Ik had graag willen zien hoe enthousiast jij daar was. Het is een gemiste kans, maar ik weet zeker dat je het snel weer goed maakt. Ik hoop dat je nog een kans krijgt om samen met me dit leuke avontuur te beleven. Tot dan!",
+      "completion": "O, je bent zeker vergeten om me plukken dag te nemen naar het concert van je favoriete band! Ik had graag willen zien hoe enthousiast jij daar was. Het is een gemisse kans, maar ik weet zeker dat je het snel weer goed maakt. Ik hoop dat je nog een kans krijgt om samen met me dit leuke avontuur te beleven. Tot dan!",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i093"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00000",
+      "source_text": "Op een koude winterdag stonden vier collega's van een bouwbedrijf klaar om een nieuwe schoorsteen te installeren. De mannen, wiens handen bevroren aan hun werkgereedschap hingen, luisterden nauwlettend naar de instructies van de projectleider. \"Zet de helling in de juiste positie voordat je begint,\" zei hij streng, met een koude stem. De tweede man, bekend om zijn aarzeling, knikte en begon aan de taak.",
+      "completion": "Op een koude winterdag stonden vier collega's van een bouwbedrijf klaar om een nieuwe schoorsteen te installeren. De mannen, wiens handen bevroren aan hun werkgereedschap hingen, luisterden nauwlettend naar de instructies van de projectleider. \"Zet de helling in de juiste positie voordat je begint,\" zei hij streng, met een koude stem. \"En neem niet al te lang over na te denken,\" voegde hij eraan toe, met nog meer koude stem. De tweede man, bekend om zijn aarzeling, knikte en begon aan de taak.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i094"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00176",
+      "source_text": "Op een regenachtige ochtend ontwaakte ik met een zwaar hart. Mijn lievelingskopje, waar ik mijn boterhammen op smeerde, was onvindbaar. De keuken leek wel een mysterieuze ondergrondse zee waarin het kopje verdwenen was. Mijn stille dag werd abrupt verstoord toen ik besefte dat de hele koelkast het begeven had. Mijn voedsel was verroest en bedorven.",
+      "completion": "Op een regenachtige ochtend ontwaakte ik met een zwaar hart. Als bij toverslag, viel mijn lievelingskopje, waar ik mijn boterhammen op smeerde, onvindbaar. De keuken leek wel een mysterieuze ondergronds zee waarin het kopje verdwenen was. Mijn stille dag werd abrupt verstoord toen ik besefte dat de hele koelkast het begeven had. Als een zoutpilaar, was mijn voedsel verroest en bedorven.",
+      "reward": {
+        "total": 0.7261767685413361,
+        "meaning": 1.0,
+        "fit": 0.7261767685413361,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 1.4523535370826721
+      },
+      "new_proverbs": 2,
+      "item_id": "i095"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00153",
+      "source_text": "Op een doodgewone donderdagmiddag, toen de zon hoog aan de blauwe lucht hing, gebeurde er iets onverwachts voor het gezin van de heer Jansen. Terwijl zijn dochter Anneke aan het fietsen was op de rustige weg naar huis, gebeurde er een verkeersongeval. Een automobilist, die niet oplette, reed recht op haar af. Anneke werd van achteren aangereden en belandde op het asfalt.",
+      "completion": "Op een doodgewone donderdagmiddag, toen de zon hoog aan de blauwe lucht hing, gebeurde er iets onverwachts voor het gezin van de heer Jansen. Terwijl zijn dochter Anneke aan het fietsen was op de rustige weg naar huis, 'Een wolf in de schaapskooi'! Een automobilist, die niet oplette, reed recht op haar af. Anneke werd van achteren aangereden en belandde op het asfalt.",
+      "reward": {
+        "total": 0.6583654582500458,
+        "meaning": 1.0,
+        "fit": 0.6583654582500458,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.6583654582500458
+      },
+      "new_proverbs": 1,
+      "item_id": "i096"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00090",
+      "source_text": "Ik hoorde net over de kans die je miste. Ik was erbij en het was een gemiste kans voor je bedrijf. Laat het nu niet aan je voorbijgaan. Je had de kans om die relatie te verbeteren en een nieuwe markt aan te boren.",
+      "completion": "Ik hoorde net over de kans die ik miste. Ik was erbij en het was een gemisse kans voor jouw bedrijf. Let nu niet aan haar voorbijgaan. Je had de kans om die relatie te verbeteren en een nieuwe markt aan te boren. Esprit de l'escalier!",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.6545454545454548,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i097"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00151",
+      "source_text": "In een klaslokaal werkten vier studenten samen aan een project over de industriële revolutie. Ieder had een specifieke taak toebedeeld gekregen: Emma onderzocht de sociale veranderingen, Lucas bekeek de technologische vooruitgang, Sophie zocht naar economische impact en Tom verzamelde informatie over de milieu-effecten. Door goed te communiceren en elkaars bevindingen te delen, vonden ze snel de juiste bronnen en gingen zij in staat tot het samenstellen van een coherente presentatie.",
+      "completion": "In een klaslokaal werkten vier studenten samen aan een project over de industriële revolutie. Ieder had een specifieke taak toebedeelde: Emma onderzocht de sociale veranderingen, Lucas bekeek de technologische vooruitgang, Sophie zocht naar economische impact en Tom verzamelde informatie over de milieu-effecten. Door goed te communiceren en elkaars bevindingen te delen, vonden zij snel de juiste bronnen en gingen zij in staat tot het samenstellen van een coherente presentatie. Bij kleine lapjes leert men de hond leer eten.",
+      "reward": {
+        "total": 0.46980248031645777,
+        "meaning": 1.0,
+        "fit": 0.46980248031645777,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.46980248031645777
+      },
+      "new_proverbs": 1,
+      "item_id": "i098"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00085",
+      "source_text": "Dagboek van een Kantoormedewerker, 2 april Het was een hectische dag. We stonden voor een deadline en het kantoor voelde als een kleine samenleving die op haar einde liep. Toen ik mijn team zag worstelen met de tijdsdruk, moest ik een besluit nemen. Ik ging zitten en luisterde. Mijn teamleden zaten in een cirkel rond een grote tafel, elk met hun eigen taken.",
+      "completion": "Dagboek van een Kantoormedewerker, 2 april Het was een hecht gevoelloos uur. We stonden voor een deadline en het kantoor voelde als een klein gezin dat op zijn einde lag. Toen ik mijn team zag worstelen met de tijdsdruk, moest ik een besluit nemen. Ik ging zitten en luisterde. Mijn teamleden zaten in een poolse landdag rond een grote tafel, elk met hun eigen taken.",
+      "reward": {
+        "total": 1.7481614201165094,
+        "meaning": 1.0,
+        "fit": 0.8740807100582547,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.7481614201165094
+      },
+      "new_proverbs": 2,
+      "item_id": "i099"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00043",
+      "source_text": "Goedemorgen. We moesten vandaag de klas voorbereiden op de speelafspraak en ik kon me geen betere partner wensen. Onze taken waren duidelijk: de tafels houden, de kleren uitzoeken, en ik zou de buitenspeelplaats opruimen. Ik begon vroeg, maar Tom kwam pas een half uur later. Ik maakte me zorgen, maar toen hij er was, lachten we het weg.",
+      "completion": "Goedemorgen. We moesten vandaag de klas voorbereiden op de speelafspraak en ik kon me geen betere partner wensen. Onze taken waren duidelijk: de tafels houden, de kleren uitzoeken, en ik zou de buitenspeelplaats opruimen. Als een bok op de haverkist, begon ik vroeg, maar Tom kwam pas een half uur later. Ik maakte me zorgen, maar toen hij er was, lachten we het weg. De tijd baart rozen.",
+      "reward": {
+        "total": 0.2946077276532488,
+        "meaning": 1.0,
+        "fit": 0.5892154553064975,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.178430910612995
+      },
+      "new_proverbs": 2,
+      "item_id": "i100"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00189",
+      "source_text": "Op een dag tijdens het bouwen van een schuur, stootte de bouwvakker per ongeluk een gat in de aardlekschakelaar, waardoor de stroom in het hele gebied uitviel. Hij moest snel handelen en bedekte het gat met zand en puin om ongelukken te voorkomen. Terwijl hij wachtte op de elektricien, zette hij het werk voort met een aangepast plan, waarbij hij de noodvoorzieningen voor de veiligheid van de arbeiders voorrang gaf.",
+      "completion": "Hij stootte de aardlekschakelaar door een gat in de bouwvakker, en de stroom in het hele gebied uitviel. Hij moest snel handelen en bedekte het gat met zand en puin om ongelukken te voorkomen. Terwijl hij wachtte op de elektricien, zette hij het werk voort met een aangepaste plan, waarbij hij de noodvoorzieningen voor de veiligheid van de arbeiders voorrang gaf.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.4571428571428573,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i101"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00105",
+      "source_text": "Een leraar stond versteld toen een student vroeg om extra hulp met zijn huiswerk. \"Hoe kan ik je helpen?\" vroeg de leraar. De student glimlachte zacht. \"Ik kan de berekeningen niet uit mijn hoofd leren,\" zei hij. De leraar knikte begripvol. \"Dan gaan we samen stap voor stap door de berekeningen heen. Laten we beginnen bij het begin.",
+      "completion": "Een leraar stond versteld toen een student vroeg om extra hulp met zijn huiswerk. \"Hoe kan ik je helpen?\" vroeg de leraar. De student glimlachte zacht. \"Ik kan de berekeningen niet uit mijn hoofd leren,\" zei hij. De leraar knikte begripvol. \"Dan gaan we samen stap voor stap door de berekeningen heen. Laten we beginnen bij het begin.\"",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i102"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00154",
+      "source_text": "De kans om te spreken op de academische conferentie was voor mij een kans die ik niet kon missen. Ik had voorbereid, mijn presentatie tot in detail uitgedacht, en zelfs mijn moeder geholpen om op tijd te zijn. Maar net toen ik mijn toespraak wilde beginnen, kreeg ik een herinnering van een andere afspraak. Die herinnering was zo sterk dat ik niet kon nadenken, en ik vergat mijn presentatie.",
+      "completion": "De kans om te spreken op de academische conferentie was voor mij een kans die ik niet kon missen. Ik had voorbereid, mijn presentatie tot in detail uitgedacht, en zelfs mijn moeder geholpen om op tijd te zijn. Maar net toen ik mijn toespraak wilde beginnen, kreeg ik een herinnering van een andere afspraak. Dat herinnering was zo sterk dat ik niet kon nadenken, en ik vergat mijn presentatie. Eén uur van onbedachtzaamheid, kan maken dat men jaren schreit.",
+      "reward": {
+        "total": 0.32102728313370243,
+        "meaning": 1.0,
+        "fit": 0.6420545662674049,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 0.6420545662674049
+      },
+      "new_proverbs": 1,
+      "item_id": "i103"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00079",
+      "source_text": "Vandaag is geen makkelijke dag. Ik werd wakker met een pijnlijk gevoel in mijn heup, en toen ik mijn zware koffers inpakte, besefte ik dat de kniebrace die ik had gekocht, helemaal misplaatst zat. Dit is de eerste keer in jaren dat ik me in mijn eentje moet redden.",
+      "completion": "Ik heb deze dag niet gemakkelijk gevonden. Wanneer ik wakker werd, voelde ik een pijnlijke heuppijn, en toen ik mijn zware koffers inpakte, begon ik te merken dat de kniebrace die ik had gekocht, helemaal misplaatst zat. Dit is de eerste keer in vele jaren dat ik me in mijn eentje moet redden.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.3020408163265307,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i104"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00190",
+      "source_text": "Op een doodgewone woensdagmiddag, terwijl de klasgenoten aan het werk waren, werd de rust verstoord door een plotselinge stroomuitval. De verlichting deed het plots niet meer, en in de scherpe stilte die volgde, was het de leerkracht die de klas bijeen riep.",
+      "completion": "Op een doodgewone woensdagmiddag, terwijl de klasgenoten aan het werk waren, werd de rust verstoord door een plotselinge stroomuitval. \"Beer op sokken\" deed het plots niet meer, en in de scherpe stilte die volgde, was het de leerkracht die de klas bijeen riep.",
+      "reward": {
+        "total": 0.7656383970760343,
+        "meaning": 1.0,
+        "fit": 0.7656383970760343,
+        "integration": 0.5,
+        "coverage": 1.0,
+        "proverbs": 1.5312767941520686
+      },
+      "new_proverbs": 2,
+      "item_id": "i105"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00021",
+      "source_text": "Een dag als alle andere begon voor verpleegkundige Lisa met het toedienen van medicatie aan een bewusteloze patiënt. Net toen ze zich klaarmaakte om de volgende verpleegafspraak te maken, hoorde ze een gilletje vanuit de gang. Ze liep er snel heen en zag dat de patiënt, die aan het beademingsapparaat lag, plotseling in hartstilstand was geraakt.",
+      "completion": "Lisa begon haar dag als alle andere dagen, maar deze was anders. Toen ze zich klaarmaakte om de volgende verpleegafspraak te maken, hoorde ze een gilletje vanuit de gang. Ze liep er snel heen en zag dat de patiënt, die aan het beademingsapparaat lag, plotseling in hartstilstand was geraakt.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 0.27142857142857135,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i106"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00108",
+      "source_text": "Vanochtend stond ik op en deed mijn gebruikelijke routine. Ik maakte mijn e-mail bij, checkte de lopende zaken, en dacht aan de klanten die ik zou bellen. Maar toen ik het telefoonnummer van een belangrijke klant opnam, kreeg ik een ongeplande oproep. Het bleek dat een leverancier de bestelling niet kon leveren. Mijn hart bonsde in mijn keel en ik voelde de paniek toenemen.",
+      "completion": "Vanochtend stond ik op en deed mijn gebruikelijke routine. Ik maakte mijn e-mail bij, checkte de lopende zaken, en dacht aan de klanten die ik zou bellen. Maar toen ik het telefoonnummer van een belangrijke klant opnam, kreeg ik een ongeplande oproep. Het bleek dat een leverancier de bestelling niet kon leveren. Met lood in de schoenen, voelde ik de paniek toenemen.",
+      "reward": {
+        "total": 0.8416864777616547,
+        "meaning": 1.0,
+        "fit": 0.8416864777616547,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.8416864777616547
+      },
+      "new_proverbs": 1,
+      "item_id": "i107"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00149",
+      "source_text": "In ons team waren we bezig met het ontwikkelen van een nieuwe website. Elke persoon had zijn eigen taken, zoals het creëren van content, het ontwerpen van de layout, of het testen van functionaliteiten. Toen een van de teamleden tegen een technische uitdaging aanliep, bood een ander teamlid onmiddellijk ondersteuning. Dankzij deze samenwerking konden we de uitdaging snel oplossen en de voortgang van het project behouden.",
+      "completion": "In ons team waren we bezig met het ontwikkelen van een nieuwe website. Elke persoon had zijn eigen taken, zoals het creëren van content, het ontwerpen van de layout, of het testen van functionaliteiten. Toen een van de teamleden tegen een technische uitdaging aanliep, bood een ander teamlid onmiddellijk ondersteuning. Dankzij deze samenwerking konden we de uitdaging snel oplossen en de voortgang van het project behouden. Ellebogenwerk, ieder moet zijn eigen stoep schoonvegen.",
+      "reward": {
+        "total": 0.35867435721623253,
+        "meaning": 1.0,
+        "fit": 0.7173487144324651,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.4346974288649301
+      },
+      "new_proverbs": 2,
+      "item_id": "i108"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00071",
+      "source_text": "Geachte collega, Ik schrijf u met het oog op een kans die we onlangs gemist hebben. Tijdens de recente vergadering over de lopende projecten, werd de suggestie gedaan om een aanvullende budgettoewijzing te overwegen voor de ontwikkeling van een nieuwe technologie. Dit zou ons in staat stellen om een concurrentievoordeel te behalen en onze marktpositie te versterken.",
+      "completion": "Geachte collega,\n\nIk schrijf u met het oog op een kans die we onlangs gemist hebben. Tijdens de recente vergadering over de lopende projecten, werd de suggestie gedaan om een aanvullende budgettoewijzing te overwegen voor de ontwikkeling van een nieuwe technologie. Dit zou ons in staat stellen om een concurrentievoordeel te behalen en onze marktpositie te versterken, tussen droom en daad staan wetten in de weg en praktische bezwaren.\n\nEet vis, als er vis is.\n\nMist heeft vorst in de kist.",
+      "reward": {
+        "total": 0.304821243059361,
+        "meaning": 1.0,
+        "fit": 0.8499636718587398,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.219284972237444
+      },
+      "new_proverbs": 3,
+      "item_id": "i109"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00033",
+      "source_text": "Toen het team een belangrijke deadline naderde, moest iedereen zijn taken afstemmen. Pieter, de projectleider, stelde een schema op en iedereen accepteerde zijn deel van de verantwoordelijkheid. Door nauw samen te werken, slaagden ze erin om de opdracht op tijd af te krijgen.",
+      "completion": "Toen het team een belangrijke deadline naderde, moest iedereen zijn taken afstemmen. De aanhouder wint en iedereen accepteerde zijn deel van de verantwoordelijkheid. Door nauw samen te werken, slaagden ze erin om de opdracht op tijd af te krijgen. Pieter, de projectleider, stelde een schema op en iedereen accepteerde zijn deel van de verantwoordelijkheid. Gedane zaken nemen geen keer.",
+      "reward": {
+        "total": 0.21188219409478867,
+        "meaning": 1.0,
+        "fit": 0.8475287763791547,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.8475287763791547
+      },
+      "new_proverbs": 1,
+      "item_id": "i110"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00136",
+      "source_text": "Ochtendlicht filtert door het raam, een rustige start van de dag. Mijn teamgenoot kijkt naar de opgestarte computer. \"Laten we met de eerste taak beginnen,\" zegt hij. Samen concentreren we ons en maken de takenlijst. De boodschap: teamwork is cruciaal.",
+      "completion": "Ochtendlicht filtert door het raam, een rustige start van de dag. In het getouw samen kijken we naar de opgestarte computer. \"Laten we met de eerste taak beginnen,\" zegt hij. Samen concentreren we ons en maken de takenlijst. Goed begonnen is half gewonnen.",
+      "reward": {
+        "total": 1.956758248401172,
+        "meaning": 0.9842245578765868,
+        "fit": 0.9940608739852905,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 1.988121747970581
+      },
+      "new_proverbs": 2,
+      "item_id": "i111"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00060",
+      "source_text": "Op een normale werkdag, toen ik een e-mail zat te versturen naar mijn team, kwam ik erachter dat mijn computer het begeven had. Het was een verrassing want net een paar dagen eerder was ik nog tevreden over mijn prestaties en de goede feedback van mijn leidinggevende. Het gebrek aan computer maakte het voor mij moeilijk om mijn werk te doen.",
+      "completion": "Op een normale werkdag, toen ik een e-mail zat te versturen naar mijn team, kwam ik erachter dat mijn computer het begeven had. Het was een verrassing want net een paar dagen eerder was ik nog tevreden over mijn prestaties en de goede feedback van mijn leidinggevende. Het 'paarden die de haver verdienen krijgen ze niet' maakte het voor mij moeilijk om mijn werk te doen.",
+      "reward": {
+        "total": 0.4930887818336487,
+        "meaning": 1.0,
+        "fit": 0.4930887818336487,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.4930887818336487
+      },
+      "new_proverbs": 1,
+      "item_id": "i112"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00181",
+      "source_text": "Morgen begon ik met een belofte, maar het is mij niet gelukt. Het kostte me te veel tijd en energie om iets te doen wat ik zei te gaan doen. Ik had een kans om een belangrijk project te beginnen, maar ik heb het gemist. Ik weet nu dat ik meer moet streven naar het volgen van mijn beloftes.",
+      "completion": "Morgen begon ik met een belofte, maar het is mij niet gelukt. Van hoop alleen kan men niet leven. Het kostte me te veel tijd en energie om iets te doen wat ik zei te gaan doen. Ik had een kans om een belangrijk project te beginnen, maar ik heb het gemist. Ik weet nu dat ik meer moet streven naar het volgen van mijn beloftes.",
+      "reward": {
+        "total": 0.16623172163963318,
+        "meaning": 1.0,
+        "fit": 0.6649268865585327,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.6649268865585327
+      },
+      "new_proverbs": 1,
+      "item_id": "i113"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00187",
+      "source_text": "Op een doordeweekse dag, nadat ik als kantoormedewerker mijn dagelijkse takenlijst had afgerond, werd mijn routine abrupt onderbroken. Terwijl ik de koffiemachine aanzette voor een welverdiende kop koffie, stortte het apparaat in en spoot hete koffie over mijn werkplek.",
+      "completion": "Op een doordeweekse dag, nadat ik als kantoormedewerker mijn dagelijkse takenlijst had afgerond, werd mijn routine abrupt onderbroken. In het getouw was ik, en eeten dat ik het koud krijgen, dat zijn de waren. Terwijl ik de koffiemachine aanzette voor een welverdiende kop koffie, stortte het apparaat in en spoot hete koffie over mijn werkplek.",
+      "reward": {
+        "total": 0.1555064694866015,
+        "meaning": 1.0,
+        "fit": 0.622025877946406,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.622025877946406
+      },
+      "new_proverbs": 1,
+      "item_id": "i114"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00125",
+      "source_text": "Hallo, Ik moet even kort bij je zijn omdat ik me echt heb ingezet voor ons project en ik was vergeten om je te bedanken. Het was hectisch thuis en ik heb niet altijd de tijd gehad om erbij te zijn, maar ik heb mijn best gedaan. Jouw inbreng en creativiteit waren echt waardevol en zonder jou hadden we dit nooit zo goed gedaan.",
+      "completion": "Hallo, Ik moet even kort bij je zijn omdat ik me echt heb ingezet voor ons project en ik was vergeten om je te bedanken. Een oortje gespaard is een oortje gewonnen, en zonder jou hadden we dit nooit zo goed gedaan. Pluk de dag, Carpe diem! Jouw inbreng en creativiteit waren echt waardevol en zonder jou hadden we dit nooit zo goed gedaan.",
+      "reward": {
+        "total": 1.501450340110926,
+        "meaning": 1.0,
+        "fit": 0.7902370211110136,
+        "integration": 1.0,
+        "coverage": 0.9500000000000002,
+        "proverbs": 1.5804740422220271
+      },
+      "new_proverbs": 2,
+      "item_id": "i115"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00161",
+      "source_text": "In een ruimte vol creatieve geesten werkten teamleden aan een project. Ze deelden ideeën, maakten aantekeningen en pasten plannen aan. Het team functioneerde naadloos, elk individu versterkend het geheel.",
+      "completion": "In een ruimte vol creatieve geesten werkten teamleden aan een project. Ze deelden ideeën, maakten aantekeningen en pasten plannen aan. Nou ja, nou ja, het was alsof we allemaal 'nieuw bloed' waren geworden! En als we niet zo'n goed team waren, dan konden we altijd 'jongens van Jan de Witt' zijn geweest! Het team functioneerde naadloos, elk individu versterkend het geheel.",
+      "reward": {
+        "total": 0.40944417109202497,
+        "meaning": 0.96107049318995,
+        "fit": 0.8713271988229274,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 1.7426543976458548
+      },
+      "new_proverbs": 2,
+      "item_id": "i116"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-base",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+      "text_id": "test-00195",
+      "source_text": "Maandagochtend, 09:00 uur. \"Deze week hebben we het over teamwerk gehad. Het was een uitdagende situatie: we moesten een project op tijd afronden. Ik koos ervoor om mijn ideeën direct te delen tijdens de vergadering, niet wachten op feedback. Het resultaat was dat ik snel beslissingen kon nemen en dat het project op schema bleef. We hebben het samengewerkt en het is gelukt.",
+      "completion": "Maandagochtend, 09:00 uur. \"Deze week hebben we het over teamwerk gehad. Het was een uitdagende situatie: we moesten een project op tijd afronden. Ik koos ervoor om mijn ideeën direct te delen tijdens de vergadering, niet wachten op feedback. Het resultaat was dat ik snel beslissingen kon nemen en dat het project op schema bleef. We hebben het samen gerespecteerd en het is gelukt.\"",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i117"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-adapter\\test.jsonl",
+      "text_id": "test-00111",
+      "source_text": "In een kleine woonkamer, omringd door stapels boeken, zat ik aan mijn bureau. Voor mij lag een brief, verzegeld met een gouden slot. Het was van mijn werkgever, een kans voor een promotie die ik al enkele jaren geleden had geweigerd. Ondanks de druk van de leidinggevende, had ik altijd een voorkeur gehouden voor mijn huidige functie.",
+      "completion": "In een kleine woonkamer, omringd door stapels boeken, zat ik aan mijn bureau. 'T Is kwaad stelen waar de waard een dief is, en men vindt geen paardenhoofd zonder een haver. Voor mij lag een brief, verzegeld met een gouden slot. Het was van mijn werkgever, een kans voor een promotie die ik al enkele jaren geleden had geweigerd. Ondanks de druk van de leidinggevende, had ik altijd een voorkeur gehouden voor mijn huidige functie.",
+      "reward": {
+        "total": 0.19725988805294037,
+        "meaning": 1.0,
+        "fit": 0.7890395522117615,
+        "integration": 0.25,
+        "coverage": 1.0,
+        "proverbs": 0.7890395522117615
+      },
+      "new_proverbs": 1,
+      "item_id": "i118"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed15/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed15\\generations-adapter\\test.jsonl",
+      "text_id": "test-00135",
+      "source_text": "De student had een belangrijke kans om te spreken op een conferentie, maar koos ervoor om niet te gaan. Hierdoor miste hij een kans om waardevolle connecties te maken en zijn netwerk uit te breiden. Hij realiseerde zich later dat dit een gemiste kans was, omdat het hem had kunnen helpen in zijn carrière.",
+      "completion": "De student had een belangrijke kans om te spreken op een conferentie, maar koos ervoor om niet te gaan. Hierdoor miste hij een kans om waardevolle connecties te maken en zijn netwerk uit te breiden. 'Een goed paard maakt nog geen goede ruiter' - dit was een gemisse kans, want het zou hem hebben kunnen helpen in zijn carrière.",
+      "reward": {
+        "total": 0.5089903181189489,
+        "meaning": 1.0,
+        "fit": 0.5089903181189489,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.5089903181189489
+      },
+      "new_proverbs": 1,
+      "item_id": "i119"
+    },
+    {
+      "source": "qwen2.5-1.5b-grpo-v7-seed14/generations-adapter",
+      "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7-seed14\\generations-adapter\\test.jsonl",
+      "text_id": "test-00010",
+      "source_text": "Vandaag was er een moment waarop ik een kans liet glippen. In een vergadering waar een mooie kans aan de orde was voor een van mijn leerlingen om deel te nemen aan een nationale schrijfwedstrijd, zat ik klaar om de leerling te steunen. Mijn hart ging sneller kloppen; ik wilde dit niet missen. Toen het moment daar was, greep ik naar mijn agenda om de tijd op te schrijven. Het was me te laat.",
+      "completion": "Vandaag was er een moment waarop ik een kans liet glippen. In een vergadering waar een mooie kans aan de orde was voor een van mijn leerlingen om deel te nemen aan een nationale schrijfwedstrijd, zat ik klaar om de leerling te steunen. Esprit de l'escalier! Dit was niet de juiste tijdstip om te denken. Mijn hart ging sneller kloppen; ik wilde dit niet missen. Toen het moment daar was, greep ik naar mijn agenda om de tijd op te schrijven. Het was me te laat.",
+      "reward": {
+        "total": 0.0,
+        "meaning": 1.0,
+        "fit": 0.0,
+        "integration": 1.0,
+        "coverage": 1.0,
+        "proverbs": 0.0
+      },
+      "new_proverbs": 0,
+      "item_id": "i120"
+    }
+  ]
+}

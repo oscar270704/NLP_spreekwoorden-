@@ -1,0 +1,181 @@
+{
+  "generations": "outputs\\runs\\qwen2.5-3b-grpo-v11\\generations-base\\test.jsonl",
+  "n": 200,
+  "mean": {
+    "proverbs": 0.618162977220156,
+    "meaning": 1.0,
+    "fit": 0.9021348595828644,
+    "integration": 0.687,
+    "coverage": 1.0,
+    "length": 0.0,
+    "dumped": 0.0,
+    "faithfulness": 1.0,
+    "form": 0.0,
+    "total": 0.618162977220156
+  },
+  "share_with_new_proverb": 1,
+  "mean_new_proverbs": 1,
+  "new_proverbs_histogram": {
+    "1": 200
+  },
+  "mean_candidate_hits": 1,
+  "share_with_excess": 0,
+  "share_with_dumped": 0,
+  "share_with_repeats": 0,
+  "share_empty": 0,
+  "share_unchanged": 0,
+  "share_source_meta": 0,
+  "share_form_flag": {
+    "duplicate": 0,
+    "repetition": 0,
+    "slash": 0,
+    "unfinished": 0
+  },
+  "distinct_proverbs_used": 139,
+  "most_used_proverbs": [
+    {
+      "proverb_id": "p3232",
+      "form": "Het leven gaat niet altijd over rozen",
+      "count": 11
+    },
+    {
+      "proverb_id": "p4542",
+      "form": "Zelfs de beste breister laat wel eens een steekje vallen",
+      "count": 7
+    },
+    {
+      "proverb_id": "p4438",
+      "form": "Je bent nooit te oud om te leren",
+      "count": 5
+    },
+    {
+      "proverb_id": "p4644",
+      "form": "Wat de mens zaait zal hij maaien",
+      "count": 5
+    },
+    {
+      "proverb_id": "p0909",
+      "form": "Alle beetjes helpen",
+      "count": 5
+    },
+    {
+      "proverb_id": "p2041",
+      "form": "Een klein lek doet een groot schip zinken",
+      "count": 4
+    },
+    {
+      "proverb_id": "p3106",
+      "form": "Het leven is geen zoete krentenbol",
+      "count": 4
+    },
+    {
+      "proverb_id": "p3712",
+      "form": "Het zijn niet allen koks die lange messen dragen",
+      "count": 3
+    },
+    {
+      "proverb_id": "p0752",
+      "form": "Wie de pot breekt betaalt de scherven",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3016",
+      "form": "Het is moeilijk de oude mens af te leggen",
+      "count": 3
+    },
+    {
+      "proverb_id": "p5039",
+      "form": "Na regen komt zonneschijn",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3541",
+      "form": "Grote pronker, kale jonker",
+      "count": 3
+    },
+    {
+      "proverb_id": "p3900",
+      "form": "Liever lui dan moe",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4958",
+      "form": "Tussen lepel en mond valt veel pap op de grond",
+      "count": 2
+    },
+    {
+      "proverb_id": "p3841",
+      "form": "Geen beter gemak dan eigen dak",
+      "count": 2
+    },
+    {
+      "proverb_id": "p4664",
+      "form": "Wie goed doet, goed ontmoet",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0719",
+      "form": "Uitstel is geen afstel",
+      "count": 2
+    },
+    {
+      "proverb_id": "p2406",
+      "form": "Lest best",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0889",
+      "form": "Achter de wolken schijnt de zon",
+      "count": 2
+    },
+    {
+      "proverb_id": "p0687",
+      "form": "Nood breekt wet",
+      "count": 2
+    }
+  ],
+  "insert": {
+    "share_valid": 1,
+    "share_valid_with_proverb": 1,
+    "mean_place": 0.687,
+    "places": {
+      "tussen twee zinnen": 184,
+      "vooraan": 15,
+      "achteraan": 1
+    },
+    "problems": {},
+    "missing_place": 0
+  },
+  "choice": {
+    "kinds": {
+      "choice": 200
+    },
+    "places": {
+      "before_last": 184,
+      "start": 15,
+      "end": 1
+    },
+    "candidate_numbers": {
+      "1": 101,
+      "2": 61,
+      "3": 38
+    },
+    "best_choice_places": {
+      "end": 115,
+      "replace_last": 85
+    },
+    "place_recall": {
+      "end": 0.008695652173913044,
+      "replace_last": 0.0
+    },
+    "none": 0,
+    "unparsed": 0,
+    "matches_best": 0.005,
+    "first_candidate": 0.505,
+    "best_fit": 0.43,
+    "misfit": 0,
+    "problems": {},
+    "note": "first_candidate near 1/3 means no position bias with three shuffled candidates; best_fit and matches_best compare with the judge's tables, not with people."
+  },
+  "caveat": "These numbers come from the training reward and the find_proverbs in use; they do not replace human judgement of fit and meaning."
+}

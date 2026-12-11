@@ -1,0 +1,86 @@
+{
+  "baseline": "outputs\\runs\\qwen2.5-3b-grpo-v11\\generations-sft-adapter\\test.scores.jsonl",
+  "model": "outputs\\runs\\qwen2.5-3b-grpo-v11\\generations-adapter\\test.scores.jsonl",
+  "n": 200,
+  "resamples": 10000,
+  "confidence": 0.95,
+  "metrics": {
+    "proverbs": {
+      "baseline_mean": 0.7256088222701301,
+      "model_mean": 0.7482252955284511,
+      "difference": 0.022616473258321026,
+      "ci_low": -0.006143677525204903,
+      "ci_high": 0.05363761180479279
+    },
+    "meaning": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "fit": {
+      "baseline_mean": 0.8948628947664139,
+      "model_mean": 0.9004084763579421,
+      "difference": 0.005545581591528332,
+      "ci_low": -0.0054872617382290085,
+      "ci_high": 0.0172372878795727
+    },
+    "integration": {
+      "baseline_mean": 0.8069999999999999,
+      "model_mean": 0.8320000000000001,
+      "difference": 0.025,
+      "ci_low": -0.005,
+      "ci_high": 0.057
+    },
+    "coverage": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "length": {
+      "baseline_mean": 0.0,
+      "model_mean": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "dumped": {
+      "baseline_mean": 0.0,
+      "model_mean": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "faithfulness": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "form": {
+      "baseline_mean": 0.0,
+      "model_mean": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "total": {
+      "baseline_mean": 0.7256088222701301,
+      "model_mean": 0.7482252955284511,
+      "difference": 0.022616473258321026,
+      "ci_low": -0.006143677525204903,
+      "ci_high": 0.05363761180479279
+    },
+    "new_proverbs": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  }
+}
