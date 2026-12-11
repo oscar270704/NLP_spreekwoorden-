@@ -109,7 +109,7 @@ This builds `data/interim/lexicon_draft.jsonl` from Person A's files, as set in 
 
 | Setting | Default | Options |
 |---|---|---|
-| `files` | `spreekwoorden_gezegden.jsonl` on, `spreekwoorden_gezegden_onzeker.jsonl` off | Set a file to `true` to include it |
+| `files` | `spreekwoorden.jsonl` on, `spreekwoorden_gezegden_onzeker.jsonl` off | Set a file to `true` to include it |
 | `meanings` | `[zeker]` | Any of `zeker`, `onzeker`, `gok` |
 
 A meaning that differs from its suggestion in `paraphrase_suggestions.jsonl` was edited by hand and is always kept. After a change, run the command again and commit the result.
@@ -126,7 +126,7 @@ Once the meanings are checked, people copy the file to `data/gold/lexicon.jsonl`
 
 ### Input texts
 
-`generate-texts` writes all three split files with a small Dutch LLM, set in `configs/generate_texts.yaml`. Topics differ per split, and texts that are cut off, not Dutch, near-duplicates or contain a lexicon proverb are rejected. All data sources are recorded in `configs/data_sources.yaml`; fill in `lexicon` there before real runs.
+The split files now hold texts written by Claude (`claude-opus-5-5`): 4 or 5 sentences, each around one target proverb from the lexicon, built with `python scripts/build_splits_claude.py` from `configs/texts_claude.yaml` (1000 train, 100 dev, 200 test; targets in `<split>_doelen.jsonl`). The older generator: `generate-texts` writes all three split files with a small Dutch LLM, set in `configs/generate_texts.yaml`. Topics differ per split, and texts that are cut off, not Dutch, near-duplicates or contain a lexicon proverb are rejected. All data sources are recorded in `configs/data_sources.yaml`; fill in `lexicon` there before real runs.
 
 ```bash
 uv run python run.py generate-texts --smoke   # a few texts under outputs; split files stay untouched

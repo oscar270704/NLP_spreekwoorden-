@@ -97,3 +97,31 @@ def test_repo_settings():
     config = yaml.safe_load(DEFAULT_LEXICON_CONFIG.read_text(encoding="utf-8"))
     assert config["meanings"] == ["zeker"]
     assert config["files"]["data/interim/spreekwoorden.jsonl"] is True
+
+
+def test_reviewed_entries_are_kept_whatever_the_level(tmp_path):
+    checked = dict(entry("r", "B"), nagekeken=True)
+    write(tmp_path / "main.jsonl", [entry("b", "B"), checked])
+    write(
+        tmp_path / "sug.jsonl",
+        [
+            {"proverb_id": "b", "paraphrase_suggestion": "B", "zekerheid": "gok"},
+            {"proverb_id": "r", "paraphrase_suggestion": "B", "zekerheid": "gok"},
+        ],
+    )
+    config = {
+        "files": {str(tmp_path / "main.jsonl"): True},
+        "meanings": ["zeker"],
+        "suggestions": str(tmp_path / "sug.jsonl"),
+        "output": str(tmp_path / "draft.jsonl"),
+        "default_type": "onbekend",
+        "licence": "l",
+        "suggestion_note": "voorstel",
+        "reviewed_note": "nagekeken",
+    }
+    (tmp_path / "lexicon.yaml").write_text(yaml.safe_dump(config), encoding="utf-8")
+    summary = build_lexicon(tmp_path / "lexicon.yaml")
+    rows = [json.loads(line) for line in (tmp_path / "draft.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [r["proverb_id"] for r in rows] == ["r"]
+    assert summary["reviewed"] == 1 and summary["left_out_gok"] == 1
+    assert rows[0]["source"].endswith("; nagekeken")

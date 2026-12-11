@@ -18,3 +18,6 @@ default_type: onbekend
 
 licence: woorden.org heeft geen open licentie (alle rechten voorbehouden); niet publiceren zonder toestemming
 suggestion_note: "betekenis: niet nagekeken voorstel van claude-opus-5-5"
+# Items with "nagekeken": true were checked by Person A in the annotation (docs/annotatierichtlijnen.md)
+# and are kept whatever the level of their suggestion.
+reviewed_note: "betekenis nagekeken door Person A (annotatie 2026-12)"

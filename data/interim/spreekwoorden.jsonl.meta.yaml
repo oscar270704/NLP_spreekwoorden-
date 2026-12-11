@@ -12,6 +12,11 @@ source: >-
   en paraphrase door een mens ingevuld.
   Op 2026-11-18 alle gezegden verwijderd en hernoemd van spreekwoorden_gezegden.jsonl naar
   spreekwoorden.jsonl: alleen items met type spreekwoord blijven over.
+  Op 2026-12-06 bijgewerkt met de annotatie van de onzekere gevallen (excel/spreekwoorden_gezegden_onzeker_invullen.xlsx,
+  types en parafrases zoals in annotatiedataset.xlsx): de 150 items met status klaar en type spreekwoord
+  hebben nagekeken: true en de nagekeken parafrase; 5 daarvan zijn toegevoegd (p0765, p1155, p1223,
+  p3125, p4944), p1132 is verwijderd (status verwijderen). p1267 (De raven zullen het uitbrengen) is
+  weggelaten als dubbel van p1223 (De kraaien zullen het uitbrengen); er blijven 149 nagekeken items over. Back-up: outputs/spreekwoorden.voor_annotatie_2026-12-06.jsonl.
 licence: >-
   woorden.org heeft geen open licentie (alle rechten voorbehouden). Enkel de
   spreekwoordvormen zijn overgenomen, geen uitleg. Niet publiceren zonder
