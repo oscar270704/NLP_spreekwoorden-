@@ -2,9 +2,9 @@
 
 Person A (data and matcher) and Person B (retrieval, reward and training) build against this document. Change it only in a pull request of its own, reviewed by the other person.
 
-## Lexicon: `data/gold/lexicon.jsonl`
+## Lexicon: `data/gold/lexicon.jsonl`, and for now its draft
 
-UTF-8 JSON Lines, one proverb per line, with exactly these fields. The file is written by human annotators only.
+UTF-8 JSON Lines, one proverb per line, with exactly these fields. `data/gold/lexicon.jsonl` is written by human annotators only. Until it exists, the pipeline temporarily reads `data/interim/lexicon_draft.jsonl`, with the same fields, made by `run.py build-lexicon` from unreviewed meanings. Results from the draft must say so.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -41,7 +41,7 @@ Guarantees, enforced by `tests/test_contract_find_proverbs.py`:
 - The lexicon location is read from the paths config on every call, so an implementation must not cache across a config change.
 - A missing or malformed lexicon raises an error. Non-string input raises `TypeError`.
 
-The current `find_proverbs` is an exact-match stub (`matching_stub.py`) and must not be used for results. Case handling and inflection are left to the real matcher.
+`find_proverbs` is implemented in `matcher.py`. The exact-match stub in `matching_stub.py` remains as a reference and must not be used for results.
 
 To test another implementation:
 
@@ -65,12 +65,7 @@ Each split is its own file, so tuning code can be given dev without opening test
 
 ## Source and licence of data files
 
-Lexicon rows record `source` and `licence` themselves. Any other data file, including split files, has a sidecar named `<file>.meta.yaml`:
-
-```yaml
-source: where the data comes from
-licence: its licence
-```
+`configs/data_sources.yaml` records where all data comes from: the site behind the lexicon and the LLM behind the input texts, each with its licence. Data files need no sidecar of their own. Lexicon rows also record `source` and `licence` themselves.
 
 ## Paths: `configs/paths.yaml`
 
@@ -82,7 +77,7 @@ All data locations are defined here. Code calls `spreekwoord.paths.load_paths()`
 | `interim_dir` | `data/interim` |
 | `gold_dir` | `data/gold` |
 | `outputs_dir` | `outputs` |
-| `lexicon` | `data/gold/lexicon.jsonl` |
+| `lexicon` | `data/interim/lexicon_draft.jsonl` |
 | `split_train` | `data/interim/splits/train.jsonl` |
 | `split_dev` | `data/interim/splits/dev.jsonl` |
 | `split_test` | `data/interim/splits/test.jsonl` |

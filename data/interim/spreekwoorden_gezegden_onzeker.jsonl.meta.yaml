@@ -1,0 +1,14 @@
+source: >-
+  Afgeleid van data/interim/proverbs.jsonl (woorden.org, enkel de vormen). Behouden:
+  de vormen waarvan de indeling onzeker is (type = null), plus de spreekwoorden en
+  gezegden waarvan de parafrase een gok is (type ingevuld). Het veld type is een automatische indeling (spaCy nl_core_news_md als eerste
+  ronde, daarna per vorm beoordeeld door Claude, 2026-11-06) volgens de definities van
+  nl.wiktionary: spreekwoord = vaste volledige zin met een boodschap; gezegde = vaste
+  verbinding zonder werkwoord, geen volledige zin; zegswijze = vaste verbinding met een
+  werkwoord waarvan tijd en onderwerp kunnen variëren (weggelaten). Latijnse uitdrukkingen zijn weggelaten. Vaste bijzinnen
+  ("Als puntje bij paaltje komt") tellen als gezegde. paraphrase komt uit
+  paraphrase_suggestions.jsonl (zekerheid zeker, onzeker of gok: een gok is een beste raming zonder bron). Type en paraphrase zijn nog na te kijken.
+licence: >-
+  woorden.org heeft geen open licentie (alle rechten voorbehouden). Enkel de
+  spreekwoordvormen zijn overgenomen, geen uitleg. Niet publiceren zonder
+  toestemming van woorden.org; zie docs/sources.md.

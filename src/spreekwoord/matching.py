@@ -1,7 +1,7 @@
 """Public home of find_proverbs. See docs/interface.md for the contract.
 
-Person A: replace this import with the real matcher, keeping the signature.
+The stub in matching_stub.py remains only as a reference for the contract.
 """
-from spreekwoord.matching_stub import find_proverbs
+from spreekwoord.matcher import find_proverbs
 
 __all__ = ["find_proverbs"]

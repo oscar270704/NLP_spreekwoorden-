@@ -1,0 +1,79 @@
+{
+  "generations": "outputs\\runs\\qwen2.5-1.5b-grpo-v7\\generations-base\\test.jsonl",
+  "n": 200,
+  "mean": {
+    "proverbs": 0.05178289845170262,
+    "meaning": 0.9428947445754846,
+    "fit": 0.042890191391618086,
+    "integration": 0.98375,
+    "coverage": 0.711060056625794,
+    "length": -0.023096537877831124,
+    "dumped": 0.005,
+    "total": 0.004958650645036142
+  },
+  "share_with_new_proverb": 0.045,
+  "mean_new_proverbs": 0.06,
+  "new_proverbs_histogram": {
+    "0": 191,
+    "1": 6,
+    "2": 3
+  },
+  "mean_candidate_hits": 0.06,
+  "share_with_excess": 0,
+  "share_with_dumped": 0.005,
+  "share_with_repeats": 0,
+  "share_empty": 0,
+  "share_unchanged": 0.08,
+  "distinct_proverbs_used": 12,
+  "most_used_proverbs": [
+    [
+      "p0469",
+      1
+    ],
+    [
+      "p0627",
+      1
+    ],
+    [
+      "p2271",
+      1
+    ],
+    [
+      "p0561",
+      1
+    ],
+    [
+      "p4279",
+      1
+    ],
+    [
+      "p1737",
+      1
+    ],
+    [
+      "p1892",
+      1
+    ],
+    [
+      "p3882",
+      1
+    ],
+    [
+      "p1698",
+      1
+    ],
+    [
+      "p2825",
+      1
+    ],
+    [
+      "p3609",
+      1
+    ],
+    [
+      "p1742",
+      1
+    ]
+  ],
+  "caveat": "These numbers come from the training reward and the find_proverbs in use; they do not replace human judgement of fit and meaning."
+}

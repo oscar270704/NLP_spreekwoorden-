@@ -1,0 +1,30 @@
+# Run v11: v10.2 with a larger policy model, and nothing else changed (applied after the v8, v9 and
+# v10 patches):
+#   bash scripts/run_v11.sh config
+#
+# Qwen2.5 has no 2.5B model; the next size after 1.5B is 3B. The course slides advise LoRA up to
+# about 2B, so 3B is above that guideline: check with the lecturer if needed.
+# Kept equal to v10.2: data, candidates and their order, fit table, moral rule, reward, LoRA rank,
+# learning rates, epochs, the SFT/GRPO split of the train texts, seed 13. Only the per-device batch
+# is halved and the accumulation doubled, so every optimizer step still sees the same 8 (SFT) and
+# 64 (GRPO) examples, but a 3B model fits in 16 GB.
+
+run_name: qwen2.5-3b-grpo-v11
+
+model:                      # merged into the existing section
+  name_or_path: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1            # pinned by `run_v11.sh config` (make_v8_config.py --pin-revisions)
+
+sft:                        # replaced whole, so every v10.2 setting is repeated
+  epochs: 4
+  learning_rate: 2.0e-4
+  batch_size: 4             # v10.2: 8 x 1
+  gradient_accumulation_steps: 2
+  max_length: 1024
+  logging_steps: 10
+  text_share: 0.5
+  split_seed: 13
+
+grpo:                       # merged into the existing section
+  per_device_train_batch_size: 8    # v10.2: 16 x 4; out of memory: 4 and 16
+  gradient_accumulation_steps: 8

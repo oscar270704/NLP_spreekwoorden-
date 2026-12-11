@@ -1,0 +1,54 @@
+# Run v9, applied after configs/train.v8.patch.yaml (pinned models, retrieval and fit table stay):
+#   uv run python scripts/make_v8_config.py --patch configs/train.v8.patch.yaml \
+#       --patch configs/train.v9.patch.yaml --out configs/train.v9.yaml
+# or: bash scripts/run_v9.sh config
+#
+# The task changes: the text stays word for word, the proverb is a sentence of its own at the best
+# place (spreekwoord/insertion.py). v8-final and v8.6 rewarded how a rewrite changed the text, and the
+# policy found shortcuts each time (appended after a copy, glued on with a comma, filler sentences).
+
+run_name: qwen2.5-1.5b-grpo-v9
+
+reward:
+  mode: insert
+  fit:                      # judged fit, the v8 fit table
+    method: table
+    low: 0.25               # judge score 2 of 5
+    high: 0.75              # judge score 4 of 5
+  place:                    # judged place, run.py judge-place
+    method: rank            # one choice among all places, asked twice (labels in both orders);
+                            # `score` (each place rated 1-5 on its own) gave nearly every place a 4
+    relative: true          # judged place / the best judged place of this proverb in this text
+    low: 0.6                # below 60 % of the best place: nothing
+    high: 1.0               # only the best place earns full credit (with 0.25/0.75 absolute, every
+                            # place rated 4 or more earned 1.0 and the baseline put 93 % up front)
+  invalid_penalty: 0.5      # a changed, dropped or invented sentence: -0.5 .. -0.25 (near copy)
+  empty_penalty: 1.0
+  max_proverbs: 1           # one proverb per text; the table baseline also picks one
+  decay: 0.5                # for a second proverb, if max_proverbs is raised
+  excess_penalty: 1.0       # per proverb beyond max_proverbs
+  allow_replace: last       # the proverb may take the place of the last sentence (the literal moral);
+                            # true: any sentence (the rank judge then chose a story sentence 24 % of the time)
+  max_extra_words: 0        # the proverb sentence is the proverb and nothing else
+
+grpo:                       # merged into the existing section
+  mask_truncated_completions: false  # a completion cut off is not a valid text and should cost
+
+prompt:
+  system: >-
+    Je voegt een spreekwoord toe aan Nederlandse teksten zonder iets aan de tekst zelf te veranderen.
+  user: |-
+    Kies uit de lijst het spreekwoord dat het best bij de tekst past, en zet het als aparte zin op de
+    plek in de tekst waar het het best past. Regels:
+    - Neem alle zinnen van de tekst letterlijk over, in dezelfde volgorde. Verander geen enkel woord.
+    - Het spreekwoord is een zin op zichzelf: schrijf het precies zoals in de lijst, zonder woorden
+      ervoor of erna, en sluit af met een punt.
+    - Zegt een zin van de tekst al hetzelfde als het spreekwoord, dan mag het spreekwoord die zin vervangen.
+    - Gebruik hoogstens één spreekwoord. Past er geen, geef dan de tekst ongewijzigd terug.
+    - Geef alleen de tekst, zonder uitleg.
+
+    Spreekwoorden:
+    {candidates}
+
+    Tekst:
+    {text}

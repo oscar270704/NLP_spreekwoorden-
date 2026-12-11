@@ -8,7 +8,8 @@ dist/
 outputs/*
 !outputs/.gitkeep
 .idea/
-
+*.zip
+*.patch
 # Virtual environment
 .venv/
 venv/
@@ -36,4 +37,3 @@ models/
 .DS_Store
 Thumbs.db
 !data/raw/.gitkeep
-!data/raw/*.meta.yaml

@@ -1,0 +1,80 @@
+# Automatic generation of the input texts (split files). Counts, topics and filters are starting
+# points. Topics differ per split, so dev and test measure texts about subjects not seen in training.
+seed: 13
+
+model:
+  # Dutch small model: 2.7 billion parameters. Licence cc-by-nc-4.0, so no commercial use.
+  # If you change the model, also change input_texts in configs/data_sources.yaml.
+  name_or_path: BramVanroy/fietje-2-chat
+  # Real runs refuse to start until this is pinned to a Hub commit hash.
+  revision: 461b0538e632b94603c7881c6dcf704bfec65900
+
+counts:
+  train: 1000
+  dev: 100
+  test: 200
+
+personas:
+  student: een student
+  ouder: een drukke ouder
+  verpleegkundige: een verpleegkundige
+  ondernemer: een kleine ondernemer
+  gepensioneerde: een gepensioneerde
+  leerkracht: een leerkracht
+  bouwvakker: een bouwvakker
+  kantoormedewerker: een kantoormedewerker
+
+topics:
+  train:
+    - werkdruk
+    - geld sparen
+    - verhuizen
+    - een ruzie met de buren
+    - een sollicitatie
+    - de opvoeding van kinderen
+    - een mislukt project
+    - een lange verbouwing
+    - een vriendschap die verwatert
+    - gezonder gaan leven
+    - een moeilijke keuze
+    - een teleurstellend examen
+  dev:
+    - een nieuwe hobby
+    - problemen met de auto
+    - een familiefeest
+  test:
+    - een gemiste kans
+    - een onverwachte tegenslag
+    - samenwerken in een team
+
+styles:
+  - een bericht aan een vriend
+  - een dagboekfragment
+  - een korte e-mail aan een collega
+  - een gewone beschrijving van wat er gebeurde
+
+sentences: [2, 3, 4, 5]
+
+prompt: |-
+  Schrijf {style} in natuurlijk Nederlands, in precies {sentences} zinnen.
+  De tekst is geschreven door {persona} en gaat over: {topic}.
+  Beschrijf een concrete situatie met een duidelijke boodschap.
+  Gebruik letterlijke taal, zonder spreekwoorden, uitdrukkingen of beeldspraak.
+  Geef alleen de tekst, zonder titel of uitleg.
+
+generation:
+  max_new_tokens: 160
+  temperature: 0.8
+  top_p: 0.95
+  batch_size: 8
+
+filters:
+  min_words: 12
+  max_words: 120
+  max_duplicate_similarity: 0.8   # word overlap (Jaccard) with any text already accepted
+  max_attempts_per_text: 5        # stop with an error if too many generated texts are rejected
+
+# `run.py generate-texts --smoke`: writes under outputs only, and never touches the split files.
+smoke:
+  counts: {train: 2, dev: 1, test: 1}
+  generation: {batch_size: 2}

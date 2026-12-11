@@ -1,0 +1,86 @@
+{
+  "baseline": "outputs\\runs\\qwen2.5-1.5b-grpo-v10.2\\generations-random-end\\test.scores.jsonl",
+  "model": "outputs\\runs\\qwen2.5-1.5b-grpo-v10.2\\generations-sft-adapter\\test.scores.jsonl",
+  "n": 200,
+  "resamples": 10000,
+  "confidence": 0.95,
+  "metrics": {
+    "proverbs": {
+      "baseline_mean": 0.7158457801655933,
+      "model_mean": 0.7518153511129355,
+      "difference": 0.03596957094734219,
+      "ci_low": -0.008928610065632695,
+      "ci_high": 0.08000830590721329
+    },
+    "meaning": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "fit": {
+      "baseline_mean": 0.8512640460734491,
+      "model_mean": 0.8989497804634508,
+      "difference": 0.04768573439000174,
+      "ci_low": 0.021423246548889316,
+      "ci_high": 0.07499342383583449
+    },
+    "integration": {
+      "baseline_mean": 0.8439999999999999,
+      "model_mean": 0.8369999999999999,
+      "difference": -0.0069999999999999975,
+      "ci_low": -0.05499999999999999,
+      "ci_high": 0.038000000000000006
+    },
+    "coverage": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "length": {
+      "baseline_mean": 0.0,
+      "model_mean": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "dumped": {
+      "baseline_mean": 0.0,
+      "model_mean": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "faithfulness": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "form": {
+      "baseline_mean": 0.0,
+      "model_mean": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "total": {
+      "baseline_mean": 0.7158457801655933,
+      "model_mean": 0.7518153511129355,
+      "difference": 0.03596957094734219,
+      "ci_low": -0.008928610065632695,
+      "ci_high": 0.08000830590721329
+    },
+    "new_proverbs": {
+      "baseline_mean": 1.0,
+      "model_mean": 1.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  }
+}

@@ -10,7 +10,7 @@ from spreekwoord.paths import DEFAULT_CONFIG, REPO_ROOT, REQUIRED_KEYS, load_pat
 def test_repo_config_has_every_key():
     paths = load_paths(DEFAULT_CONFIG)
     assert paths.keys() == REQUIRED_KEYS
-    assert paths["lexicon"] == REPO_ROOT / "data/gold/lexicon.jsonl"
+    assert paths["lexicon"] == REPO_ROOT / "data/interim/lexicon_draft.jsonl"
 
 
 def test_repo_config_never_points_at_fixtures():

@@ -39,6 +39,8 @@ babel==2.18.0
     # via jupyterlab-server
 beautifulsoup4==4.15.0
     # via nbconvert
+bitsandbytes==0.50.2
+    # via spreekwoord
 bleach==6.4.0
     # via nbconvert
 certifi==2026.10.23
@@ -278,6 +280,7 @@ notebook-shim==0.2.4
 numpy==2.4.6
     # via
     #   accelerate
+    #   bitsandbytes
     #   datasets
     #   pandas
     #   peft
@@ -332,6 +335,7 @@ overrides==7.7.0 ; python_full_version < '3.12'
 packaging==26.3
     # via
     #   accelerate
+    #   bitsandbytes
     #   datasets
     #   huggingface-hub
     #   ipykernel
@@ -488,9 +492,17 @@ tinycss2==1.5.1
     # via bleach
 tokenizers==0.23.3
     # via transformers
-torch==2.15.0
+torch==2.15.0 ; sys_platform != 'win32'
     # via
     #   accelerate
+    #   bitsandbytes
+    #   peft
+    #   spreekwoord
+    #   trl
+torch==2.15.0+cu132 ; sys_platform == 'win32'
+    # via
+    #   accelerate
+    #   bitsandbytes
     #   peft
     #   spreekwoord
     #   trl

@@ -4,7 +4,9 @@ raw_dir: data/raw
 interim_dir: data/interim
 gold_dir: data/gold
 outputs_dir: outputs
-lexicon: data/gold/lexicon.jsonl
+# Draft lexicon with unreviewed meanings, made by `run.py build-lexicon`. For the checked version, use
+# data/gold/lexicon.jsonl here and in the other paths config.
+lexicon: data/interim/lexicon_draft.jsonl
 # One file per split, so that tuning code can be handed dev without touching test (rule 4).
 split_train: data/interim/splits/train.jsonl
 split_dev: data/interim/splits/dev.jsonl

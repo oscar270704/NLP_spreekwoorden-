@@ -1,0 +1,19 @@
+# Where the project's data comes from. This one file replaces per-file source records.
+# Real runs refuse to start while a required value below is empty. Never fill in a guess.
+lexicon:
+  # The forms come from this site. The meanings are unreviewed suggestions; see configs/lexicon.yaml.
+  # Full citation and licence notes: docs/sources.md.
+  site: woorden.org
+  url: https://www.woorden.org/spreekwoord.php
+  citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+  licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder toestemming van woorden.org
+  meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve wat met de hand is aangepast
+  selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+input_texts:
+  # Every text in the split files was written by this model on request of Person A (2026-11-18),
+  # see configs/texts_claude.yaml and scripts/build_splits_claude.py. Before that: fietje-2-chat
+  # (configs/generate_texts.yaml), backup in outputs/splits_fietje_backup_2026-11-18/.
+  generator: LLM
+  model: claude-opus-5-5
+  licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+  note: Synthetic texts, each written around one target proverb from the lexicon (see <split>_doelen.jsonl).

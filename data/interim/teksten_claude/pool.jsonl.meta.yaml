@@ -1,0 +1,67 @@
+step: write_texts_claude
+created: '2026-11-18T14:34:35+00:00'
+seed: 20261118
+config:
+  seed: 20261118
+  pool: data/interim/teksten_claude/pool.jsonl
+  counts:
+    train: 1000
+    dev: 100
+    test: 200
+  sentences:
+  - 4
+  - 5
+  words:
+  - 30
+  - 130
+  method: 'Per tekst koos Claude een doelspreekwoord uit het lexicon (data/interim/lexicon_draft.jsonl)
+    en schreef een korte tekst in de ik-vorm van een persona, over een situatie waarop
+    dat spreekwoord past. De tekst noemt het spreekwoord niet en gebruikt letterlijke
+    taal, zonder andere uitdrukkingen. Meestal vier teksten per spreekwoord, elk met
+    een andere persona. Een spreekwoord kan in meer dan een split voorkomen (zo afgesproken);
+    elke tekst staat in precies een split. Het doelspreekwoord is een passend antwoord,
+    niet het enige: andere spreekwoorden kunnen ook passen.'
+git:
+  commit: 5c9d1139f77f9e18df99b0654324deaeef2e4876
+  dirty: true
+  branch: final-v7-test
+  error: null
+data_sources:
+  lexicon:
+    site: woorden.org
+    url: https://www.woorden.org/spreekwoord.php
+    citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+    licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+      toestemming van woorden.org
+    meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
+      wat met de hand is aangepast
+    selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+  input_texts:
+    generator: LLM
+    model: claude-opus-5-5
+    licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+    note: Synthetic texts, each written around one target proverb from the lexicon
+      (see <split>_doelen.jsonl).
+paths:
+  raw_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/raw
+  interim_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim
+  gold_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/gold
+  outputs_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/outputs
+  lexicon: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/lexicon_draft.jsonl
+  split_train: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/train.jsonl
+  split_dev: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/dev.jsonl
+  split_test: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/test.jsonl
+python: 3.10.12
+packages:
+  torch: null
+  transformers: null
+  trl: null
+  peft: null
+  accelerate: null
+  datasets: null
+  scikit-learn: 1.7.2
+n: 1323
+author: Claude (claude-opus-5-5), op vraag van Person A
+note: 'Handgeschreven door Claude in batches; elke regel: proverb_id (doelspreekwoord),
+  persona_id, topic, text. Gecontroleerd op 4-5 zinnen, 30-130 woorden, en dat het
+  doelspreekwoord niet letterlijk in de tekst staat.'

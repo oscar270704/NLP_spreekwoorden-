@@ -1,0 +1,20 @@
+# How `run.py build-lexicon` makes the draft lexicon. Change a value here, run the command again and
+# commit the result.
+
+# Which of Person A's files to use: true = included.
+files:
+  data/interim/spreekwoorden.jsonl: true                     # spreekwoorden
+  data/interim/spreekwoorden_gezegden_onzeker.jsonl: false   # onzekere indeling of gegokte betekenis
+
+# Which meanings to keep, by their level in paraphrase_suggestions.jsonl: zeker, onzeker, gok.
+# A meaning that differs from its suggestion was edited by hand and is always kept.
+meanings: [zeker]
+suggestions: data/interim/paraphrase_suggestions.jsonl
+
+output: data/interim/lexicon_draft.jsonl
+
+# Used when `type` is empty. The pipeline does not read this value.
+default_type: onbekend
+
+licence: woorden.org heeft geen open licentie (alle rechten voorbehouden); niet publiceren zonder toestemming
+suggestion_note: "betekenis: niet nagekeken voorstel van claude-opus-5-5"
