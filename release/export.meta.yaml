@@ -1,0 +1,69 @@
+step: export_release
+created: '2026-12-09T13:11:01+00:00'
+seed: 20261118
+config:
+  version: '1.0'
+  hf_repo: OscarVanEldere/spreekwoordenrijk
+  out_dir: release
+  seed: 20261118
+  lexicon: data/interim/lexicon_draft.jsonl
+  splits:
+    train: train
+    dev: validation
+    test: test
+  pilot:
+    items: data/interim/annotatie/pilot/pilot_items.jsonl
+    annotator_a: data/interim/annotatie/pilot/pilot_A.xlsx
+    annotator_b: data/interim/annotatie/pilot/pilot_B.xlsx
+    betekenis: data/interim/annotatie/pilot/pilot_betekenis.xlsx
+  onzeker:
+    invullen: excel/spreekwoorden_gezegden_onzeker_invullen.xlsx
+    vergelijking: RESULTATEN/annotatiedataset.xlsx
+  dev_controle: RESULTATEN/dev_doelen_controle.xlsx
+git:
+  commit: 0b4de2518b32ef88da1abca0ebf91dfb18c59bc4
+  dirty: true
+  branch: person-a-teksten
+  error: null
+data_sources:
+  lexicon:
+    site: woorden.org
+    url: https://www.woorden.org/spreekwoord.php
+    citation: woorden.org. Spreekwoorden. https://www.woorden.org/spreekwoord.php
+    licence: Geen open licentie (alle rechten voorbehouden); niet publiceren zonder
+      toestemming van woorden.org
+    meanings: Voorstellen van claude-opus-5-5, nog niet door mensen nagekeken, behalve
+      wat met de hand is aangepast
+    selection: spreekwoorden zoals ingedeeld door Person A; zie configs/lexicon.yaml
+  input_texts:
+    generator: LLM
+    model: claude-opus-5-5
+    licence: Generated with Claude (Anthropic); use follows Anthropic's terms of service
+    note: Synthetic texts, each written around one target proverb from the lexicon
+      (see <split>_doelen.jsonl).
+paths:
+  raw_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/raw
+  interim_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim
+  gold_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/gold
+  outputs_dir: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/outputs
+  lexicon: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/lexicon_draft.jsonl
+  split_train: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/train.jsonl
+  split_dev: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/dev.jsonl
+  split_test: /sessions/rcw-01bhbnoku9zxlqjkj5m16gq6/mnt/NLP_spreekwoorden-/data/interim/splits/test.jsonl
+python: 3.10.12
+packages:
+  torch: null
+  transformers: null
+  trl: null
+  peft: null
+  accelerate: null
+  datasets: null
+  scikit-learn: 1.7.2
+counts:
+  lexicon: 1037
+  teksten/train: 1000
+  teksten/validation: 100
+  teksten/test: 200
+  annotaties/pilot: 30
+  annotaties/onzeker: 235
+  annotaties/dev_controle: 100

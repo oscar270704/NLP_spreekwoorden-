@@ -1,0 +1,20 @@
+# Release van de dataset op Hugging Face, gemaakt door scripts/export_release.py.
+# Getallen in release/README.md (de dataset card) reproduceer je met scripts/release_stats.py.
+version: "1.0"
+hf_repo: OscarVanEldere/spreekwoordenrijk
+out_dir: release
+seed: 20261118   # geen toeval in de export; de seed van de splits staat in configs/texts_claude.yaml
+lexicon: data/interim/lexicon_draft.jsonl
+splits:          # split in de repo -> split op Hugging Face
+  train: train
+  dev: validation
+  test: test
+pilot:
+  items: data/interim/annotatie/pilot/pilot_items.jsonl
+  annotator_a: data/interim/annotatie/pilot/pilot_A.xlsx
+  annotator_b: data/interim/annotatie/pilot/pilot_B.xlsx
+  betekenis: data/interim/annotatie/pilot/pilot_betekenis.xlsx
+onzeker:
+  invullen: excel/spreekwoorden_gezegden_onzeker_invullen.xlsx
+  vergelijking: RESULTATEN/annotatiedataset.xlsx
+dev_controle: RESULTATEN/dev_doelen_controle.xlsx

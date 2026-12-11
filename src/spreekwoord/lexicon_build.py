@@ -55,7 +55,11 @@ def build_lexicon(config_path: str | Path | None = None) -> dict[str, Any]:
             if not paraphrase:
                 counts["left_out_no_meaning"] += 1
                 continue
-            if paraphrase == (suggestion.get("paraphrase_suggestion") or "").strip():
+            if entry.get("nagekeken"):
+                # Checked by a person in the annotation: kept whatever the level of the suggestion.
+                counts["reviewed"] += 1
+                source = f"{source}; {config.get('reviewed_note', 'betekenis nagekeken door een annotator')}"
+            elif paraphrase == (suggestion.get("paraphrase_suggestion") or "").strip():
                 level = suggestion.get("zekerheid")
                 if level not in levels:
                     counts[f"left_out_{level}"] += 1
