@@ -1,8 +1,24 @@
 # spreekwoord
 
-A Dutch proverb lexicon and a small LLM, trained with GRPO via TRL, that rewrites Dutch text using fitting proverbs while preserving meaning.
+A Dutch proverb dataset and a small LLM (Qwen2.5 + LoRA, trained with SFT and GRPO via TRL) that picks a fitting proverb for a Dutch text and the place to insert it.
 
 Project rules are in `AGENTS.md`, and the contract between the work streams is in `docs/interface.md`.
+
+## Final version: where everything is
+
+| Part | Where |
+|---|---|
+| Annotation guidelines and pilot | `docs/annotatierichtlijnen.md`, `data/interim/annotatie/pilot/`, `scripts/make_pilot.py`, `scripts/agreement.py` |
+| New annotations | `release/annotaties/`, `src/spreekwoord/annotation.py`, `scripts/build_annotation_jsonl.py` |
+| Synthetic texts | `data/interim/teksten_claude/pool.jsonl`, `scripts/build_splits_claude.py`, `configs/texts_claude.yaml` |
+| Dataset release | `release/`, `scripts/export_release.py`, `scripts/release_stats.py`, https://huggingface.co/datasets/OscarVanEldere/spreekwoordenrijk (CC BY 4.0) |
+| SFT with LoRA, then GRPO (final model v10.2, 1.5B) | `configs/train.v10.yaml`, `scripts/run_v10.sh`, `src/spreekwoord/sft.py`, `src/spreekwoord/training.py`, `src/spreekwoord/reward.py`, `src/spreekwoord/choice.py` |
+| Larger model (v11, 3B) | `configs/train.v11.yaml`, `scripts/run_v11.sh` |
+| Baselines + uncertainty (test set, paired bootstrap, 10 000 resamples, 95 %) | `results/README.md`, `results/runs/*/test.*.json`, `results/runs/*/generations-*/` |
+
+Reproduce the numbers of the data part: `python scripts/export_release.py && python scripts/release_stats.py`.
+
+The section "How it works" below describes the original design (v1: rewriting the whole text). From v10 on the model only chooses one of three retrieved proverbs and a place; see "Run v10" under Reproduction.
 
 ## How it works
 
